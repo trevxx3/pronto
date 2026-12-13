@@ -1,68 +1,109 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es-MX" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ProBot · NFL Studio Permanente</title>
+  <title>ProBot Engine · NFL Live</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F6F7F9;
-      --surface: #FFFFFF;
-      --surface-subtle: #F9FAFB;
-      --border: #E5E7EB;
-      --border-strong: #D1D5DB;
+      --bg: #070B14;
+      --bg-grad: radial-gradient(1200px 600px at 15% -10%, rgba(16, 185, 129, 0.14), transparent 60%),
+                 radial-gradient(900px 500px at 85% -15%, rgba(56, 189, 248, 0.12), transparent 55%),
+                 #070B14;
+      --surface: rgba(15, 23, 42, 0.84);
+      --surface-solid: #0F172A;
+      --surface-subtle: rgba(30, 41, 59, 0.55);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.25);
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent: #10B981;
+      --accent-bright: #34D399;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --cyan: #38BDF8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --danger: #FB7185;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --warn: #FBBF24;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --selected-bg: rgba(16, 185, 129, 0.10);
+      --selected-veto-bg: rgba(244, 63, 94, 0.10);
+    }
+    html.light {
+      --bg: #F4F6FA;
+      --bg-grad: linear-gradient(180deg, #F8FAFC 0%, #EEF2F7 100%);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
       --text: #0F172A;
       --text-muted: #64748B;
       --accent: #059669;
+      --accent-bright: #059669;
       --accent-soft: #ECFDF5;
+      --cyan: #0284C7;
+      --cyan-soft: #E0F2FE;
       --danger: #DC2626;
       --danger-soft: #FEF2F2;
       --warn: #B45309;
       --warn-soft: #FFFBEB;
-      --selected-bg: #F1F5F9;
-    }
-    html.dark {
-      --bg: #111317;
-      --surface: #181B21;
-      --surface-subtle: #1E222A;
-      --border: #272C35;
-      --border-strong: #363D49;
-      --text: #F1F5F9;
-      --text-muted: #94A3B8;
-      --accent: #34D399;
-      --accent-soft: rgba(16, 185, 129, 0.12);
-      --danger: #F87171;
-      --danger-soft: rgba(248, 113, 113, 0.12);
-      --warn: #FBBF24;
-      --warn-soft: rgba(251, 191, 36, 0.12);
-      --selected-bg: #222732;
+      --selected-bg: #ECFDF5;
+      --selected-veto-bg: #FEF2F2;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
+      min-height: 100%;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg-grad);
+      background-attachment: fixed;
       color: var(--text);
       -webkit-font-smoothing: antialiased;
-      transition: background-color 180ms ease, color 180ms ease;
     }
-    .tabular { font-variant-numeric: tabular-nums; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
-    .card-subtle { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; }
-    .pick-row { border-bottom: 1px solid var(--border); transition: background-color 140ms ease; }
+    .mono, .tabular {
+      font-variant-numeric: tabular-nums;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+    }
+    html.light .glass-card {
+      box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+    }
+    .sub-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .pick-row {
+      border-bottom: 1px solid var(--border);
+      transition: background-color 140ms ease, transform 140ms ease;
+    }
     .pick-row:last-child { border-bottom: none; }
     .pick-row:hover { background: var(--surface-subtle); }
-    .pick-row.active { background: var(--selected-bg); box-shadow: inset 3px 0 0 var(--accent); }
-    .pick-row.active-veto { background: var(--selected-bg); box-shadow: inset 3px 0 0 var(--danger); }
+    .pick-row.active {
+      background: var(--selected-bg);
+      box-shadow: inset 3px 0 0 var(--accent-bright);
+    }
+    .pick-row.active-veto {
+      background: var(--selected-veto-bg);
+      box-shadow: inset 3px 0 0 var(--danger);
+    }
     .text-muted { color: var(--text-muted); }
     .border-base { border-color: var(--border); }
-    .input-clean {
+    .input-pro {
       background: var(--surface-subtle);
       border: 1px solid var(--border-strong);
       color: var(--text);
@@ -71,144 +112,203 @@
       font-size: 13px;
       width: 100%;
       outline: none;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
-    .input-clean:focus { border-color: var(--accent); }
-    .btn-primary {
-      background: var(--accent);
-      color: #FFFFFF;
-      font-weight: 600;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 13px;
-      transition: opacity 150ms ease;
+    .input-pro:focus {
+      border-color: var(--accent-bright);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
     }
-    html.dark .btn-primary { color: #052E16; }
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-ghost {
+    .btn-emerald {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #03150F;
+      font-weight: 800;
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-size: 12px;
+      letter-spacing: 0.01em;
+      box-shadow: 0 6px 20px -6px rgba(16, 185, 129, 0.6);
+      transition: transform 120ms ease, filter 150ms ease;
+    }
+    .btn-emerald:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-glass {
       background: var(--surface-subtle);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       color: var(--text);
-      font-weight: 500;
+      font-weight: 600;
       border-radius: 10px;
       padding: 7px 12px;
       font-size: 12px;
-      transition: background-color 150ms ease;
+      transition: background-color 150ms ease, border-color 150ms ease;
     }
-    .btn-ghost:hover { background: var(--selected-bg); }
+    .btn-glass:hover { border-color: var(--cyan); }
+    .badge-glow {
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+    }
+    .nav-pill-active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.16));
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: var(--text) !important;
+    }
+    .nav-pill-idle {
+      border: 1px solid transparent;
+      color: var(--text-muted);
+    }
+    .nav-pill-idle:hover {
+      color: var(--text);
+      background: var(--surface-subtle);
+    }
   </style>
 </head>
 <body>
-  <header class="sticky top-0 z-30 border-b border-base" style="background: var(--surface);">
-    <div class="max-w-[1280px] mx-auto px-5 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-5">
+  <header class="sticky top-0 z-30 border-b border-base" style="background: rgba(7, 11, 20, 0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);" id="top-header">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-4">
         <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent);"></span>
-          <span class="font-bold text-sm tracking-tight">ProBot <span class="text-muted font-medium">Live</span></span>
-          <span id="hdr-slate" class="hidden md:inline text-xs text-muted border-l border-base pl-3">Cargando jornada...</span>
+          <span class="w-2.5 h-2.5 rounded-full badge-glow" style="background: var(--accent-bright);"></span>
+          <div>
+            <div class="font-black text-sm tracking-tight leading-none">
+              PROBOT <span style="color: var(--accent-bright);">ENGINE</span> <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ml-1" style="background: var(--cyan-soft); color: var(--cyan);">LIVE</span>
+            </div>
+            <div id="hdr-slate" class="text-[11px] text-muted mt-0.5">Cargando jornada...</div>
+          </div>
         </div>
-        <nav class="flex items-center gap-1" id="top-nav" aria-label="Secciones">
-          <button type="button" data-view="radar" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Radar de Picks</button>
-          <button type="button" data-view="slate" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors" id="nav-slate-label">Cartelera</button>
-          <button type="button" data-view="bankroll" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Banca &amp; CLV</button>
-        </nav>
       </div>
 
-      <div class="flex items-center gap-2.5">
-        <div class="hidden xl:flex items-center gap-4 text-xs tabular pr-2 border-r border-base">
-          <div><span class="text-muted">Banca:</span> <strong id="top-bankroll">$10,000</strong></div>
-          <div><span class="text-muted">ROI:</span> <strong id="top-roi">+0.0%</strong></div>
-          <div><span class="text-muted">CLV:</span> <strong id="top-clv">—</strong></div>
+      <nav class="flex items-center gap-1.5 order-3 md:order-2 w-full md:w-auto overflow-x-auto pb-0.5 md:pb-0" id="top-nav" aria-label="Secciones">
+        <button type="button" data-view="radar" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all">Radar Comité 4R</button>
+        <button type="button" data-view="slate" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all" id="nav-slate-label">Cartelera</button>
+        <button type="button" data-view="bankroll" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all">Banca &amp; CLV</button>
+      </nav>
+
+      <div class="flex items-center gap-2 order-2 md:order-3">
+        <div class="hidden xl:flex items-center gap-4 text-xs mono pr-3 border-r border-base">
+          <div><span class="text-muted">BANCA</span> <strong id="top-bankroll" style="color: var(--accent-bright);">$10,000</strong></div>
+          <div><span class="text-muted">ROI</span> <strong id="top-roi">+0.0%</strong></div>
+          <div><span class="text-muted">CLV</span> <strong id="top-clv" style="color: var(--cyan);">—</strong></div>
         </div>
-        <button type="button" id="reload-json-btn" class="btn-ghost" title="Recargar partidos.json sin refrescar página">↻ Actualizar partidos</button>
-        <button type="button" id="theme-toggle" class="btn-ghost flex items-center gap-1.5" title="Cambiar tema">
-          <span id="theme-icon">🌙</span>
-          <span id="theme-label" class="hidden sm:inline">Oscuro Mate</span>
+        <button type="button" id="reload-json-btn" class="btn-glass flex items-center gap-1.5" title="Recargar partidos.json">
+          <span>↻</span><span class="hidden sm:inline">Actualizar</span>
+        </button>
+        <button type="button" id="theme-toggle" class="btn-glass" title="Cambiar tema">
+          <span id="theme-icon">☀️</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-[1280px] mx-auto px-5 py-6">
-    <div id="load-error" class="hidden card p-4 mb-5 text-xs" style="border-color: var(--danger); background: var(--danger-soft); color: var(--danger);">
-      No se pudo leer <code>partidos.json</code>. Asegúrate de abrir la página desde <strong>http://localhost:8125/</strong>.
+  <main class="max-w-[1320px] mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <div id="load-error" class="hidden glass-card p-4 text-xs" style="border-color: var(--danger); background: var(--danger-soft); color: var(--danger);">
+      No se pudo cargar <code>partidos.json</code>. Verifica conexión o pulsa <strong>↻ Actualizar</strong>.
     </div>
 
+    <!-- HERO METRIC STRIP -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="glass-card px-4 py-3.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-muted">Picks Aprobados (4/4)</div>
+        <div class="flex items-baseline justify-between mt-1">
+          <div id="kpi-approved" class="text-2xl font-black mono" style="color: var(--accent-bright);">—</div>
+          <span class="text-[11px] font-semibold" style="color: var(--accent-bright);">Edge &ge; +6%</span>
+        </div>
+      </div>
+      <div class="glass-card px-4 py-3.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-muted">Vetos Abogado del Diablo</div>
+        <div class="flex items-baseline justify-between mt-1">
+          <div id="kpi-vetoed" class="text-2xl font-black mono" style="color: var(--danger);">—</div>
+          <span class="text-[11px] font-semibold" style="color: var(--danger);">Trampas filtradas</span>
+        </div>
+      </div>
+      <div class="glass-card px-4 py-3.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-muted">Partidos en Cartelera</div>
+        <div class="flex items-baseline justify-between mt-1">
+          <div id="kpi-games" class="text-2xl font-black mono" style="color: var(--cyan);">—</div>
+          <span id="kpi-alerts" class="text-[11px] font-semibold text-muted">RLM / Clima</span>
+        </div>
+      </div>
+      <div class="glass-card px-4 py-3.5">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-muted">Última Actualización</div>
+        <div class="mt-1.5">
+          <div id="hdr-updated" class="text-xs font-bold mono truncate">—</div>
+          <div class="text-[11px] text-muted mt-0.5">Fuente única: <code>partidos.json</code></div>
+        </div>
+      </div>
+    </section>
+
     <!-- VIEW 1: RADAR DE PICKS -->
-    <section id="view-radar">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <section id="view-radar" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl font-bold tracking-tight">Radar de Picks · Comité de 4 Roles</h1>
-          <p class="text-xs text-muted mt-0.5">Actualizado: <span id="hdr-updated">—</span> · Selecciona un pick para ver su auditoría y simulación 10K.</p>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Radar Cuantitativo · Comité de 4 Roles</h1>
+          <p class="text-xs text-muted mt-0.5">Cuantitativo &rarr; Mercado/RLM &rarr; Proceso/Clima &rarr; Abogado del Diablo + Simulador Monte Carlo 10K.</p>
         </div>
         <div class="flex items-center gap-1.5" id="radar-filters">
-          <button type="button" data-rf="all" id="rf-all" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold">Todos</button>
-          <button type="button" data-rf="approved" id="rf-app" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-medium">Aprobados</button>
-          <button type="button" data-rf="vetoed" id="rf-vet" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-medium">Vetados</button>
+          <button type="button" data-rf="all" id="rf-all" class="rf-btn px-3 py-1.5 rounded-xl text-xs font-bold">Todos</button>
+          <button type="button" data-rf="approved" id="rf-app" class="rf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Aprobados</button>
+          <button type="button" data-rf="vetoed" id="rf-vet" class="rf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Vetados</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-[390px_1fr] gap-6 items-start">
-        <div class="card overflow-hidden">
-          <div class="px-4 py-3 border-b border-base flex items-center justify-between text-[11px] font-semibold text-muted uppercase tracking-wider">
+      <div class="grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-5 items-start">
+        <div class="glass-card overflow-hidden">
+          <div class="px-4 py-3 border-b border-base flex items-center justify-between text-[10px] font-bold text-muted uppercase tracking-wider">
             <span>Pick / Mercado</span>
-            <span>Edge · Kelly</span>
+            <span>Edge &middot; Kelly</span>
           </div>
           <div id="master-list"></div>
         </div>
-        <div id="detail-inspector" class="space-y-5"></div>
+        <div id="detail-inspector" class="space-y-4"></div>
       </div>
     </section>
 
     <!-- VIEW 2: CARTELERA 1x1 -->
-    <section id="view-slate" class="hidden">
-      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+    <section id="view-slate" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl font-bold tracking-tight">Cartelera · Horario Monterrey</h1>
-          <p class="text-xs text-muted mt-0.5">Haz clic en cualquier partido para desplegar clima, lesiones y ángulo ProBot.</p>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Cartelera 1x1 · Horario Monterrey</h1>
+          <p class="text-xs text-muted mt-0.5">Toca cualquier partido para ver líneas, clima, reporte de lesiones y ángulo ProBot.</p>
         </div>
         <div class="flex items-center gap-1.5 flex-wrap" id="slate-filters">
-          <button type="button" data-sf="all" class="sf-btn px-3 py-1.5 rounded-lg text-xs font-semibold">Todos</button>
-          <button type="button" data-sf="early" class="sf-btn px-3 py-1.5 rounded-lg text-xs font-medium">12:00 PM</button>
-          <button type="button" data-sf="late" class="sf-btn px-3 py-1.5 rounded-lg text-xs font-medium">3:05 / 3:25 PM</button>
-          <button type="button" data-sf="snf" class="sf-btn px-3 py-1.5 rounded-lg text-xs font-medium">Prime Time</button>
-          <button type="button" data-sf="rlm" class="sf-btn px-3 py-1.5 rounded-lg text-xs font-medium">RLM / Clima</button>
+          <button type="button" data-sf="all" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-bold">Todos</button>
+          <button type="button" data-sf="early" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">12:00 PM</button>
+          <button type="button" data-sf="late" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">3:05 / 3:25 PM</button>
+          <button type="button" data-sf="snf" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Prime Time</button>
+          <button type="button" data-sf="rlm" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">RLM / Clima</button>
         </div>
       </div>
-      <div class="card overflow-hidden" id="slate-accordion"></div>
+      <div class="glass-card overflow-hidden" id="slate-accordion"></div>
     </section>
 
     <!-- VIEW 3: BANCA & CLV -->
-    <section id="view-bankroll" class="hidden space-y-6">
+    <section id="view-bankroll" class="hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl font-bold tracking-tight">Bitácora de Banca, Kelly &amp; CLV</h1>
-          <p class="text-xs text-muted mt-0.5">Tu historial persiste aunque actualicemos <code>partidos.json</code> cada semana.</p>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Bitácora de Banca, Kelly &amp; CLV</h1>
+          <p class="text-xs text-muted mt-0.5">Guardada en tu dispositivo; actualizar <code>partidos.json</code> nunca borra tu historial.</p>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" id="bk-export" class="btn-ghost">Exportar JSON</button>
-          <label class="btn-ghost cursor-pointer">
+          <button type="button" id="bk-export" class="btn-glass">Exportar JSON</button>
+          <label class="btn-glass cursor-pointer">
             Importar JSON
             <input id="bk-import" type="file" accept=".json" class="hidden" />
           </label>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="card p-4"><div class="text-xs text-muted font-medium">Banca Actual</div><div id="bk-kpi-curr" class="text-2xl font-bold tabular mt-1">$10,000</div></div>
-        <div class="card p-4"><div class="text-xs text-muted font-medium">Ganancia Neta</div><div id="bk-kpi-prof" class="text-2xl font-bold tabular mt-1">$0</div></div>
-        <div class="card p-4"><div class="text-xs text-muted font-medium">ROI Real</div><div id="bk-kpi-roi" class="text-2xl font-bold tabular mt-1">0.0%</div></div>
-        <div class="card p-4"><div class="text-xs text-muted font-medium">CLV Promedio</div><div id="bk-kpi-clv" class="text-2xl font-bold tabular mt-1">—</div></div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="glass-card p-4"><div class="text-[10px] font-bold uppercase tracking-wider text-muted">Banca Actual</div><div id="bk-kpi-curr" class="text-2xl font-black mono mt-1" style="color: var(--accent-bright);">$10,000</div></div>
+        <div class="glass-card p-4"><div class="text-[10px] font-bold uppercase tracking-wider text-muted">Ganancia Neta</div><div id="bk-kpi-prof" class="text-2xl font-black mono mt-1">$0</div></div>
+        <div class="glass-card p-4"><div class="text-[10px] font-bold uppercase tracking-wider text-muted">ROI Real</div><div id="bk-kpi-roi" class="text-2xl font-black mono mt-1">0.0%</div></div>
+        <div class="glass-card p-4"><div class="text-[10px] font-bold uppercase tracking-wider text-muted">CLV Promedio</div><div id="bk-kpi-clv" class="text-2xl font-black mono mt-1" style="color: var(--cyan);">—</div></div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-6 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-5 items-start">
         <div class="space-y-4">
-          <div class="card p-5 space-y-3">
+          <div class="glass-card p-5 space-y-3">
             <h2 class="text-sm font-bold">Parámetros de Gestión</h2>
             <div class="grid grid-cols-2 gap-3">
-              <div><label class="block text-[11px] font-medium text-muted mb-1">Banca Inicial (MXN)</label><input id="cfg-bk" type="number" step="500" class="input-clean tabular" value="10000" /></div>
+              <div><label class="block text-[11px] font-medium text-muted mb-1">Banca Inicial (MXN)</label><input id="cfg-bk" type="number" step="500" class="input-pro mono" value="10000" /></div>
               <div>
                 <label class="block text-[11px] font-medium text-muted mb-1">Fracción Kelly</label>
-                <select id="cfg-kelly" class="input-clean">
+                <select id="cfg-kelly" class="input-pro">
                   <option value="0.25">0.25x (Conservador)</option>
                   <option value="0.50">0.50x (Medio)</option>
                   <option value="0.15">0.15x (Seguro)</option>
@@ -217,30 +317,30 @@
             </div>
           </div>
 
-          <form id="bet-form" class="card p-5 space-y-3">
+          <form id="bet-form" class="glass-card p-5 space-y-3">
             <h2 class="text-sm font-bold">Nueva Apuesta Manual</h2>
-            <div><label class="block text-[11px] font-medium text-muted mb-1">Pick / Mercado</label><input id="f-pick" type="text" required placeholder="Ej. Drake London O59.5 Rec Yds" class="input-clean" /></div>
+            <div><label class="block text-[11px] font-medium text-muted mb-1">Pick / Mercado</label><input id="f-pick" type="text" required placeholder="Ej. Drake London O59.5 Rec Yds" class="input-pro" /></div>
             <div class="grid grid-cols-2 gap-3">
-              <div><label class="block text-[11px] font-medium text-muted mb-1">Tipo</label><select id="f-type" class="input-clean"><option value="Prop">Prop</option><option value="TD">Anytime TD</option><option value="Spread">Spread</option></select></div>
-              <div><label class="block text-[11px] font-medium text-muted mb-1">Stake (MXN)</label><input id="f-stake" type="number" step="50" required value="500" class="input-clean tabular" /></div>
+              <div><label class="block text-[11px] font-medium text-muted mb-1">Tipo</label><select id="f-type" class="input-pro"><option value="Prop">Prop</option><option value="TD">Anytime TD</option><option value="Spread">Spread</option></select></div>
+              <div><label class="block text-[11px] font-medium text-muted mb-1">Stake (MXN)</label><input id="f-stake" type="number" step="50" required value="500" class="input-pro mono" /></div>
             </div>
             <div class="grid grid-cols-2 gap-3">
-              <div><label class="block text-[11px] font-medium text-muted mb-1">Momio Tomado</label><input id="f-odds" type="number" required value="107" class="input-clean tabular" /></div>
-              <div><label class="block text-[11px] font-medium text-muted mb-1">Cierre (Opcional)</label><input id="f-close" type="number" placeholder="-115" class="input-clean tabular" /></div>
+              <div><label class="block text-[11px] font-medium text-muted mb-1">Momio Tomado</label><input id="f-odds" type="number" required value="107" class="input-pro mono" /></div>
+              <div><label class="block text-[11px] font-medium text-muted mb-1">Cierre (Opcional)</label><input id="f-close" type="number" placeholder="-115" class="input-pro mono" /></div>
             </div>
-            <button type="submit" class="btn-primary w-full">Guardar Apuesta</button>
+            <button type="submit" class="btn-emerald w-full">Guardar Apuesta</button>
           </form>
         </div>
 
-        <div class="space-y-5">
-          <div class="card p-5">
+        <div class="space-y-4">
+          <div class="glass-card p-5">
             <div class="flex items-center justify-between mb-3">
               <h2 class="text-sm font-bold">Evolución de Banca</h2>
-              <button type="button" id="bk-reset" class="text-xs font-medium" style="color: var(--danger);">Reiniciar historial</button>
+              <button type="button" id="bk-reset" class="text-xs font-semibold" style="color: var(--danger);">Reiniciar historial</button>
             </div>
             <div class="relative h-56 w-full"><canvas id="bk-chart"></canvas></div>
           </div>
-          <div class="card p-5">
+          <div class="glass-card p-5">
             <h2 class="text-sm font-bold mb-3">Historial Registrado</h2>
             <div id="bk-table" class="overflow-x-auto"></div>
           </div>
@@ -249,7 +349,7 @@
     </section>
   </main>
 
-  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200" style="background: var(--text); color: var(--bg);">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200" style="background: var(--accent); color: #03150F;">
     Actualizado
   </div>
 
@@ -263,7 +363,7 @@
       selectedPickId: null,
       slateFilter: 'all',
       openGameId: null,
-      dark: false,
+      light: false,
       bankrollInitial: 10000,
       kellyFraction: 0.25,
       bets: []
@@ -276,7 +376,7 @@
       const saved = localStorage.getItem('probot_v51_state');
       if (saved) {
         const p = JSON.parse(saved);
-        if (typeof p.dark === 'boolean') state.dark = p.dark;
+        if (typeof p.light === 'boolean') state.light = p.light;
         if (typeof p.bankrollInitial === 'number') state.bankrollInitial = p.bankrollInitial;
         if (typeof p.kellyFraction === 'number') state.kellyFraction = p.kellyFraction;
         if (Array.isArray(p.bets)) state.bets = p.bets;
@@ -286,15 +386,16 @@
     function persist() {
       try {
         localStorage.setItem('probot_v51_state', JSON.stringify({
-          dark: state.dark, bankrollInitial: state.bankrollInitial, kellyFraction: state.kellyFraction, bets: state.bets
+          light: state.light, bankrollInitial: state.bankrollInitial, kellyFraction: state.kellyFraction, bets: state.bets
         }));
       } catch (e) {}
     }
 
     function applyTheme() {
-      document.documentElement.classList.toggle('dark', state.dark);
-      document.getElementById('theme-icon').textContent = state.dark ? '☀️' : '🌙';
-      document.getElementById('theme-label').textContent = state.dark ? 'Claro Editorial' : 'Oscuro Mate';
+      document.documentElement.classList.toggle('light', state.light);
+      document.documentElement.classList.toggle('dark', !state.light);
+      document.getElementById('theme-icon').textContent = state.light ? '🌙' : '☀️';
+      document.getElementById('top-header').style.background = state.light ? 'rgba(255, 255, 255, 0.88)' : 'rgba(7, 11, 20, 0.84)';
     }
 
     function decOdds(o) { return o > 0 ? o / 100 + 1 : 100 / Math.abs(o) + 1; }
@@ -343,13 +444,20 @@
         PICKS = Array.isArray(data.picks) ? data.picks : [];
         GAMES = Array.isArray(data.games) ? data.games : [];
 
+        const appCount = PICKS.filter(p => p.status === 'approved').length;
+        const vetCount = PICKS.filter(p => p.status === 'vetoed').length;
+        const alertCount = GAMES.filter(g => g.rlmOrWeather).length;
+
         document.getElementById('load-error').classList.add('hidden');
         document.getElementById('hdr-slate').textContent = data.slateTitle || 'NFL Jornada';
         document.getElementById('hdr-updated').textContent = data.updatedAt || 'Ahora';
         document.getElementById('nav-slate-label').textContent = `Cartelera (${GAMES.length})`;
 
-        const appCount = PICKS.filter(p => p.status === 'approved').length;
-        const vetCount = PICKS.filter(p => p.status === 'vetoed').length;
+        document.getElementById('kpi-approved').textContent = String(appCount);
+        document.getElementById('kpi-vetoed').textContent = String(vetCount);
+        document.getElementById('kpi-games').textContent = String(GAMES.length);
+        document.getElementById('kpi-alerts').textContent = `${alertCount} con RLM/Clima`;
+
         document.getElementById('rf-all').textContent = `Todos (${PICKS.length})`;
         document.getElementById('rf-app').textContent = `Aprobados (${appCount})`;
         document.getElementById('rf-vet').textContent = `Vetados (${vetCount})`;
@@ -358,7 +466,7 @@
         if (!GAMES.some(g => g.id === state.openGameId)) state.openGameId = GAMES[0]?.id || null;
 
         setView(state.view);
-        if (notify) showToast('Partidos actualizados desde partidos.json');
+        if (notify) showToast('Partidos actualizados');
       } catch (err) {
         document.getElementById('load-error').classList.remove('hidden');
       }
@@ -383,15 +491,15 @@
           <button type="button" data-select-pick="${p.id}" class="pick-row w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 ${activeClass}">
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full shrink-0" style="background: ${ok ? 'var(--accent)' : 'var(--danger)'};"></span>
-                <span class="text-sm font-semibold truncate">${p.player}</span>
-                <span class="text-[11px] text-muted shrink-0">${p.game}</span>
+                <span class="w-2 h-2 rounded-full shrink-0" style="background: ${ok ? 'var(--accent-bright)' : 'var(--danger)'}; box-shadow: 0 0 8px ${ok ? 'rgba(52,211,153,0.7)' : 'rgba(251,113,133,0.7)'};"></span>
+                <span class="text-sm font-bold truncate">${p.player}</span>
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded shrink-0" style="background: var(--surface-subtle); color: var(--text-muted);">${p.game}</span>
               </div>
-              <div class="text-xs text-muted mt-0.5 pl-4 tabular">${p.market} · <strong style="color: var(--text);">${p.odds > 0 ? '+' + p.odds : p.odds}</strong></div>
+              <div class="text-xs text-muted mt-1 pl-4 mono">${p.market} &middot; <strong style="color: var(--text);">${p.odds > 0 ? '+' + p.odds : p.odds}</strong></div>
             </div>
-            <div class="text-right shrink-0 tabular">
-              <div class="text-xs font-bold" style="color: ${ok ? 'var(--accent)' : 'var(--danger)'};">${p.edge >= 0 ? '+' : ''}${p.edge.toFixed(1)}%</div>
-              <div class="text-[11px] text-muted">${ok ? '$' + kAmt : 'Vetado'}</div>
+            <div class="text-right shrink-0 mono">
+              <div class="text-xs font-bold" style="color: ${ok ? 'var(--accent-bright)' : 'var(--danger)'};">${p.edge >= 0 ? '+' : ''}${p.edge.toFixed(1)}%</div>
+              <div class="text-[11px] text-muted">${ok ? '$' + kAmt : 'VETADO'}</div>
             </div>
           </button>
         `;
@@ -432,7 +540,7 @@
       const prob = hits / sims, imp = impProb(pick.odds), edge = (prob - imp) * 100;
 
       document.getElementById('ins-sim-summary').innerHTML =
-        `Mediana P50: <strong>${p50.toFixed(1)}</strong> (IQR ${p25.toFixed(1)}–${p75.toFixed(1)}) · Prob. Sim: <strong>${(prob * 100).toFixed(1)}%</strong> · Edge: <strong style="color:${edge >= 6 ? 'var(--accent)' : 'var(--danger)'}">${edge >= 0 ? '+' : ''}${edge.toFixed(1)}%</strong>`;
+        `Mediana P50: <strong style="color:var(--cyan)">${p50.toFixed(1)}</strong> (IQR ${p25.toFixed(1)}–${p75.toFixed(1)}) &middot; Prob. Sim: <strong>${(prob * 100).toFixed(1)}%</strong> &middot; Edge: <strong style="color:${edge >= 6 ? 'var(--accent-bright)' : 'var(--danger)'}">${edge >= 0 ? '+' : ''}${edge.toFixed(1)}%</strong>`;
 
       let labels = [], counts = [], colors = [];
       if (pick.sim.dist === 'poisson') {
@@ -440,25 +548,25 @@
         counts = new Array(maxK + 1).fill(0);
         draws.forEach(v => counts[Math.min(maxK, Math.round(v))]++);
         labels = counts.map((_, k) => k === maxK ? `${k}+` : String(k));
-        colors = counts.map((_, k) => k > line ? '#10B981' : (state.dark ? '#334155' : '#CBD5E1'));
+        colors = counts.map((_, k) => k > line ? '#10B981' : (state.light ? '#CBD5E1' : '#334155'));
       } else {
         const bins = 12, maxV = Math.max(line * 1.5, p98), step = maxV / bins;
         counts = new Array(bins).fill(0);
         draws.forEach(v => counts[Math.min(bins - 1, Math.floor(v / step))]++);
         labels = counts.map((_, b) => String(Math.round(b * step)));
-        colors = counts.map((_, b) => ((b + 0.5) * step) > line ? '#10B981' : (state.dark ? '#334155' : '#CBD5E1'));
+        colors = counts.map((_, b) => ((b + 0.5) * step) > line ? '#10B981' : (state.light ? '#CBD5E1' : '#334155'));
       }
 
       const ctx = document.getElementById('ins-chart').getContext('2d');
       if (mcChart) mcChart.destroy();
       mcChart = new Chart(ctx, {
         type: 'bar',
-        data: { labels, datasets: [{ data: counts.map(c => Number(((c / sims) * 100).toFixed(1))), backgroundColor: colors, borderRadius: 5 }] },
+        data: { labels, datasets: [{ data: counts.map(c => Number(((c / sims) * 100).toFixed(1))), backgroundColor: colors, borderRadius: 6 }] },
         options: {
           responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
           scales: {
-            x: { grid: { display: false }, ticks: { color: state.dark ? '#94A3B8' : '#64748B', font: { size: 10 } } },
-            y: { grid: { color: state.dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)' }, ticks: { color: state.dark ? '#94A3B8' : '#64748B', font: { size: 10 }, callback: v => v + '%' } }
+            x: { grid: { display: false }, ticks: { color: state.light ? '#64748B' : '#94A3B8', font: { size: 10 } } },
+            y: { grid: { color: state.light ? 'rgba(15,23,42,0.06)' : 'rgba(148,163,184,0.08)' }, ticks: { color: state.light ? '#64748B' : '#94A3B8', font: { size: 10 }, callback: v => v + '%' } }
           }
         }
       });
@@ -472,35 +580,37 @@
       const kAmt = Math.round(bk * kellyFrac(p.simProb / 100, p.odds));
 
       document.getElementById('detail-inspector').innerHTML = `
-        <div class="card p-6">
+        <div class="glass-card p-5 sm:p-6">
           <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-base">
             <div>
-              <div class="flex items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background: ${ok ? 'var(--accent-soft)' : 'var(--danger-soft)'}; color: ${ok ? 'var(--accent)' : 'var(--danger)'};">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider" style="background: ${ok ? 'var(--accent-soft)' : 'var(--danger-soft)'}; color: ${ok ? 'var(--accent-bright)' : 'var(--danger)'}; border: 1px solid ${ok ? 'rgba(52,211,153,0.35)' : 'rgba(251,113,133,0.35)'};">
                   ${ok ? 'Aprobado · 4/4 Roles' : 'Vetado · Abogado del Diablo'}
                 </span>
-                <span class="text-xs text-muted">${p.game} · ${p.type}</span>
+                <span class="text-xs font-semibold text-muted">${p.game} &middot; ${p.type}</span>
               </div>
-              <h2 class="text-2xl font-bold tracking-tight">${p.player}</h2>
-              <div class="text-sm text-muted mt-0.5 tabular">${p.market} · <strong style="color: var(--text);">${p.odds > 0 ? '+' + p.odds : p.odds}</strong></div>
+              <h2 class="text-2xl font-black tracking-tight">${p.player}</h2>
+              <div class="text-sm text-muted mt-0.5 mono">${p.market} &middot; <strong style="color: var(--cyan);">${p.odds > 0 ? '+' + p.odds : p.odds}</strong></div>
             </div>
-            ${ok ? `<button type="button" id="ins-log-btn" class="btn-primary">+ Registrar ($${kAmt} MXN)</button>` : ''}
+            ${ok ? `<button type="button" id="ins-log-btn" class="btn-emerald">+ Registrar ($${kAmt} MXN)</button>` : ''}
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
-            <div class="card-subtle p-3"><div class="text-[11px] text-muted">Prob. Real</div><div class="text-lg font-bold tabular mt-0.5">${p.simProb.toFixed(1)}%</div></div>
-            <div class="card-subtle p-3"><div class="text-[11px] text-muted">Implícita</div><div class="text-lg font-bold tabular mt-0.5 text-muted">${p.impProb.toFixed(1)}%</div></div>
-            <div class="card-subtle p-3"><div class="text-[11px] text-muted">Edge</div><div class="text-lg font-bold tabular mt-0.5" style="color: ${ok ? 'var(--accent)' : 'var(--danger)'};">${p.edge >= 0 ? '+' : ''}${p.edge.toFixed(1)}%</div></div>
-            <div class="card-subtle p-3"><div class="text-[11px] text-muted">Kelly (${state.kellyFraction}x)</div><div class="text-lg font-bold tabular mt-0.5">${ok ? '$' + kAmt : '$0'}</div></div>
+            <div class="sub-card p-3"><div class="text-[10px] font-bold uppercase text-muted">Prob. Real</div><div class="text-lg font-black mono mt-0.5" style="color: var(--cyan);">${p.simProb.toFixed(1)}%</div></div>
+            <div class="sub-card p-3"><div class="text-[10px] font-bold uppercase text-muted">Implícita</div><div class="text-lg font-black mono mt-0.5 text-muted">${p.impProb.toFixed(1)}%</div></div>
+            <div class="sub-card p-3"><div class="text-[10px] font-bold uppercase text-muted">Edge</div><div class="text-lg font-black mono mt-0.5" style="color: ${ok ? 'var(--accent-bright)' : 'var(--danger)'};">${p.edge >= 0 ? '+' : ''}${p.edge.toFixed(1)}%</div></div>
+            <div class="sub-card p-3"><div class="text-[10px] font-bold uppercase text-muted">Kelly (${state.kellyFraction}x)</div><div class="text-lg font-black mono mt-0.5">${ok ? '$' + kAmt : '$0'}</div></div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             ${p.roles.map((r, i) => {
               const isDevil = i === 3;
-              const bgStyle = isDevil ? `background: ${ok ? 'var(--warn-soft)' : 'var(--danger-soft)'};` : '';
+              const styleBox = isDevil
+                ? `background: ${ok ? 'var(--warn-soft)' : 'var(--danger-soft)'}; border-color: ${ok ? 'rgba(251,191,36,0.35)' : 'rgba(251,113,133,0.35)'};`
+                : '';
               return `
-                <div class="card-subtle p-4" style="${bgStyle}">
-                  <div class="text-xs font-bold mb-1" style="color: ${isDevil ? (ok ? 'var(--warn)' : 'var(--danger)') : 'var(--text)'};">${i + 1}. ${r.title}</div>
+                <div class="sub-card p-4" style="${styleBox}">
+                  <div class="text-xs font-extrabold mb-1.5" style="color: ${isDevil ? (ok ? 'var(--warn)' : 'var(--danger)') : 'var(--text)'};">${i + 1}. ${r.title}</div>
                   <p class="text-xs text-muted leading-relaxed">${r.text}</p>
                 </div>
               `;
@@ -509,18 +619,18 @@
         </div>
 
         ${p.sim ? `
-          <div class="card p-6">
+          <div class="glass-card p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h3 class="text-sm font-bold">Simulador Monte Carlo Integrado (10,000 corridas)</h3>
-                <p id="ins-sim-summary" class="text-xs text-muted mt-0.5 tabular">Calculando...</p>
+                <h3 class="text-sm font-extrabold">Simulador Monte Carlo Integrado (10,000 corridas)</h3>
+                <p id="ins-sim-summary" class="text-xs text-muted mt-0.5 mono">Calculando...</p>
               </div>
-              <button type="button" id="ins-rerun-btn" class="btn-ghost">Recalcular 10K</button>
+              <button type="button" id="ins-rerun-btn" class="btn-glass">↻ Recalcular 10K</button>
             </div>
             <div class="grid grid-cols-3 gap-3 mb-4">
-              <div><label class="block text-[11px] text-muted mb-1">Media Proyectada</label><input id="ins-mean" type="number" step="0.5" value="${p.sim.mean}" class="input-clean tabular" /></div>
-              <div><label class="block text-[11px] text-muted mb-1">Volatilidad (StdDev)</label><input id="ins-std" type="number" step="0.5" value="${p.sim.std}" class="input-clean tabular" /></div>
-              <div><label class="block text-[11px] text-muted mb-1">Línea Sportsbook</label><input id="ins-line" type="number" step="0.5" value="${p.sim.line}" class="input-clean tabular" /></div>
+              <div><label class="block text-[11px] text-muted mb-1">Media Proyectada</label><input id="ins-mean" type="number" step="0.5" value="${p.sim.mean}" class="input-pro mono" /></div>
+              <div><label class="block text-[11px] text-muted mb-1">Volatilidad (StdDev)</label><input id="ins-std" type="number" step="0.5" value="${p.sim.std}" class="input-pro mono" /></div>
+              <div><label class="block text-[11px] text-muted mb-1">Línea Sportsbook</label><input id="ins-line" type="number" step="0.5" value="${p.sim.line}" class="input-pro mono" /></div>
             </div>
             <div class="relative h-52 w-full"><canvas id="ins-chart"></canvas></div>
           </div>
@@ -548,25 +658,26 @@
       });
       document.getElementById('slate-accordion').innerHTML = list.map(g => {
         const open = g.id === state.openGameId;
+        const alertStyle = g.rlmOrWeather ? 'background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(251,191,36,0.35);' : 'background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(56,189,248,0.3);';
         return `
           <div class="border-b border-base last:border-b-0">
-            <button type="button" data-open-game="${g.id}" class="w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left" style="${open ? 'background: var(--surface-subtle);' : ''}">
-              <div class="flex items-center gap-4 min-w-0">
-                <span class="text-xs text-muted tabular w-16 shrink-0">${g.time}</span>
-                <span class="text-sm font-semibold truncate">${g.matchup}</span>
+            <button type="button" data-open-game="${g.id}" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between gap-3 text-left transition-colors" style="${open ? 'background: var(--surface-subtle);' : ''}">
+              <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                <span class="text-xs text-muted mono w-16 shrink-0">${g.time}</span>
+                <span class="text-sm font-bold truncate">${g.matchup}</span>
               </div>
-              <div class="flex items-center gap-4 shrink-0 text-xs tabular">
-                <span class="font-semibold hidden sm:inline">${g.spread}</span>
+              <div class="flex items-center gap-3 shrink-0 text-xs mono">
+                <span class="font-bold hidden sm:inline" style="color: var(--cyan);">${g.spread}</span>
                 <span class="text-muted hidden sm:inline">O/U ${g.total}</span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background: var(--selected-bg);">${g.tag}</span>
-                <span class="text-muted">${open ? '−' : '+'}</span>
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold" style="${alertStyle}">${g.tag}</span>
+                <span class="text-muted font-bold">${open ? '−' : '+'}</span>
               </div>
             </button>
             ${open ? `
-              <div class="px-5 pb-4 pt-1 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs" style="background: var(--surface-subtle);">
-                <div class="card p-3"><div class="text-[11px] text-muted font-semibold mb-1">Clima &amp; Líneas</div><div>${g.spread} · O/U ${g.total}</div><div class="text-muted mt-0.5">${g.weather}</div></div>
-                <div class="card p-3"><div class="text-[11px] text-muted font-semibold mb-1">Lesiones Clave</div><div class="text-muted leading-relaxed">${g.injuries}</div></div>
-                <div class="card p-3"><div class="text-[11px] font-semibold mb-1" style="color: var(--accent);">Ángulo ProBot</div><div class="font-medium leading-relaxed">${g.angle}</div></div>
+              <div class="px-4 sm:px-5 pb-4 pt-2 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs" style="background: var(--surface-subtle);">
+                <div class="sub-card p-3.5"><div class="text-[10px] uppercase tracking-wider text-muted font-bold mb-1">Clima &amp; Líneas</div><div class="font-bold mono">${g.spread} &middot; O/U ${g.total}</div><div class="text-muted mt-1">${g.weather}</div></div>
+                <div class="sub-card p-3.5"><div class="text-[10px] uppercase tracking-wider text-muted font-bold mb-1">Lesiones Clave</div><div class="text-muted leading-relaxed">${g.injuries}</div></div>
+                <div class="sub-card p-3.5" style="border-color: rgba(52,211,153,0.3); background: var(--accent-soft);"><div class="text-[10px] uppercase tracking-wider font-extrabold mb-1" style="color: var(--accent-bright);">Ángulo ProBot</div><div class="font-semibold leading-relaxed">${g.angle}</div></div>
               </div>
             ` : ''}
           </div>
@@ -580,6 +691,7 @@
       document.getElementById('cfg-kelly').value = String(state.kellyFraction);
       document.getElementById('bk-kpi-curr').textContent = '$' + Math.round(s.current).toLocaleString('es-MX');
       document.getElementById('bk-kpi-prof').textContent = `${s.profit >= 0 ? '+' : ''}$${Math.round(s.profit).toLocaleString('es-MX')}`;
+      document.getElementById('bk-kpi-prof').style.color = s.profit >= 0 ? 'var(--accent-bright)' : 'var(--danger)';
       document.getElementById('bk-kpi-roi').textContent = `${s.roi >= 0 ? '+' : ''}${s.roi.toFixed(1)}%`;
       document.getElementById('bk-kpi-clv').textContent = s.avgClv === null ? '—' : `${s.avgClv >= 0 ? '+' : ''}${s.avgClv.toFixed(1)}%`;
 
@@ -590,7 +702,7 @@
         tbl.innerHTML = `
           <table class="w-full text-left text-xs border-collapse">
             <thead>
-              <tr class="border-b border-base text-[11px] text-muted">
+              <tr class="border-b border-base text-[10px] uppercase tracking-wider text-muted">
                 <th class="py-2 pr-3">Pick</th><th class="py-2 pr-3">Momio / Cierre</th><th class="py-2 pr-3">CLV</th><th class="py-2 pr-3">Stake</th><th class="py-2 pr-3">Estado</th><th class="py-2"></th>
               </tr>
             </thead>
@@ -599,12 +711,12 @@
                 const c = clv(b.odds, b.closeOdds);
                 return `
                   <tr>
-                    <td class="py-2.5 pr-3"><div class="font-semibold">${b.pick}</div><div class="text-[11px] text-muted">${b.type}</div></td>
-                    <td class="py-2.5 pr-3 tabular"><strong>${b.odds > 0 ? '+' + b.odds : b.odds}</strong> / <input type="number" data-bk-close="${b.id}" value="${b.closeOdds ?? ''}" placeholder="Cierre" class="input-clean inline-block !w-20 !py-1 !px-2 text-xs" /></td>
-                    <td class="py-2.5 pr-3 tabular font-semibold" style="color:${c === null ? 'var(--text-muted)' : (c >= 0 ? 'var(--accent)' : 'var(--danger)')};">${c === null ? '—' : `${c >= 0 ? '+' : ''}${c.toFixed(1)}%`}</td>
-                    <td class="py-2.5 pr-3 tabular font-semibold">$${b.stake}</td>
+                    <td class="py-2.5 pr-3"><div class="font-bold">${b.pick}</div><div class="text-[11px] text-muted">${b.type}</div></td>
+                    <td class="py-2.5 pr-3 mono"><strong>${b.odds > 0 ? '+' + b.odds : b.odds}</strong> / <input type="number" data-bk-close="${b.id}" value="${b.closeOdds ?? ''}" placeholder="Cierre" class="input-pro inline-block !w-20 !py-1 !px-2 text-xs" /></td>
+                    <td class="py-2.5 pr-3 mono font-bold" style="color:${c === null ? 'var(--text-muted)' : (c >= 0 ? 'var(--accent-bright)' : 'var(--danger)')};">${c === null ? '—' : `${c >= 0 ? '+' : ''}${c.toFixed(1)}%`}</td>
+                    <td class="py-2.5 pr-3 mono font-bold">$${b.stake}</td>
                     <td class="py-2.5 pr-3">
-                      <select data-bk-status="${b.id}" class="input-clean !w-28 !py-1 text-xs">
+                      <select data-bk-status="${b.id}" class="input-pro !w-28 !py-1 text-xs">
                         <option value="pending" ${b.status === 'pending' ? 'selected' : ''}>Pendiente</option>
                         <option value="won" ${b.status === 'won' ? 'selected' : ''}>Ganada</option>
                         <option value="lost" ${b.status === 'lost' ? 'selected' : ''}>Perdida</option>
@@ -624,12 +736,12 @@
       if (bkChart) bkChart.destroy();
       bkChart = new Chart(ctx, {
         type: 'line',
-        data: { labels: s.equity.map((_, i) => i === 0 ? 'Inicio' : `#${i}`), datasets: [{ data: s.equity, borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.1)', fill: true, tension: 0.25, pointRadius: 3 }] },
+        data: { labels: s.equity.map((_, i) => i === 0 ? 'Inicio' : `#${i}`), datasets: [{ data: s.equity, borderColor: '#10B981', backgroundColor: 'rgba(16,185,129,0.14)', fill: true, tension: 0.28, pointRadius: 3.5, pointBackgroundColor: '#34D399' }] },
         options: {
           responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
           scales: {
-            x: { grid: { display: false }, ticks: { color: state.dark ? '#94A3B8' : '#64748B', font: { size: 10 } } },
-            y: { grid: { color: state.dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)' }, ticks: { color: state.dark ? '#94A3B8' : '#64748B', font: { size: 10 }, callback: v => '$' + v } }
+            x: { grid: { display: false }, ticks: { color: state.light ? '#64748B' : '#94A3B8', font: { size: 10 } } },
+            y: { grid: { color: state.light ? 'rgba(15,23,42,0.06)' : 'rgba(148,163,184,0.08)' }, ticks: { color: state.light ? '#64748B' : '#94A3B8', font: { size: 10 }, callback: v => '$' + v } }
           }
         }
       });
@@ -640,9 +752,8 @@
       ['radar', 'slate', 'bankroll'].forEach(k => document.getElementById('view-' + k).classList.toggle('hidden', k !== v));
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const active = btn.dataset.view === v;
-        btn.style.background = active ? 'var(--selected-bg)' : 'transparent';
-        btn.style.color = active ? 'var(--text)' : 'var(--text-muted)';
-        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('nav-pill-active', active);
+        btn.classList.toggle('nav-pill-idle', !active);
       });
       if (v === 'radar') { renderMasterList(); renderInspector(); }
       if (v === 'slate') renderSlate();
@@ -653,15 +764,15 @@
     function updateFilterPills(selector, attr, activeVal) {
       document.querySelectorAll(selector).forEach(btn => {
         const on = btn.dataset[attr] === activeVal;
-        btn.style.background = on ? 'var(--text)' : 'var(--surface)';
-        btn.style.color = on ? 'var(--bg)' : 'var(--text-muted)';
-        btn.style.border = on ? '1px solid var(--text)' : '1px solid var(--border)';
+        btn.style.background = on ? 'linear-gradient(135deg, #10B981, #059669)' : 'var(--surface-subtle)';
+        btn.style.color = on ? '#03150F' : 'var(--text-muted)';
+        btn.style.border = on ? '1px solid #34D399' : '1px solid var(--border)';
       });
     }
 
     document.getElementById('top-nav').addEventListener('click', e => { const b = e.target.closest('.nav-tab'); if (b) setView(b.dataset.view); });
     document.getElementById('reload-json-btn').addEventListener('click', () => loadPartidosJson(true));
-    document.getElementById('theme-toggle').addEventListener('click', () => { state.dark = !state.dark; applyTheme(); persist(); setView(state.view); });
+    document.getElementById('theme-toggle').addEventListener('click', () => { state.light = !state.light; applyTheme(); persist(); setView(state.view); });
     document.getElementById('radar-filters').addEventListener('click', e => { const b = e.target.closest('.rf-btn'); if (!b) return; state.radarFilter = b.dataset.rf; updateFilterPills('.rf-btn', 'rf', state.radarFilter); renderMasterList(); renderInspector(); });
     document.getElementById('master-list').addEventListener('click', e => { const b = e.target.closest('[data-select-pick]'); if (!b) return; state.selectedPickId = b.dataset.selectPick; renderMasterList(); renderInspector(); });
     document.getElementById('slate-filters').addEventListener('click', e => { const b = e.target.closest('.sf-btn'); if (!b) return; state.slateFilter = b.dataset.sf; updateFilterPills('.sf-btn', 'sf', state.slateFilter); renderSlate(); });
