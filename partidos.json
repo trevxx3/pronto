@@ -1,0 +1,173 @@
+{
+  "slateTitle": "NFL Semana 14 · Domingo 13 Dic 2026",
+  "updatedAt": "13 Dic 2026 · 00:11 MTY",
+  "picks": [
+    {
+      "id": "p_london",
+      "player": "Drake London",
+      "game": "ATL @ CLE",
+      "market": "Over 59.5 Rec Yds",
+      "type": "Prop",
+      "odds": 107,
+      "status": "approved",
+      "simProb": 64.4,
+      "impProb": 48.3,
+      "edge": 16.1,
+      "sim": { "dist": "lognormal", "mean": 73.0, "std": 28.0, "line": 59.5 },
+      "roles": [
+        { "title": "Cuantitativo", "text": "Distribución Log-Normal(73, 28) arroja mediana P50 de 68.4 yds y +16.1% de edge real a cuota positiva." },
+        { "title": "Mercado / RLM", "text": "El mercado sobre-castiga la lluvia en Cleveland y ofrece +107 en una línea que ha superado 9 de las últimas 10 veces." },
+        { "title": "Proceso / Uso", "text": "A solo 3 yardas de las 1,000 en la temporada; Cleveland permitió 60+ yardas a un WR en 10 de 12 partidos." },
+        { "title": "Abogado del Diablo", "text": "Riesgo: 60% lluvia y viento de 11 mph. Sobrevive porque Atlanta (+3.5) lanzará obligado y el precio +107 paga el riesgo." }
+      ]
+    },
+    {
+      "id": "p_odunze",
+      "player": "Rome Odunze",
+      "game": "CHI @ MIA",
+      "market": "Longest Rec O22.5 Yds",
+      "type": "Prop",
+      "odds": -120,
+      "status": "approved",
+      "simProb": 69.7,
+      "impProb": 54.5,
+      "edge": 15.2,
+      "sim": { "dist": "lognormal", "mean": 31.0, "std": 14.0, "line": 22.5 },
+      "roles": [
+        { "title": "Cuantitativo", "text": "Log-Normal(31, 14) proyecta P50 de 28.2 yds (+15.2% edge vs -120)." },
+        { "title": "Mercado / RLM", "text": "Línea contenida en 22.5 pese a TDs recientes de 49, 44 y 41 yardas." },
+        { "title": "Proceso / Uso", "text": "Cobró 23+ yardas en 4 de sus últimos 5 partidos contra un pass rush débil de Miami." },
+        { "title": "Abogado del Diablo", "text": "Riesgo: prop de una sola jugada implica varianza. Sobrevive por su volumen vertical élite." }
+      ]
+    },
+    {
+      "id": "p_cwilliams",
+      "player": "Caleb Williams",
+      "game": "CHI @ MIA",
+      "market": "Over 1.5 Pass TDs",
+      "type": "Prop",
+      "odds": -123,
+      "status": "approved",
+      "simProb": 66.0,
+      "impProb": 55.2,
+      "edge": 10.8,
+      "sim": { "dist": "poisson", "mean": 2.25, "std": 1.5, "line": 1.5 },
+      "roles": [
+        { "title": "Cuantitativo", "text": "Modelo Poisson(2.25) proyecta 66.0% de probabilidad de 2+ TDs (+10.8% edge)." },
+        { "title": "Mercado / RLM", "text": "Precio limpio en -123 (DK) sin sobreprecio pese a la racha de 7 victorias." },
+        { "title": "Proceso / Uso", "text": "Suma 9 pases de TD en los últimos 4 juegos; Miami cedió 2+ TDs aéreos en 7 de 12." },
+        { "title": "Abogado del Diablo", "text": "Riesgo: ventaja amplia de Bears que reduzca pases al final. Sobrevive porque anota temprano por aire." }
+      ]
+    },
+    {
+      "id": "p_sea",
+      "player": "Seattle Seahawks",
+      "game": "NYG @ SEA",
+      "market": "Seahawks -8.5",
+      "type": "Spread",
+      "odds": -108,
+      "status": "approved",
+      "simProb": 60.5,
+      "impProb": 51.9,
+      "edge": 8.6,
+      "sim": null,
+      "roles": [
+        { "title": "Cuantitativo", "text": "Proyección de margen neto de +10 puntos (20-10) por dominio defensivo." },
+        { "title": "Mercado / RLM", "text": "Señal RLM #1 del domingo: 72% del público está con NYG +8.5, pero dinero sharp empujó la línea hasta -9." },
+        { "title": "Proceso / Uso", "text": "Seattle genera presión #3 de la liga frente a J.J. McCarthy (#24 en EPA bajo presión)." },
+        { "title": "Abogado del Diablo", "text": "Riesgo: cubrir más de un TD en un total bajo (39.5). Sobrevive por respaldo profesional masivo." }
+      ]
+    },
+    {
+      "id": "p_jtaylor",
+      "player": "Jonathan Taylor",
+      "game": "IND @ PHI",
+      "market": "Anytime TD",
+      "type": "TD",
+      "odds": -130,
+      "status": "approved",
+      "simProb": 64.0,
+      "impProb": 56.5,
+      "edge": 7.5,
+      "sim": null,
+      "roles": [
+        { "title": "Cuantitativo", "text": "Probabilidad simulada de 64.0% frente a 56.5% implícita (+7.5% edge)." },
+        { "title": "Mercado / RLM", "text": "El spread bajó de PHI -4.5 a -2.5 confirmando respeto al ataque terrestre de Colts." },
+        { "title": "Proceso / Uso", "text": "Viene de 133 yds y 2 TDs; Filadelfia permite 115.7 rush yds/g a RBs desde Semana 6." },
+        { "title": "Abogado del Diablo", "text": "Riesgo: TD corto robado por el QB. Sobrevive por su monopolio en línea de gol." }
+      ]
+    },
+    {
+      "id": "p_irving",
+      "player": "Bucky Irving",
+      "game": "TB @ BAL",
+      "market": "Anytime TD",
+      "type": "TD",
+      "odds": -150,
+      "status": "approved",
+      "simProb": 67.0,
+      "impProb": 60.0,
+      "edge": 7.0,
+      "sim": null,
+      "roles": [
+        { "title": "Cuantitativo", "text": "67.0% real vs 60.0% implícita (+7.0% edge)." },
+        { "title": "Mercado / RLM", "text": "Momio exigente (-150), pero respaldado por volumen de trabajo élite." },
+        { "title": "Proceso / Uso", "text": "30 acarreos la semana pasada; Baltimore permitió 12 TDs terrestres a RBs en 12 juegos." },
+        { "title": "Abogado del Diablo", "text": "Riesgo: cuota cara si Tampa Bay queda muy abajo. Sobrevive por volumen total." }
+      ]
+    },
+    {
+      "id": "p_szmyt",
+      "player": "Andre Szmyt",
+      "game": "ATL @ CLE",
+      "market": "Over 1.5 Made FGs",
+      "type": "Prop",
+      "odds": -148,
+      "status": "vetoed",
+      "simProb": 65.1,
+      "impProb": 59.7,
+      "edge": 5.4,
+      "sim": { "dist": "poisson", "mean": 2.25, "std": 1.5, "line": 1.5 },
+      "roles": [
+        { "title": "Cuantitativo", "text": "Poisson(2.25) arroja +5.4% de edge — queda por debajo del umbral estricto de +6.0%." },
+        { "title": "Mercado / RLM", "text": "El juice de -148 devora la rentabilidad matemática a largo plazo." },
+        { "title": "Proceso / Uso", "text": "11 juegos seguidos cobrando (25/28 en 2026) en juego de total bajo 35.5." },
+        { "title": "Abogado del Diablo", "text": "VETADO: Excelente racha, pero pagar -148 en condiciones de lluvia y viento de 11 mph rompe disciplina de precio." }
+      ]
+    },
+    {
+      "id": "p_kccin",
+      "player": "Overs Aéreos KC @ CIN",
+      "game": "KC @ CIN",
+      "market": "Over 48.5 / Pass Props",
+      "type": "Spread",
+      "odds": -110,
+      "status": "vetoed",
+      "simProb": 43.0,
+      "impProb": 52.4,
+      "edge": -9.4,
+      "sim": null,
+      "roles": [
+        { "title": "Cuantitativo", "text": "Edge negativo (-9.4%) al ajustar por campo mojado y eficiencia reducida." },
+        { "title": "Mercado / RLM", "text": "El público apuesta al nombre Mahomes vs Burrow e infla el total." },
+        { "title": "Proceso / Uso", "text": "90% de lluvia persistente en Paycor Stadium durante todo el partido." },
+        { "title": "Abogado del Diablo", "text": "VETADO: Zac Taylor advirtió falta de explosividad en lluvia. Mejor ángulo: KC -2.5 terrestre." }
+      ]
+    }
+  ],
+  "games": [
+    { "id": "g1", "slot": "early", "time": "12:00 PM", "matchup": "Falcons (3-9) @ Browns (7-5)", "spread": "CLE -3.5", "total": "35.5", "tag": "Clima 60%", "rlmOrWeather": true, "weather": "45°F · 60% lluvia · 11 mph", "injuries": "CLE OUT: Judkins. ATL Q: Kyle Pitts.", "angle": "CLE -3.5 y Drake London O59.5 (+107)" },
+    { "id": "g2", "slot": "early", "time": "12:00 PM", "matchup": "Bears (7V) @ Dolphins (1-11)", "spread": "CHI -15.5", "total": "41.5", "tag": "Props CHI", "rlmOrWeather": false, "weather": "79°F · 14 mph SE", "injuries": "Ofensiva de Bears sin bajas clave.", "angle": "Evitar -15.5 · Caleb Williams O1.5 Pass TDs y Odunze O22.5" },
+    { "id": "g3", "slot": "early", "time": "12:00 PM", "matchup": "Broncos @ Jets (4-8)", "spread": "DEN -2.5", "total": "43.5", "tag": "RLM Jets", "rlmOrWeather": true, "weather": "48°F · Soleado", "injuries": "Jets salen de semana de descanso.", "angle": "Jets +3 si consigues número clave; Pat Bryant O3.5 Rec (+130)" },
+    { "id": "g4", "slot": "early", "time": "12:00 PM", "matchup": "Texans @ Commanders", "spread": "HOU -3.5", "total": "44.5", "tag": "NO BET", "rlmOrWeather": false, "weather": "51°F · Soleado", "injuries": "HOU OUT: Ersery, Hansen. WAS OUT: McCaffrey, Omenihu.", "angle": "NO BET en -3.5 (número clave 3)." },
+    { "id": "g5", "slot": "early", "time": "12:00 PM", "matchup": "Colts @ Eagles", "spread": "PHI -2.5", "total": "42.5", "tag": "RLM Colts", "rlmOrWeather": true, "weather": "54°F · Soleado", "injuries": "Defensa de Filadelfia desgastada vs carrera.", "angle": "Jonathan Taylor Anytime TD (-130) · Vigilancia Colts +3" },
+    { "id": "g6", "slot": "early", "time": "12:00 PM", "matchup": "Chiefs (9-3) @ Bengals (8-4)", "spread": "KC -2.5", "total": "48.5", "tag": "Lluvia 90%", "rlmOrWeather": true, "weather": "45°F · 90% lluvia persistente", "injuries": "KC OUT: Sneed, Norman-Lott. CIN limpio.", "angle": "Chiefs -2.5 (mejor juego terrestre). NO BET en Overs aéreos." },
+    { "id": "g7", "slot": "early", "time": "12:00 PM", "matchup": "Saints (3-9) @ Panthers (6-6)", "spread": "CAR -5.5", "total": "45.5", "tag": "Local 5-1", "rlmOrWeather": false, "weather": "57°F · 26% lluvia", "injuries": "NO OUT: QB Shough, Donaldson, Brown, Emerson.", "angle": "Panthers -5.5 y Chuba Hubbard Longest Rec O10.5" },
+    { "id": "g8", "slot": "early", "time": "12:00 PM", "matchup": "Buccaneers (4-8) @ Ravens (4-8)", "spread": "BAL -2.5", "total": "43.5", "tag": "TD Value", "rlmOrWeather": false, "weather": "54°F · Soleado", "injuries": "TB OUT: Winfield Jr. BAL OUT: Hendrickson; D: Bateman.", "angle": "Bucky Irving Anytime TD (-150)" },
+    { "id": "g9", "slot": "early", "time": "12:00 PM", "matchup": "Titans (2-10) @ Lions (9-3)", "spread": "DET -9.5", "total": "53.5", "tag": "Domo Alto", "rlmOrWeather": false, "weather": "Domo (Ford Field)", "injuries": "TEN OUT: Dan Moore Jr., Jackson Slater.", "angle": "Amon-Ra St. Brown Anytime TD (-125)" },
+    { "id": "g10", "slot": "late", "time": "3:05 PM", "matchup": "Chargers (1-11) @ Raiders (5-7)", "spread": "LV -2.5", "total": "43.5", "tag": "RLM LAC", "rlmOrWeather": true, "weather": "Domo (Allegiant)", "injuries": "LAC OUT: Vidal, Henley. LV Q: Brock Bowers.", "angle": "Chargers +2.5 (abrió +4) y Ladd McConkey TD" },
+    { "id": "g11", "slot": "late", "time": "3:25 PM", "matchup": "Rams (7-5) @ 49ers (11-1)", "spread": "SF -5.5", "total": "47.5", "tag": "Esperar Q", "rlmOrWeather": false, "weather": "59°F · Soleado", "injuries": "LAR Q: Myles Garrett. SF Q: Mike Evans y Deebo Samuel.", "angle": "Esperar inactivos 1:55 PM MTY antes de entrar." },
+    { "id": "g12", "slot": "late", "time": "3:25 PM", "matchup": "Giants (7-4-1) @ Seahawks (7-5)", "spread": "SEA -8.5", "total": "39.5", "tag": "Sharp #1", "rlmOrWeather": true, "weather": "49°F · 42% lluvia", "injuries": "NYG Q: Tracy Jr. SEA OUT: Lucas, Pritchett.", "angle": "Seahawks -8.5 (RLM puro contra 72% del público)." },
+    { "id": "g13", "slot": "snf", "time": "7:20 PM", "matchup": "Bills (10-2) @ Packers (7-5)", "spread": "BUF -2.5", "total": "50.5", "tag": "SNF", "rlmOrWeather": false, "weather": "33°F · Sin nieve · 5 mph", "injuries": "BUF OUT: Rousseau. GB Q: Josh Jacobs y 3 OL.", "angle": "Bills -2.5 y Over 49.5 / 50.5" }
+  ]
+}

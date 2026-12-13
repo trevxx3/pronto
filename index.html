@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ProBot · NFL Studio Permanente</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-subtle: #F9FAFB;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --accent: #059669;
+      --accent-soft: #ECFDF5;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --warn: #B45309;
+      --warn-soft: #FFFBEB;
+      --selected-bg: #F1F5F9;
+    }
+    html.dark {
+      --bg: #111317;
+      --surface: #181B21;
+      --surface-subtle: #1E222A;
+      --border: #272C35;
+      --border-strong: #363D49;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --accent: #34D399;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.12);
+      --warn: #FBBF24;
+      --warn-soft: rgba(251, 191, 36, 0.12);
+      --selected-bg: #222732;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+    .card-subtle { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; }
+    .pick-row { border-bottom: 1px solid var(--border); transition: background-color 140ms ease; }
+    .pick-row:last-child { border-bottom: none; }
+    .pick-row:hover { background: var(--surface-subtle); }
+    .pick-row.active { background: var(--selected-bg); box-shadow: inset 3px 0 0 var(--accent); }
+    .pick-row.active-veto { background: var(--selected-bg); box-shadow: inset 3px 0 0 var(--danger); }
+    .text-muted { color: var(--text-muted); }
+    .border-base { border-color: var(--border); }
+    .input-clean {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      width: 100%;
+      outline: none;
+    }
+    .input-clean:focus { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      transition: opacity 150ms ease;
+    }
+    html.dark .btn-primary { color: #052E16; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-ghost {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 500;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12px;
+      transition: background-color 150ms ease;
+    }
+    .btn-ghost:hover { background: var(--selected-bg); }
+  </style>
+</head>
+<body>
+  <header class="sticky top-0 z-30 border-b border-base" style="background: var(--surface);">
+    <div class="max-w-[1280px] mx-auto px-5 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full" style="background: var(--accent);"></span>
+          <span class="font-bold text-sm tracking-tight">ProBot <span class="text-muted font-medium">Live</span></span>
+          <span id="hdr-slate" class="hidden md:inline text-xs text-muted border-l border-base pl-3">Cargando jornada...</span>
+        </div>
+        <nav class="flex items-center gap-1" id="top-nav" aria-label="Secciones">
+          <button type="button" data-view="radar" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors">Radar de Picks</button>
+          <button type="button" data-view="slate" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors" id="nav-slate-label">Cartelera</button>
+          <button type="button" data-view="bankroll" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium transition-colors">Banca &amp; CLV</button>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="hidden xl:flex items-center gap-4 text-xs tabular pr-2 border-r border-base">
+          <div><span class="text-muted">Banca:</span> <strong id="top-bankroll">$10,000</strong></div>
+          <div><span class="text-muted">ROI:</span> <strong id="top-roi">+0.0%</strong></div>
+          <div><span class="text-muted">CLV:</span> <strong id="top-clv">—</strong></div>
+        </div>
+        <button type="button" id="reload-json-btn" class="btn-ghost" title="Recargar partidos.json sin refrescar página">↻ Actualizar partidos</button>
+        <button type="button" id="theme-toggle" class="btn-ghost flex items-center gap-1.5" title="Cambiar tema">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label" class="hidden sm:inline">Oscuro Mate</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1280px] mx-auto px-5 py-6">
+    <div id="load-error" class="hidden card p-4 mb-5 text-xs" style="border-color: var(--danger); background: var(--danger-soft); color: var(--danger);">
+      No se pudo leer <code>partidos.json</code>. Asegúrate de abrir la página desde <strong>http://localhost:8125/</strong>.
+    </div>
+
+    <!-- VIEW 1: RADAR DE PICKS -->
+    <section id="view-radar">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h1 class="text-xl font-bold tracking-tight">Radar de Picks · Comité de 4 Roles</h1>
+          <p class="text-xs text-muted mt-0.5">Actualizado: <span id="hdr-updated">—</span> · Selecciona un pick para ver su auditoría y simulación 10K.</p>
+        </div>
+        <div class="flex items-center gap-1.5" id="radar-filters">
+          <button type="button" data-rf="all" id="rf-all" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold">Todos</button>
+          <button type="button" data-rf="approved" id="rf-app" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-medium">Aprobados</button>
+          <button type="button" data-rf="vetoed" id="rf-vet" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-medium">Vetados</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[390px_1fr] gap-6 items-start">
+        <div class="card overflow-hidden">
+          <div class="px-4 py-3 border-b border-base flex items-center justify-between text-[11px] font-semibold text-muted uppercase tracking-wider">
+            <span>Pick / Mercado</span>
+            <span>Edge · Kelly</span>
+          </div>
+          <div id="master-list"></div>
+        </div>
+        <div id="detail-inspector" class="space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CARTELERA 1x1 -->
+    <section id="view-slate" class="hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h1 class="text-xl font-bold tracking-tight">Cartelera · Horario Monterrey</h1>
+          <p class="text-xs text-muted mt-0.5">Haz clic en cualquier partido para desplegar clima, lesiones y ángulo ProBot.</p>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap" id="slate-filters">
+          <button type="button" data-sf="all" class="sf-btn px-3 py-1.5 rounded-lg text-xs font-semibold">Todos</button>
+          <button type="button" data-sf="early" class="sf-btn px-3 py-1.5 rounded-lg text-xs font-medium">12:00 PM</button>
+          <button type="button" data-sf="late" class="sf-btn px-3 py-1.5 rounded-lg text-xs font-medium">3:05 / 3:25 PM</button>
+          <button type="button" data-sf="snf" class="sf-btn px-3 py-1.5 rounded-lg text-xs font-medium">Prime Time</button>
+          <button type="button" data-sf="rlm" class="sf-btn px-3 py-1.5 rounded-lg text-xs font-medium">RLM / Clima</button>
+        </div>
+      </div>
+      <div class="card overflow-hidden" id="slate-accordion"></div>
+    </section>
+
+    <!-- VIEW 3: BANCA & CLV -->
+    <section id="view-bankroll" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-bold tracking-tight">Bitácora de Banca, Kelly &amp; CLV</h1>
+          <p class="text-xs text-muted mt-0.5">Tu historial persiste aunque actualicemos <code>partidos.json</code> cada semana.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="bk-export" class="btn-ghost">Exportar JSON</button>
+          <label class="btn-ghost cursor-pointer">
+            Importar JSON
+            <input id="bk-import" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="card p-4"><div class="text-xs text-muted font-medium">Banca Actual</div><div id="bk-kpi-curr" class="text-2xl font-bold tabular mt-1">$10,000</div></div>
+        <div class="card p-4"><div class="text-xs text-muted font-medium">Ganancia Neta</div><div id="bk-kpi-prof" class="text-2xl font-bold tabular mt-1">$0</div></div>
+        <div class="card p-4"><div class="text-xs text-muted font-medium">ROI Real</div><div id="bk-kpi-roi" class="text-2xl font-bold tabular mt-1">0.0%</div></div>
+        <div class="card p-4"><div class="text-xs text-muted font-medium">CLV Promedio</div><div id="bk-kpi-clv" class="text-2xl font-bold tabular mt-1">—</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-6 items-start">
+        <div class="space-y-4">
+          <div class="card p-5 space-y-3">
+            <h2 class="text-sm font-bold">Parámetros de Gestión</h2>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-[11px] font-medium text-muted mb-1">Banca Inicial (MXN)</label><input id="cfg-bk" type="number" step="500" class="input-clean tabular" value="10000" /></div>
+              <div>
+                <label class="block text-[11px] font-medium text-muted mb-1">Fracción Kelly</label>
+                <select id="cfg-kelly" class="input-clean">
+                  <option value="0.25">0.25x (Conservador)</option>
+                  <option value="0.50">0.50x (Medio)</option>
+                  <option value="0.15">0.15x (Seguro)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <form id="bet-form" class="card p-5 space-y-3">
+            <h2 class="text-sm font-bold">Nueva Apuesta Manual</h2>
+            <div><label class="block text-[11px] font-medium text-muted mb-1">Pick / Mercado</label><input id="f-pick" type="text" required placeholder="Ej. Drake London O59.5 Rec Yds" class="input-clean" /></div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-[11px] font-medium text-muted mb-1">Tipo</label><select id="f-type" class="input-clean"><option value="Prop">Prop</option><option value="TD">Anytime TD</option><option value="Spread">Spread</option></select></div>
+              <div><label class="block text-[11px] font-medium text-muted mb-1">Stake (MXN)</label><input id="f-stake" type="number" step="50" required value="500" class="input-clean tabular" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="block text-[11px] font-medium text-muted mb-1">Momio Tomado</label><input id="f-odds" type="number" required value="107" class="input-clean tabular" /></div>
+              <div><label class="block text-[11px] font-medium text-muted mb-1">Cierre (Opcional)</label><input id="f-close" type="number" placeholder="-115" class="input-clean tabular" /></div>
+            </div>
+            <button type="submit" class="btn-primary w-full">Guardar Apuesta</button>
+          </form>
+        </div>
+
+        <div class="space-y-5">
+          <div class="card p-5">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-bold">Evolución de Banca</h2>
+              <button type="button" id="bk-reset" class="text-xs font-medium" style="color: var(--danger);">Reiniciar historial</button>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="bk-chart"></canvas></div>
+          </div>
+          <div class="card p-5">
+            <h2 class="text-sm font-bold mb-3">Historial Registrado</h2>
+            <div id="bk-table" class="overflow-x-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200" style="background: var(--text); color: var(--bg);">
+    Actualizado
+  </div>
+
+  <script>
+    let PICKS = [];
+    let GAMES = [];
+
+    const state = {
+      view: 'radar',
+      radarFilter: 'all',
+      selectedPickId: null,
+      slateFilter: 'all',
+      openGameId: null,
+      dark: false,
+      bankrollInitial: 10000,
+      kellyFraction: 0.25,
+      bets: []
+    };
+
+    let mcChart = null;
+    let bkChart = null;
+
+    try {
+      const saved = localStorage.getItem('probot_v51_state');
+      if (saved) {
+        const p = JSON.parse(saved);
+        if (typeof p.dark === 'boolean') state.dark = p.dark;
+        if (typeof p.bankrollInitial === 'number') state.bankrollInitial = p.bankrollInitial;
+        if (typeof p.kellyFraction === 'number') state.kellyFraction = p.kellyFraction;
+        if (Array.isArray(p.bets)) state.bets = p.bets;
+      }
+    } catch (e) {}
+
+    function persist() {
+      try {
+        localStorage.setItem('probot_v51_state', JSON.stringify({
+          dark: state.dark, bankrollInitial: state.bankrollInitial, kellyFraction: state.kellyFraction, bets: state.bets
+        }));
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', state.dark);
+      document.getElementById('theme-icon').textContent = state.dark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = state.dark ? 'Claro Editorial' : 'Oscuro Mate';
+    }
+
+    function decOdds(o) { return o > 0 ? o / 100 + 1 : 100 / Math.abs(o) + 1; }
+    function impProb(o) { return 1 / decOdds(o); }
+    function kellyFrac(prob, odds) {
+      const b = decOdds(odds) - 1;
+      if (b <= 0) return 0;
+      return Math.max(0, ((b * prob - (1 - prob)) / b) * state.kellyFraction);
+    }
+    function clv(taken, close) {
+      if (close === null || close === '' || isNaN(Number(close))) return null;
+      return (impProb(Number(close)) - impProb(Number(taken))) * 100;
+    }
+
+    function bkStats() {
+      let profit = 0, staked = 0;
+      const clvs = [], equity = [state.bankrollInitial];
+      state.bets.forEach(b => {
+        const c = clv(b.odds, b.closeOdds);
+        if (c !== null) clvs.push(c);
+        if (b.status === 'won') { profit += b.stake * (decOdds(b.odds) - 1); staked += b.stake; equity.push(Math.round(state.bankrollInitial + profit)); }
+        else if (b.status === 'lost') { profit -= b.stake; staked += b.stake; equity.push(Math.round(state.bankrollInitial + profit)); }
+      });
+      return { current: state.bankrollInitial + profit, profit, roi: staked > 0 ? (profit / staked) * 100 : 0, avgClv: clvs.length ? clvs.reduce((a, x) => a + x, 0) / clvs.length : null, equity };
+    }
+
+    function updateTopStats() {
+      const s = bkStats();
+      document.getElementById('top-bankroll').textContent = '$' + Math.round(s.current).toLocaleString('es-MX');
+      document.getElementById('top-roi').textContent = `${s.roi >= 0 ? '+' : ''}${s.roi.toFixed(1)}%`;
+      document.getElementById('top-clv').textContent = s.avgClv === null ? '—' : `${s.avgClv >= 0 ? '+' : ''}${s.avgClv.toFixed(1)}%`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      setTimeout(() => t.classList.add('opacity-0'), 1800);
+    }
+
+    async function loadPartidosJson(notify = false) {
+      try {
+        const res = await fetch('./partidos.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        PICKS = Array.isArray(data.picks) ? data.picks : [];
+        GAMES = Array.isArray(data.games) ? data.games : [];
+
+        document.getElementById('load-error').classList.add('hidden');
+        document.getElementById('hdr-slate').textContent = data.slateTitle || 'NFL Jornada';
+        document.getElementById('hdr-updated').textContent = data.updatedAt || 'Ahora';
+        document.getElementById('nav-slate-label').textContent = `Cartelera (${GAMES.length})`;
+
+        const appCount = PICKS.filter(p => p.status === 'approved').length;
+        const vetCount = PICKS.filter(p => p.status === 'vetoed').length;
+        document.getElementById('rf-all').textContent = `Todos (${PICKS.length})`;
+        document.getElementById('rf-app').textContent = `Aprobados (${appCount})`;
+        document.getElementById('rf-vet').textContent = `Vetados (${vetCount})`;
+
+        if (!PICKS.some(p => p.id === state.selectedPickId)) state.selectedPickId = PICKS[0]?.id || null;
+        if (!GAMES.some(g => g.id === state.openGameId)) state.openGameId = GAMES[0]?.id || null;
+
+        setView(state.view);
+        if (notify) showToast('Partidos actualizados desde partidos.json');
+      } catch (err) {
+        document.getElementById('load-error').classList.remove('hidden');
+      }
+    }
+
+    function renderMasterList() {
+      const list = PICKS.filter(p => state.radarFilter === 'all' || p.status === state.radarFilter);
+      if (!list.some(p => p.id === state.selectedPickId) && list.length) state.selectedPickId = list[0].id;
+      const bk = bkStats().current;
+
+      if (!list.length) {
+        document.getElementById('master-list').innerHTML = `<div class="p-6 text-center text-xs text-muted">Sin picks en este filtro.</div>`;
+        return;
+      }
+
+      document.getElementById('master-list').innerHTML = list.map(p => {
+        const isSel = p.id === state.selectedPickId;
+        const ok = p.status === 'approved';
+        const kAmt = Math.round(bk * kellyFrac(p.simProb / 100, p.odds));
+        const activeClass = isSel ? (ok ? 'active' : 'active-veto') : '';
+        return `
+          <button type="button" data-select-pick="${p.id}" class="pick-row w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 ${activeClass}">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background: ${ok ? 'var(--accent)' : 'var(--danger)'};"></span>
+                <span class="text-sm font-semibold truncate">${p.player}</span>
+                <span class="text-[11px] text-muted shrink-0">${p.game}</span>
+              </div>
+              <div class="text-xs text-muted mt-0.5 pl-4 tabular">${p.market} · <strong style="color: var(--text);">${p.odds > 0 ? '+' + p.odds : p.odds}</strong></div>
+            </div>
+            <div class="text-right shrink-0 tabular">
+              <div class="text-xs font-bold" style="color: ${ok ? 'var(--accent)' : 'var(--danger)'};">${p.edge >= 0 ? '+' : ''}${p.edge.toFixed(1)}%</div>
+              <div class="text-[11px] text-muted">${ok ? '$' + kAmt : 'Vetado'}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function randn() {
+      let u = 0, v = 0;
+      while (!u) u = Math.random();
+      while (!v) v = Math.random();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+    }
+    function samplePoisson(lam) {
+      const L = Math.exp(-lam); let k = 0, p = 1;
+      do { k++; p *= Math.random(); } while (p > L);
+      return k - 1;
+    }
+    function sampleLogNormal(m, s) {
+      const s2 = Math.log(1 + (s / m) ** 2);
+      return Math.exp(Math.log(m) - 0.5 * s2 + Math.sqrt(s2) * randn());
+    }
+
+    function runInspectorSim(pick) {
+      if (!pick.sim) return;
+      const mean = Math.max(0.1, Number(document.getElementById('ins-mean').value) || pick.sim.mean);
+      const std = Math.max(0.1, Number(document.getElementById('ins-std').value) || pick.sim.std);
+      const line = Number(document.getElementById('ins-line').value) || pick.sim.line;
+      const sims = 10000;
+      const draws = new Array(sims);
+      let hits = 0;
+      for (let i = 0; i < sims; i++) {
+        const v = pick.sim.dist === 'poisson' ? samplePoisson(mean) : sampleLogNormal(mean, std);
+        draws[i] = v;
+        if (v > line) hits++;
+      }
+      draws.sort((a, b) => a - b);
+      const p50 = draws[5000], p25 = draws[2500], p75 = draws[7500], p98 = draws[9800];
+      const prob = hits / sims, imp = impProb(pick.odds), edge = (prob - imp) * 100;
+
+      document.getElementById('ins-sim-summary').innerHTML =
+        `Mediana P50: <strong>${p50.toFixed(1)}</strong> (IQR ${p25.toFixed(1)}–${p75.toFixed(1)}) · Prob. Sim: <strong>${(prob * 100).toFixed(1)}%</strong> · Edge: <strong style="color:${edge >= 6 ? 'var(--accent)' : 'var(--danger)'}">${edge >= 0 ? '+' : ''}${edge.toFixed(1)}%</strong>`;
+
+      let labels = [], counts = [], colors = [];
+      if (pick.sim.dist === 'poisson') {
+        const maxK = Math.min(12, Math.max(6, Math.ceil(p98) + 1));
+        counts = new Array(maxK + 1).fill(0);
+        draws.forEach(v => counts[Math.min(maxK, Math.round(v))]++);
+        labels = counts.map((_, k) => k === maxK ? `${k}+` : String(k));
+        colors = counts.map((_, k) => k > line ? '#10B981' : (state.dark ? '#334155' : '#CBD5E1'));
+      } else {
+        const bins = 12, maxV = Math.max(line * 1.5, p98), step = maxV / bins;
+        counts = new Array(bins).fill(0);
+        draws.forEach(v => counts[Math.min(bins - 1, Math.floor(v / step))]++);
+        labels = counts.map((_, b) => String(Math.round(b * step)));
+        colors = counts.map((_, b) => ((b + 0.5) * step) > line ? '#10B981' : (state.dark ? '#334155' : '#CBD5E1'));
+      }
+
+      const ctx = document.getElementById('ins-chart').getContext('2d');
+      if (mcChart) mcChart.destroy();
+      mcChart = new Chart(ctx, {
+        type: 'bar',
+        data: { labels, datasets: [{ data: counts.map(c => Number(((c / sims) * 100).toFixed(1))), backgroundColor: colors, borderRadius: 5 }] },
+        options: {
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: state.dark ? '#94A3B8' : '#64748B', font: { size: 10 } } },
+            y: { grid: { color: state.dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)' }, ticks: { color: state.dark ? '#94A3B8' : '#64748B', font: { size: 10 }, callback: v => v + '%' } }
+          }
+        }
+      });
+    }
+
+    function renderInspector() {
+      const p = PICKS.find(x => x.id === state.selectedPickId) || PICKS[0];
+      if (!p) { document.getElementById('detail-inspector').innerHTML = ''; return; }
+      const ok = p.status === 'approved';
+      const bk = bkStats().current;
+      const kAmt = Math.round(bk * kellyFrac(p.simProb / 100, p.odds));
+
+      document.getElementById('detail-inspector').innerHTML = `
+        <div class="card p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-base">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background: ${ok ? 'var(--accent-soft)' : 'var(--danger-soft)'}; color: ${ok ? 'var(--accent)' : 'var(--danger)'};">
+                  ${ok ? 'Aprobado · 4/4 Roles' : 'Vetado · Abogado del Diablo'}
+                </span>
+                <span class="text-xs text-muted">${p.game} · ${p.type}</span>
+              </div>
+              <h2 class="text-2xl font-bold tracking-tight">${p.player}</h2>
+              <div class="text-sm text-muted mt-0.5 tabular">${p.market} · <strong style="color: var(--text);">${p.odds > 0 ? '+' + p.odds : p.odds}</strong></div>
+            </div>
+            ${ok ? `<button type="button" id="ins-log-btn" class="btn-primary">+ Registrar ($${kAmt} MXN)</button>` : ''}
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
+            <div class="card-subtle p-3"><div class="text-[11px] text-muted">Prob. Real</div><div class="text-lg font-bold tabular mt-0.5">${p.simProb.toFixed(1)}%</div></div>
+            <div class="card-subtle p-3"><div class="text-[11px] text-muted">Implícita</div><div class="text-lg font-bold tabular mt-0.5 text-muted">${p.impProb.toFixed(1)}%</div></div>
+            <div class="card-subtle p-3"><div class="text-[11px] text-muted">Edge</div><div class="text-lg font-bold tabular mt-0.5" style="color: ${ok ? 'var(--accent)' : 'var(--danger)'};">${p.edge >= 0 ? '+' : ''}${p.edge.toFixed(1)}%</div></div>
+            <div class="card-subtle p-3"><div class="text-[11px] text-muted">Kelly (${state.kellyFraction}x)</div><div class="text-lg font-bold tabular mt-0.5">${ok ? '$' + kAmt : '$0'}</div></div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            ${p.roles.map((r, i) => {
+              const isDevil = i === 3;
+              const bgStyle = isDevil ? `background: ${ok ? 'var(--warn-soft)' : 'var(--danger-soft)'};` : '';
+              return `
+                <div class="card-subtle p-4" style="${bgStyle}">
+                  <div class="text-xs font-bold mb-1" style="color: ${isDevil ? (ok ? 'var(--warn)' : 'var(--danger)') : 'var(--text)'};">${i + 1}. ${r.title}</div>
+                  <p class="text-xs text-muted leading-relaxed">${r.text}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        ${p.sim ? `
+          <div class="card p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-sm font-bold">Simulador Monte Carlo Integrado (10,000 corridas)</h3>
+                <p id="ins-sim-summary" class="text-xs text-muted mt-0.5 tabular">Calculando...</p>
+              </div>
+              <button type="button" id="ins-rerun-btn" class="btn-ghost">Recalcular 10K</button>
+            </div>
+            <div class="grid grid-cols-3 gap-3 mb-4">
+              <div><label class="block text-[11px] text-muted mb-1">Media Proyectada</label><input id="ins-mean" type="number" step="0.5" value="${p.sim.mean}" class="input-clean tabular" /></div>
+              <div><label class="block text-[11px] text-muted mb-1">Volatilidad (StdDev)</label><input id="ins-std" type="number" step="0.5" value="${p.sim.std}" class="input-clean tabular" /></div>
+              <div><label class="block text-[11px] text-muted mb-1">Línea Sportsbook</label><input id="ins-line" type="number" step="0.5" value="${p.sim.line}" class="input-clean tabular" /></div>
+            </div>
+            <div class="relative h-52 w-full"><canvas id="ins-chart"></canvas></div>
+          </div>
+        ` : ''}
+      `;
+
+      const logBtn = document.getElementById('ins-log-btn');
+      if (logBtn) {
+        logBtn.addEventListener('click', () => {
+          state.bets.push({ id: 'b_' + Date.now(), pick: `${p.player} · ${p.market}`, type: p.type, odds: p.odds, closeOdds: null, stake: Math.max(100, kAmt), status: 'pending' });
+          persist(); updateTopStats(); showToast(`Registrado ($${Math.max(100, kAmt)} MXN)`);
+        });
+      }
+      if (p.sim) {
+        runInspectorSim(p);
+        document.getElementById('ins-rerun-btn').addEventListener('click', () => runInspectorSim(p));
+      }
+    }
+
+    function renderSlate() {
+      const list = GAMES.filter(g => {
+        if (state.slateFilter === 'all') return true;
+        if (state.slateFilter === 'rlm') return g.rlmOrWeather;
+        return g.slot === state.slateFilter;
+      });
+      document.getElementById('slate-accordion').innerHTML = list.map(g => {
+        const open = g.id === state.openGameId;
+        return `
+          <div class="border-b border-base last:border-b-0">
+            <button type="button" data-open-game="${g.id}" class="w-full px-5 py-3.5 flex items-center justify-between gap-4 text-left" style="${open ? 'background: var(--surface-subtle);' : ''}">
+              <div class="flex items-center gap-4 min-w-0">
+                <span class="text-xs text-muted tabular w-16 shrink-0">${g.time}</span>
+                <span class="text-sm font-semibold truncate">${g.matchup}</span>
+              </div>
+              <div class="flex items-center gap-4 shrink-0 text-xs tabular">
+                <span class="font-semibold hidden sm:inline">${g.spread}</span>
+                <span class="text-muted hidden sm:inline">O/U ${g.total}</span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background: var(--selected-bg);">${g.tag}</span>
+                <span class="text-muted">${open ? '−' : '+'}</span>
+              </div>
+            </button>
+            ${open ? `
+              <div class="px-5 pb-4 pt-1 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs" style="background: var(--surface-subtle);">
+                <div class="card p-3"><div class="text-[11px] text-muted font-semibold mb-1">Clima &amp; Líneas</div><div>${g.spread} · O/U ${g.total}</div><div class="text-muted mt-0.5">${g.weather}</div></div>
+                <div class="card p-3"><div class="text-[11px] text-muted font-semibold mb-1">Lesiones Clave</div><div class="text-muted leading-relaxed">${g.injuries}</div></div>
+                <div class="card p-3"><div class="text-[11px] font-semibold mb-1" style="color: var(--accent);">Ángulo ProBot</div><div class="font-medium leading-relaxed">${g.angle}</div></div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBankroll() {
+      const s = bkStats();
+      document.getElementById('cfg-bk').value = state.bankrollInitial;
+      document.getElementById('cfg-kelly').value = String(state.kellyFraction);
+      document.getElementById('bk-kpi-curr').textContent = '$' + Math.round(s.current).toLocaleString('es-MX');
+      document.getElementById('bk-kpi-prof').textContent = `${s.profit >= 0 ? '+' : ''}$${Math.round(s.profit).toLocaleString('es-MX')}`;
+      document.getElementById('bk-kpi-roi').textContent = `${s.roi >= 0 ? '+' : ''}${s.roi.toFixed(1)}%`;
+      document.getElementById('bk-kpi-clv').textContent = s.avgClv === null ? '—' : `${s.avgClv >= 0 ? '+' : ''}${s.avgClv.toFixed(1)}%`;
+
+      const tbl = document.getElementById('bk-table');
+      if (!state.bets.length) {
+        tbl.innerHTML = `<div class="text-center py-8 text-xs text-muted">Sin apuestas registradas aún.</div>`;
+      } else {
+        tbl.innerHTML = `
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-base text-[11px] text-muted">
+                <th class="py-2 pr-3">Pick</th><th class="py-2 pr-3">Momio / Cierre</th><th class="py-2 pr-3">CLV</th><th class="py-2 pr-3">Stake</th><th class="py-2 pr-3">Estado</th><th class="py-2"></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y border-base">
+              ${state.bets.map(b => {
+                const c = clv(b.odds, b.closeOdds);
+                return `
+                  <tr>
+                    <td class="py-2.5 pr-3"><div class="font-semibold">${b.pick}</div><div class="text-[11px] text-muted">${b.type}</div></td>
+                    <td class="py-2.5 pr-3 tabular"><strong>${b.odds > 0 ? '+' + b.odds : b.odds}</strong> / <input type="number" data-bk-close="${b.id}" value="${b.closeOdds ?? ''}" placeholder="Cierre" class="input-clean inline-block !w-20 !py-1 !px-2 text-xs" /></td>
+                    <td class="py-2.5 pr-3 tabular font-semibold" style="color:${c === null ? 'var(--text-muted)' : (c >= 0 ? 'var(--accent)' : 'var(--danger)')};">${c === null ? '—' : `${c >= 0 ? '+' : ''}${c.toFixed(1)}%`}</td>
+                    <td class="py-2.5 pr-3 tabular font-semibold">$${b.stake}</td>
+                    <td class="py-2.5 pr-3">
+                      <select data-bk-status="${b.id}" class="input-clean !w-28 !py-1 text-xs">
+                        <option value="pending" ${b.status === 'pending' ? 'selected' : ''}>Pendiente</option>
+                        <option value="won" ${b.status === 'won' ? 'selected' : ''}>Ganada</option>
+                        <option value="lost" ${b.status === 'lost' ? 'selected' : ''}>Perdida</option>
+                        <option value="push" ${b.status === 'push' ? 'selected' : ''}>Push</option>
+                      </select>
+                    </td>
+                    <td class="py-2.5 text-right"><button type="button" data-bk-del="${b.id}" class="text-xs font-bold" style="color:var(--danger);">✕</button></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      const ctx = document.getElementById('bk-chart').getContext('2d');
+      if (bkChart) bkChart.destroy();
+      bkChart = new Chart(ctx, {
+        type: 'line',
+        data: { labels: s.equity.map((_, i) => i === 0 ? 'Inicio' : `#${i}`), datasets: [{ data: s.equity, borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.1)', fill: true, tension: 0.25, pointRadius: 3 }] },
+        options: {
+          responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: state.dark ? '#94A3B8' : '#64748B', font: { size: 10 } } },
+            y: { grid: { color: state.dark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)' }, ticks: { color: state.dark ? '#94A3B8' : '#64748B', font: { size: 10 }, callback: v => '$' + v } }
+          }
+        }
+      });
+    }
+
+    function setView(v) {
+      state.view = v;
+      ['radar', 'slate', 'bankroll'].forEach(k => document.getElementById('view-' + k).classList.toggle('hidden', k !== v));
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.view === v;
+        btn.style.background = active ? 'var(--selected-bg)' : 'transparent';
+        btn.style.color = active ? 'var(--text)' : 'var(--text-muted)';
+        btn.classList.toggle('font-semibold', active);
+      });
+      if (v === 'radar') { renderMasterList(); renderInspector(); }
+      if (v === 'slate') renderSlate();
+      if (v === 'bankroll') renderBankroll();
+      updateTopStats();
+    }
+
+    function updateFilterPills(selector, attr, activeVal) {
+      document.querySelectorAll(selector).forEach(btn => {
+        const on = btn.dataset[attr] === activeVal;
+        btn.style.background = on ? 'var(--text)' : 'var(--surface)';
+        btn.style.color = on ? 'var(--bg)' : 'var(--text-muted)';
+        btn.style.border = on ? '1px solid var(--text)' : '1px solid var(--border)';
+      });
+    }
+
+    document.getElementById('top-nav').addEventListener('click', e => { const b = e.target.closest('.nav-tab'); if (b) setView(b.dataset.view); });
+    document.getElementById('reload-json-btn').addEventListener('click', () => loadPartidosJson(true));
+    document.getElementById('theme-toggle').addEventListener('click', () => { state.dark = !state.dark; applyTheme(); persist(); setView(state.view); });
+    document.getElementById('radar-filters').addEventListener('click', e => { const b = e.target.closest('.rf-btn'); if (!b) return; state.radarFilter = b.dataset.rf; updateFilterPills('.rf-btn', 'rf', state.radarFilter); renderMasterList(); renderInspector(); });
+    document.getElementById('master-list').addEventListener('click', e => { const b = e.target.closest('[data-select-pick]'); if (!b) return; state.selectedPickId = b.dataset.selectPick; renderMasterList(); renderInspector(); });
+    document.getElementById('slate-filters').addEventListener('click', e => { const b = e.target.closest('.sf-btn'); if (!b) return; state.slateFilter = b.dataset.sf; updateFilterPills('.sf-btn', 'sf', state.slateFilter); renderSlate(); });
+    document.getElementById('slate-accordion').addEventListener('click', e => { const b = e.target.closest('[data-open-game]'); if (!b) return; state.openGameId = state.openGameId === b.dataset.openGame ? null : b.dataset.openGame; renderSlate(); });
+    document.getElementById('cfg-bk').addEventListener('change', e => { state.bankrollInitial = Math.max(100, Number(e.target.value) || 10000); persist(); renderBankroll(); updateTopStats(); });
+    document.getElementById('cfg-kelly').addEventListener('change', e => { state.kellyFraction = Number(e.target.value) || 0.25; persist(); renderBankroll(); updateTopStats(); });
+    document.getElementById('bet-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const cRaw = document.getElementById('f-close').value.trim();
+      state.bets.push({ id: 'b_' + Date.now(), pick: document.getElementById('f-pick').value.trim(), type: document.getElementById('f-type').value, stake: Math.max(10, Number(document.getElementById('f-stake').value) || 100), odds: Number(document.getElementById('f-odds').value) || -110, closeOdds: cRaw === '' ? null : Number(cRaw), status: 'pending' });
+      persist(); document.getElementById('f-pick').value = ''; document.getElementById('f-close').value = ''; renderBankroll(); updateTopStats(); showToast('Apuesta guardada');
+    });
+    document.getElementById('bk-table').addEventListener('change', e => {
+      const st = e.target.closest('[data-bk-status]'); if (st) { const b = state.bets.find(x => x.id === st.dataset.bkStatus); if (b) { b.status = st.value; persist(); renderBankroll(); updateTopStats(); } return; }
+      const cl = e.target.closest('[data-bk-close]'); if (cl) { const b = state.bets.find(x => x.id === cl.dataset.bkClose); if (b) { b.closeOdds = cl.value.trim() === '' ? null : Number(cl.value); persist(); renderBankroll(); updateTopStats(); } }
+    });
+    document.getElementById('bk-table').addEventListener('click', e => { const d = e.target.closest('[data-bk-del]'); if (!d) return; state.bets = state.bets.filter(x => x.id !== d.dataset.bkDel); persist(); renderBankroll(); updateTopStats(); });
+    document.getElementById('bk-reset').addEventListener('click', () => { state.bets = []; persist(); renderBankroll(); updateTopStats(); showToast('Historial reiniciado'); });
+    document.getElementById('bk-export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ bankrollInitial: state.bankrollInitial, kellyFraction: state.kellyFraction, bets: state.bets }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'probot_bankroll.json'; a.click(); URL.revokeObjectURL(url); showToast('JSON exportado');
+    });
+    document.getElementById('bk-import').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+      r.onload = () => { try { const d = JSON.parse(r.result); if (typeof d.bankrollInitial === 'number') state.bankrollInitial = d.bankrollInitial; if (typeof d.kellyFraction === 'number') state.kellyFraction = d.kellyFraction; if (Array.isArray(d.bets)) state.bets = d.bets; persist(); renderBankroll(); updateTopStats(); showToast('JSON importado'); } catch (err) { showToast('JSON inválido'); } };
+      r.readAsText(f);
+    });
+
+    applyTheme();
+    updateFilterPills('.rf-btn', 'rf', state.radarFilter);
+    updateFilterPills('.sf-btn', 'sf', state.slateFilter);
+    loadPartidosJson(false);
+  </script>
+</body>
+</html>
