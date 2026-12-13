@@ -1,13 +1,13 @@
 {
   "slateTitle": "NFL Semana 14 · Domingo 13 Dic 2026",
-  "updatedAt": "13 Dic 2026 · 00:11 MTY",
+  "updatedAt": "13 Dic 2026 · 02:28 MTY",
   "picks": [
     {
       "id": "p_london",
       "player": "Drake London",
       "game": "ATL @ CLE",
       "market": "Over 59.5 Rec Yds",
-      "type": "Prop",
+      "type": "Prop de Línea",
       "odds": 107,
       "status": "approved",
       "simProb": 64.4,
@@ -26,7 +26,7 @@
       "player": "Rome Odunze",
       "game": "CHI @ MIA",
       "market": "Longest Rec O22.5 Yds",
-      "type": "Prop",
+      "type": "Prop de Línea",
       "odds": -120,
       "status": "approved",
       "simProb": 69.7,
@@ -45,7 +45,7 @@
       "player": "Caleb Williams",
       "game": "CHI @ MIA",
       "market": "Over 1.5 Pass TDs",
-      "type": "Prop",
+      "type": "Prop de Línea",
       "odds": -123,
       "status": "approved",
       "simProb": 66.0,
@@ -64,7 +64,7 @@
       "player": "Seattle Seahawks",
       "game": "NYG @ SEA",
       "market": "Seahawks -8.5",
-      "type": "Spread",
+      "type": "ML / Hándicap",
       "odds": -108,
       "status": "approved",
       "simProb": 60.5,
@@ -83,7 +83,7 @@
       "player": "Jonathan Taylor",
       "game": "IND @ PHI",
       "market": "Anytime TD",
-      "type": "TD",
+      "type": "Prop de TD",
       "odds": -130,
       "status": "approved",
       "simProb": 64.0,
@@ -102,7 +102,7 @@
       "player": "Bucky Irving",
       "game": "TB @ BAL",
       "market": "Anytime TD",
-      "type": "TD",
+      "type": "Prop de TD",
       "odds": -150,
       "status": "approved",
       "simProb": 67.0,
@@ -121,7 +121,7 @@
       "player": "Andre Szmyt",
       "game": "ATL @ CLE",
       "market": "Over 1.5 Made FGs",
-      "type": "Prop",
+      "type": "Prop de Línea",
       "odds": -148,
       "status": "vetoed",
       "simProb": 65.1,
@@ -140,7 +140,7 @@
       "player": "Overs Aéreos KC @ CIN",
       "game": "KC @ CIN",
       "market": "Over 48.5 / Pass Props",
-      "type": "Spread",
+      "type": "Total / Línea",
       "odds": -110,
       "status": "vetoed",
       "simProb": 43.0,
@@ -156,18 +156,225 @@
     }
   ],
   "games": [
-    { "id": "g1", "slot": "early", "time": "12:00 PM", "matchup": "Falcons (3-9) @ Browns (7-5)", "spread": "CLE -3.5", "total": "35.5", "tag": "Clima 60%", "rlmOrWeather": true, "weather": "45°F · 60% lluvia · 11 mph", "injuries": "CLE OUT: Judkins. ATL Q: Kyle Pitts.", "angle": "CLE -3.5 y Drake London O59.5 (+107)" },
-    { "id": "g2", "slot": "early", "time": "12:00 PM", "matchup": "Bears (7V) @ Dolphins (1-11)", "spread": "CHI -15.5", "total": "41.5", "tag": "Props CHI", "rlmOrWeather": false, "weather": "79°F · 14 mph SE", "injuries": "Ofensiva de Bears sin bajas clave.", "angle": "Evitar -15.5 · Caleb Williams O1.5 Pass TDs y Odunze O22.5" },
-    { "id": "g3", "slot": "early", "time": "12:00 PM", "matchup": "Broncos @ Jets (4-8)", "spread": "DEN -2.5", "total": "43.5", "tag": "RLM Jets", "rlmOrWeather": true, "weather": "48°F · Soleado", "injuries": "Jets salen de semana de descanso.", "angle": "Jets +3 si consigues número clave; Pat Bryant O3.5 Rec (+130)" },
-    { "id": "g4", "slot": "early", "time": "12:00 PM", "matchup": "Texans @ Commanders", "spread": "HOU -3.5", "total": "44.5", "tag": "NO BET", "rlmOrWeather": false, "weather": "51°F · Soleado", "injuries": "HOU OUT: Ersery, Hansen. WAS OUT: McCaffrey, Omenihu.", "angle": "NO BET en -3.5 (número clave 3)." },
-    { "id": "g5", "slot": "early", "time": "12:00 PM", "matchup": "Colts @ Eagles", "spread": "PHI -2.5", "total": "42.5", "tag": "RLM Colts", "rlmOrWeather": true, "weather": "54°F · Soleado", "injuries": "Defensa de Filadelfia desgastada vs carrera.", "angle": "Jonathan Taylor Anytime TD (-130) · Vigilancia Colts +3" },
-    { "id": "g6", "slot": "early", "time": "12:00 PM", "matchup": "Chiefs (9-3) @ Bengals (8-4)", "spread": "KC -2.5", "total": "48.5", "tag": "Lluvia 90%", "rlmOrWeather": true, "weather": "45°F · 90% lluvia persistente", "injuries": "KC OUT: Sneed, Norman-Lott. CIN limpio.", "angle": "Chiefs -2.5 (mejor juego terrestre). NO BET en Overs aéreos." },
-    { "id": "g7", "slot": "early", "time": "12:00 PM", "matchup": "Saints (3-9) @ Panthers (6-6)", "spread": "CAR -5.5", "total": "45.5", "tag": "Local 5-1", "rlmOrWeather": false, "weather": "57°F · 26% lluvia", "injuries": "NO OUT: QB Shough, Donaldson, Brown, Emerson.", "angle": "Panthers -5.5 y Chuba Hubbard Longest Rec O10.5" },
-    { "id": "g8", "slot": "early", "time": "12:00 PM", "matchup": "Buccaneers (4-8) @ Ravens (4-8)", "spread": "BAL -2.5", "total": "43.5", "tag": "TD Value", "rlmOrWeather": false, "weather": "54°F · Soleado", "injuries": "TB OUT: Winfield Jr. BAL OUT: Hendrickson; D: Bateman.", "angle": "Bucky Irving Anytime TD (-150)" },
-    { "id": "g9", "slot": "early", "time": "12:00 PM", "matchup": "Titans (2-10) @ Lions (9-3)", "spread": "DET -9.5", "total": "53.5", "tag": "Domo Alto", "rlmOrWeather": false, "weather": "Domo (Ford Field)", "injuries": "TEN OUT: Dan Moore Jr., Jackson Slater.", "angle": "Amon-Ra St. Brown Anytime TD (-125)" },
-    { "id": "g10", "slot": "late", "time": "3:05 PM", "matchup": "Chargers (1-11) @ Raiders (5-7)", "spread": "LV -2.5", "total": "43.5", "tag": "RLM LAC", "rlmOrWeather": true, "weather": "Domo (Allegiant)", "injuries": "LAC OUT: Vidal, Henley. LV Q: Brock Bowers.", "angle": "Chargers +2.5 (abrió +4) y Ladd McConkey TD" },
-    { "id": "g11", "slot": "late", "time": "3:25 PM", "matchup": "Rams (7-5) @ 49ers (11-1)", "spread": "SF -5.5", "total": "47.5", "tag": "Esperar Q", "rlmOrWeather": false, "weather": "59°F · Soleado", "injuries": "LAR Q: Myles Garrett. SF Q: Mike Evans y Deebo Samuel.", "angle": "Esperar inactivos 1:55 PM MTY antes de entrar." },
-    { "id": "g12", "slot": "late", "time": "3:25 PM", "matchup": "Giants (7-4-1) @ Seahawks (7-5)", "spread": "SEA -8.5", "total": "39.5", "tag": "Sharp #1", "rlmOrWeather": true, "weather": "49°F · 42% lluvia", "injuries": "NYG Q: Tracy Jr. SEA OUT: Lucas, Pritchett.", "angle": "Seahawks -8.5 (RLM puro contra 72% del público)." },
-    { "id": "g13", "slot": "snf", "time": "7:20 PM", "matchup": "Bills (10-2) @ Packers (7-5)", "spread": "BUF -2.5", "total": "50.5", "tag": "SNF", "rlmOrWeather": false, "weather": "33°F · Sin nieve · 5 mph", "injuries": "BUF OUT: Rousseau. GB Q: Josh Jacobs y 3 OL.", "angle": "Bills -2.5 y Over 49.5 / 50.5" }
+    {
+      "id": "g1",
+      "slot": "early",
+      "time": "12:00 PM",
+      "matchup": "Falcons (3-9) @ Browns (7-5)",
+      "spread": "CLE -3.5",
+      "total": "35.5",
+      "tag": "Clima 60%",
+      "rlmOrWeather": true,
+      "weather": "45°F · 60% lluvia · 11 mph",
+      "injuries": "CLE OUT: Judkins. ATL Q: Kyle Pitts.",
+      "analysis": "Partido de total mínimo (35.5) en Cleveland con lluvia y viento moderado. La defensiva local presiona bien a un Atlanta obligado a lanzar abajo en el marcador, lo que dispara el piso de targets para Drake London (+107 sobre-castigado por el clima).",
+      "markets": [
+        { "category": "Prop de Línea", "pick": "Drake London Over 59.5 Rec Yds", "odds": 107, "status": "approved", "note": "Sim 64.4% · Edge +16.1% · Ha superado 60+ yds en 9 de últimos 10 juegos." },
+        { "category": "ML / Hándicap", "pick": "Browns -3.5", "odds": -110, "status": "value", "note": "Ventaja defensiva y de localía en condiciones pesadas." },
+        { "category": "Prop de Línea", "pick": "Andre Szmyt Over 1.5 Made FGs", "odds": -148, "status": "vetoed", "note": "VETADO: Edge +5.4% (< +6%) y juice caro en lluvia/viento." }
+      ]
+    },
+    {
+      "id": "g2",
+      "slot": "early",
+      "time": "12:00 PM",
+      "matchup": "Bears (7V) @ Dolphins (1-11)",
+      "spread": "CHI -15.5",
+      "total": "41.5",
+      "tag": "Props CHI",
+      "rlmOrWeather": false,
+      "weather": "79°F · 14 mph SE",
+      "injuries": "Ofensiva de Bears sin bajas clave.",
+      "analysis": "Diferencia enorme de nivel entre Chicago (7 victorias seguidas) y unos Dolphins 1-11 sin pass rush. Cubrir -15.5 de visita siempre abre puerta a backdoor en 4Q, por lo que el valor limpio está en el volumen aéreo temprano de Caleb Williams y Rome Odunze.",
+      "markets": [
+        { "category": "Prop de Línea", "pick": "Rome Odunze Longest Rec O22.5 Yds", "odds": -120, "status": "approved", "note": "Sim 69.7% · Edge +15.2% · Cobró 23+ yds en 4 de últimos 5." },
+        { "category": "Prop de Línea", "pick": "Caleb Williams Over 1.5 Pass TDs", "odds": -123, "status": "approved", "note": "Poisson 66.0% · Edge +10.8% · 9 TDs aéreos en últimos 4 juegos." },
+        { "category": "ML / Hándicap", "pick": "Evitar Bears -15.5", "odds": null, "status": "vetoed", "note": "NO BET: Spread inflado con riesgo de rotación en 4Q." }
+      ]
+    },
+    {
+      "id": "g3",
+      "slot": "early",
+      "time": "12:00 PM",
+      "matchup": "Broncos @ Jets (4-8)",
+      "spread": "DEN -2.5",
+      "total": "43.5",
+      "tag": "RLM Jets",
+      "rlmOrWeather": true,
+      "weather": "48°F · Soleado",
+      "injuries": "Jets salen de semana de descanso.",
+      "analysis": "Señal clara de movimiento inverso: Denver abrió -3.5 y el dinero profesional empujó la línea hasta -2.5 a favor de unos Jets descansados tras su bye week. Buen spot táctico si logras asegurar el +3.",
+      "markets": [
+        { "category": "ML / Hándicap", "pick": "Jets +3 (buscar número clave)", "odds": null, "status": "watch", "note": "RLM de DEN -3.5 a -2.5 con ventaja de descanso local." },
+        { "category": "Prop de Línea", "pick": "Pat Bryant Over 3.5 Receptions", "odds": 130, "status": "value", "note": "Cuota positiva (+130) con rol estable en recepciones cortas." }
+      ]
+    },
+    {
+      "id": "g4",
+      "slot": "early",
+      "time": "12:00 PM",
+      "matchup": "Texans @ Commanders",
+      "spread": "HOU -3.5",
+      "total": "44.5",
+      "tag": "NO BET",
+      "rlmOrWeather": false,
+      "weather": "51°F · Soleado",
+      "injuries": "HOU OUT: Ersery, Hansen. WAS OUT: McCaffrey, Omenihu.",
+      "analysis": "Línea eficiente atrapada en el gancho de -3.5 con bajas relevantes en ambas trincheras. No existe ventaja matemática clara ni señal de dinero profesional que justifique arriesgar capital.",
+      "markets": [
+        { "category": "ML / Hándicap", "pick": "NO BET en Texans -3.5", "odds": null, "status": "vetoed", "note": "Línea eficiente sobre número clave 3; disciplina de banca." }
+      ]
+    },
+    {
+      "id": "g5",
+      "slot": "early",
+      "time": "12:00 PM",
+      "matchup": "Colts @ Eagles",
+      "spread": "PHI -2.5",
+      "total": "42.5",
+      "tag": "RLM Colts",
+      "rlmOrWeather": true,
+      "weather": "54°F · Soleado",
+      "injuries": "Defensa de Filadelfia desgastada vs carrera.",
+      "analysis": "El mercado bajó el spread de Eagles -4.5 a -2.5 confirmando respeto total al ataque terrestre de Indianapolis. Filadelfia viene permitiendo 115.7 yardas terrestres por juego a RBs desde Semana 6, escenario ideal para Jonathan Taylor en zona roja.",
+      "markets": [
+        { "category": "Prop de TD", "pick": "Jonathan Taylor Anytime TD", "odds": -130, "status": "approved", "note": "Sim 64.0% · Edge +7.5% · Viene de 133 yds y 2 TDs; monopolio en goal line." },
+        { "category": "ML / Hándicap", "pick": "Colts +3 (Vigilancia RLM)", "odds": null, "status": "watch", "note": "Línea bajó 2 puntos completos (PHI -4.5 a -2.5)." }
+      ]
+    },
+    {
+      "id": "g6",
+      "slot": "early",
+      "time": "12:00 PM",
+      "matchup": "Chiefs (9-3) @ Bengals (8-4)",
+      "spread": "KC -2.5",
+      "total": "48.5",
+      "tag": "Lluvia 90%",
+      "rlmOrWeather": true,
+      "weather": "45°F · 90% lluvia persistente",
+      "injuries": "KC OUT: Sneed, Norman-Lott. CIN limpio.",
+      "analysis": "Alerta máxima de clima: 90% de lluvia persistente en Paycor Stadium. El público infla el total por el duelo Mahomes vs Burrow, pero en campo pesado Kansas City tiene mejor balance terrestre y defensiva para cerrar el partido.",
+      "markets": [
+        { "category": "ML / Hándicap", "pick": "Chiefs -2.5", "odds": -110, "status": "value", "note": "Superioridad en juego terrestre y manejo de reloj bajo lluvia." },
+        { "category": "Total / Línea", "pick": "Over 48.5 / Props Aéreos", "odds": -110, "status": "vetoed", "note": "VETADO: Edge -9.4% por lluvia persistente todo el juego." }
+      ]
+    },
+    {
+      "id": "g7",
+      "slot": "early",
+      "time": "12:00 PM",
+      "matchup": "Saints (3-9) @ Panthers (6-6)",
+      "spread": "CAR -5.5",
+      "total": "45.5",
+      "tag": "Local 5-1",
+      "rlmOrWeather": false,
+      "weather": "57°F · 26% lluvia",
+      "injuries": "NO OUT: QB Shough, Donaldson, Brown, Emerson.",
+      "analysis": "Carolina presume marca de 5-1 en casa y enfrenta a unos Saints (3-9) severamente golpeados por lesiones (sin QB Shough ni tres piezas clave). Buen escenario para control local y pases pantalla a Chuba Hubbard.",
+      "markets": [
+        { "category": "ML / Hándicap", "pick": "Panthers -5.5", "odds": -110, "status": "value", "note": "Fuerte localía (5-1) frente a rival muy mermado por bajas." },
+        { "category": "Prop de Línea", "pick": "Chuba Hubbard Longest Rec O10.5 Yds", "odds": null, "status": "value", "note": "Alto aprovechamiento en checkdowns y pantallas." }
+      ]
+    },
+    {
+      "id": "g8",
+      "slot": "early",
+      "time": "12:00 PM",
+      "matchup": "Buccaneers (4-8) @ Ravens (4-8)",
+      "spread": "BAL -2.5",
+      "total": "43.5",
+      "tag": "TD Value",
+      "rlmOrWeather": false,
+      "weather": "54°F · Soleado",
+      "injuries": "TB OUT: Winfield Jr. BAL OUT: Hendrickson; D: Bateman.",
+      "analysis": "Duelo parejo de equipos 4-8 donde la defensa de Baltimore ha sufrido todo el año contra corredores en zona roja (12 TDs terrestres permitidos a RBs en 12 juegos). Bucky Irving llega con carga de trabajo élite tras 30 acarreos.",
+      "markets": [
+        { "category": "Prop de TD", "pick": "Bucky Irving Anytime TD", "odds": -150, "status": "approved", "note": "Sim 67.0% · Edge +7.0% · 30 acarreos la semana pasada." }
+      ]
+    },
+    {
+      "id": "g9",
+      "slot": "early",
+      "time": "12:00 PM",
+      "matchup": "Titans (2-10) @ Lions (9-3)",
+      "spread": "DET -9.5",
+      "total": "53.5",
+      "tag": "Domo Alto",
+      "rlmOrWeather": false,
+      "weather": "Domo (Ford Field)",
+      "injuries": "TEN OUT: Dan Moore Jr., Jackson Slater.",
+      "analysis": "El total más alto de toda la jornada (53.5) en cancha rápida bajo techo. Detroit debería producir múltiples series de zona roja ante unos Titans 2-10 sin dos linieros ofensivos, ideal para atacar anotación de Amon-Ra en vez de arriesgar un spread de casi doble dígito.",
+      "markets": [
+        { "category": "Prop de TD", "pick": "Amon-Ra St. Brown Anytime TD", "odds": -125, "status": "value", "note": "Blanco #1 de zona roja en el juego con total más alto (53.5)." },
+        { "category": "ML / Hándicap", "pick": "Lions -9.5 (solo referencia)", "odds": null, "status": "watch", "note": "Spread largo; mejor atacar prop de TD que cubrir 10+." }
+      ]
+    },
+    {
+      "id": "g10",
+      "slot": "late",
+      "time": "3:05 PM",
+      "matchup": "Chargers (1-11) @ Raiders (5-7)",
+      "spread": "LV -2.5",
+      "total": "43.5",
+      "tag": "RLM LAC",
+      "rlmOrWeather": true,
+      "weather": "Domo (Allegiant)",
+      "injuries": "LAC OUT: Vidal, Henley. LV Q: Brock Bowers.",
+      "analysis": "Fuerte movimiento sharp hacia Chargers: la línea abrió LV -4 y cayó hasta -2.5 pese al récord 1-11 de Los Angeles, sumado a la incertidumbre sobre Brock Bowers. En domo rápido, Ladd McConkey concentra los targets clave.",
+      "markets": [
+        { "category": "ML / Hándicap", "pick": "Chargers +2.5", "odds": -110, "status": "value", "note": "RLM marcado (abrió +4) con Brock Bowers en duda para LV." },
+        { "category": "Prop de TD", "pick": "Ladd McConkey Anytime TD", "odds": null, "status": "value", "note": "Principal amenaza aérea de LAC en partido de domo." }
+      ]
+    },
+    {
+      "id": "g11",
+      "slot": "late",
+      "time": "3:25 PM",
+      "matchup": "Rams (7-5) @ 49ers (11-1)",
+      "spread": "SF -5.5",
+      "total": "47.5",
+      "tag": "Esperar Q",
+      "rlmOrWeather": false,
+      "weather": "59°F · Soleado",
+      "injuries": "LAR Q: Myles Garrett. SF Q: Mike Evans y Deebo Samuel.",
+      "analysis": "Choque divisional clave con demasiadas estrellas en estatus Questionable (Myles Garrett en LAR; Mike Evans y Deebo Samuel en SF). Regla de disciplina: cero entradas prematuras hasta confirmar inactivos a la 1:55 PM MTY.",
+      "markets": [
+        { "category": "ML / Hándicap", "pick": "Esperar Inactivos (1:55 PM MTY)", "odds": null, "status": "watch", "note": "Confirmar estatus de Garrett, Evans y Deebo antes de apostar." }
+      ]
+    },
+    {
+      "id": "g12",
+      "slot": "late",
+      "time": "3:25 PM",
+      "matchup": "Giants (7-4-1) @ Seahawks (7-5)",
+      "spread": "SEA -8.5",
+      "total": "39.5",
+      "tag": "Sharp #1",
+      "rlmOrWeather": true,
+      "weather": "49°F · 42% lluvia",
+      "injuries": "NYG Q: Tracy Jr. SEA OUT: Lucas, Pritchett.",
+      "analysis": "La señal sharp #1 de todo el domingo: 72% del público está con Giants +8.5 y 81% en el Over, pero el dinero profesional empujó el spread hasta SEA -9 y desplomó el total de 43.5 a 39.5. La presión #3 de Seattle neutraliza a J.J. McCarthy.",
+      "markets": [
+        { "category": "ML / Hándicap", "pick": "Seahawks -8.5", "odds": -108, "status": "approved", "note": "Sim 60.5% · Edge +8.6% · RLM #1 contra 72% del público." },
+        { "category": "Total / Línea", "pick": "Under 39.5 (tendencia sharp)", "odds": null, "status": "watch", "note": "Ya bajó 4 puntos (43.5 a 39.5); el valor puro está en SEA -8.5." }
+      ]
+    },
+    {
+      "id": "g13",
+      "slot": "snf",
+      "time": "7:20 PM",
+      "matchup": "Bills (10-2) @ Packers (7-5)",
+      "spread": "BUF -2.5",
+      "total": "50.5",
+      "tag": "SNF",
+      "rlmOrWeather": false,
+      "weather": "33°F · Sin nieve · 5 mph",
+      "injuries": "BUF OUT: Rousseau. GB Q: Josh Jacobs y 3 OL.",
+      "analysis": "Estelar de domingo en Lambeau Field con frío seco pero sin nieve ni viento (5 mph), lo que mantiene intacto el juego aéreo. Buffalo (10-2) llega mucho más sano que unos Packers con Josh Jacobs y tres linieros ofensivos en duda.",
+      "markets": [
+        { "category": "ML / Hándicap", "pick": "Bills -2.5", "odds": -110, "status": "value", "note": "Ventaja clara si GB llega tocado en línea ofensiva y Jacobs." },
+        { "category": "Total / Línea", "pick": "Over 50.5", "odds": -110, "status": "value", "note": "Viento mínimo (5 mph) y dos ataques de alto octanaje en SNF." }
+      ]
+    }
   ]
 }
