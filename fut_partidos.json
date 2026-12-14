@@ -1,0 +1,45 @@
+{
+  "slateTitle": "Fairside FUT · Listo para cargar jornada",
+  "updatedAt": "14 Dic 2026 · 11:08 MTY",
+  "picks": [
+    {
+      "id": "f_demo_1",
+      "player": "Ejemplo · Plantilla Comité 4R FUT",
+      "game": "Esperando jornada desde chat FUT",
+      "market": "Over 3.5 Córners 1T (Ejemplo de estructura)",
+      "type": "Córners (1T / Race / FT)",
+      "odds": -125,
+      "status": "approved",
+      "simProb": 68.5,
+      "impProb": 55.6,
+      "edge": 12.9,
+      "sim": { "dist": "poisson", "mean": 4.9, "std": 2.2, "line": 3.5 },
+      "roles": [
+        { "title": "Cuantitativo (Poisson / Geométrico)", "text": "Motor Fairside v4.0 listo: calcula lambda 1T/2T, Dixon-Coles y mu de córners con simulación 10K." },
+        { "title": "Mercado / Playdoit CLV", "text": "Filtra ineficiencias de precio en Playdoit exigiendo Edge >= +6.0% y Kelly Fraccional 0.25x." },
+        { "title": "Arquetipo / Fatiga / XI", "text": "Clasifica cada partido en uno de los 6 Arquetipos Tácticos Fairside y valida descansos (<72h) y bajas." },
+        { "title": "Abogado del Diablo", "text": "Veta automáticamente trampas de cuota exprimida, partidos de IDA cerrados o favoritos fatigados." }
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "fg_placeholder",
+      "slot": "morning",
+      "time": "—",
+      "league": "Fairside Engine v4.0",
+      "matchup": "Apartado FUT conectado — pide tu jornada en el chat de FUT",
+      "archetype": "🚩 Asfixia de Bandas (Ejemplo)",
+      "projectedScore": "FT — · 1T —",
+      "lambdas": "λ 1T / 2T y μ Córners se cargan al actualizar",
+      "tag": "Listo para FUT",
+      "rlmOrAlert": false,
+      "injuries": "Cuando pidas actualizar la cartelera en tu chat de FUT, solo se sobreescribirá fut_partidos.json.",
+      "liveTrigger": "Ventanas En Vivo (-200 / 1.50+) aparecerán aquí por partido (Min 22'-30', Descanso 45', Min 65'-72').",
+      "analysis": "Este apartado ya está conectado a fut_partidos.json dentro de tu página fija trevxx3.github.io/pronto. Al pedir un análisis en tu chat de FUT, cargará aquí cada partido por horario MTY con su arquetipo táctico, marcador proyectado, mercados elegidos (1X2/AH, Goles 1T/2T, BTTS, Córners, Props) y plan en vivo.",
+      "markets": [
+        { "category": "Córners (1T / Race / FT)", "pick": "Pide la cartelera en tu chat de FUT para cargar picks reales", "odds": null, "status": "watch", "note": "Esta tarjeta es solo el marcador inicial de estructura." }
+      ]
+    }
+  ]
+}

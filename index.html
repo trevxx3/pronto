@@ -116,13 +116,22 @@
 <body>
   <header class="sticky top-0 z-30 border-b border-base" style="background: rgba(7, 11, 20, 0.84); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);" id="top-header">
     <div class="max-w-[1320px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 rounded-full badge-glow" style="background: var(--accent-bright);"></span>
-        <div>
-          <div class="font-black text-sm tracking-tight leading-none">
-            PROBOT <span style="color: var(--accent-bright);">ENGINE</span> <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ml-1" style="background: var(--cyan-soft); color: var(--cyan);">LIVE</span>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full badge-glow" style="background: var(--accent-bright);"></span>
+          <div>
+            <div class="font-black text-sm tracking-tight leading-none">
+              <span id="brand-prefix">PROBOT</span> <span id="brand-suffix" style="color: var(--accent-bright);">ENGINE</span>
+              <span id="brand-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded ml-1" style="background: var(--cyan-soft); color: var(--cyan);">NFL LIVE</span>
+            </div>
+            <div id="hdr-slate" class="text-[11px] text-muted mt-0.5">Cargando jornada...</div>
           </div>
-          <div id="hdr-slate" class="text-[11px] text-muted mt-0.5">Cargando jornada...</div>
+        </div>
+
+        <!-- SPORT SWITCHER: NFL | FUT -->
+        <div class="flex items-center p-0.5 rounded-xl border border-base" style="background: var(--surface-subtle);" id="sport-switcher" role="tablist" aria-label="Deporte">
+          <button type="button" data-sport="nfl" class="sport-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all">🏈 NFL</button>
+          <button type="button" data-sport="fut" class="sport-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition-all">⚽ FUT</button>
         </div>
       </div>
 
@@ -138,7 +147,7 @@
           <div><span class="text-muted">ROI</span> <strong id="top-roi">+0.0%</strong></div>
           <div><span class="text-muted">CLV</span> <strong id="top-clv" style="color: var(--cyan);">—</strong></div>
         </div>
-        <button type="button" id="reload-json-btn" class="btn-glass flex items-center gap-1.5" title="Recargar partidos.json">
+        <button type="button" id="reload-json-btn" class="btn-glass flex items-center gap-1.5" title="Recargar datos JSON">
           <span>↻</span><span class="hidden sm:inline">Actualizar</span>
         </button>
         <button type="button" id="theme-toggle" class="btn-glass" title="Cambiar tema">
@@ -150,7 +159,7 @@
 
   <main class="max-w-[1320px] mx-auto px-4 sm:px-6 py-5 space-y-5">
     <div id="load-error" class="hidden glass-card p-4 text-xs" style="border-color: var(--danger); background: var(--danger-soft); color: var(--danger);">
-      No se pudo cargar <code>partidos.json</code>. Verifica tu conexión o pulsa <strong>↻ Actualizar</strong>.
+      No se pudo cargar <code id="load-error-file">partidos.json</code>. Verifica tu conexión o pulsa <strong>↻ Actualizar</strong>.
     </div>
 
     <!-- HERO METRIC STRIP -->
@@ -173,14 +182,14 @@
         <div class="text-[10px] font-bold uppercase tracking-wider text-muted">Partidos en Cartelera</div>
         <div class="flex items-baseline justify-between mt-1">
           <div id="kpi-games" class="text-2xl font-black mono" style="color: var(--cyan);">—</div>
-          <span id="kpi-alerts" class="text-[11px] font-semibold text-muted">RLM / Clima</span>
+          <span id="kpi-alerts" class="text-[11px] font-semibold text-muted">Alertas</span>
         </div>
       </div>
       <div class="glass-card px-4 py-3.5">
         <div class="text-[10px] font-bold uppercase tracking-wider text-muted">Última Actualización</div>
         <div class="mt-1.5">
           <div id="hdr-updated" class="text-xs font-bold mono truncate">—</div>
-          <div class="text-[11px] text-muted mt-0.5">Solo actualizamos <code>partidos.json</code></div>
+          <div class="text-[11px] text-muted mt-0.5">Fuente: <code id="hdr-json-file">partidos.json</code></div>
         </div>
       </div>
     </section>
@@ -189,30 +198,16 @@
     <section id="view-slate" class="space-y-4">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Partidos por Horario · Análisis y Mercados Elegidos</h1>
-          <p class="text-xs text-muted mt-0.5">Filtra por horario o por tipo de mercado (ML/Hándicap, Total, Prop de Línea, Prop de TD).</p>
+          <h1 id="slate-heading" class="text-lg sm:text-xl font-extrabold tracking-tight">Partidos por Horario · Análisis y Mercados Elegidos</h1>
+          <p id="slate-subtitle" class="text-xs text-muted mt-0.5">Filtra por horario o por tipo de mercado.</p>
         </div>
         <button type="button" id="toggle-all-games" class="btn-glass text-xs">Expandir todos</button>
       </div>
 
       <!-- HORARIO + MERCADO FILTER BAR -->
-      <div class="glass-card p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="flex items-center gap-1.5 flex-wrap" id="slate-filters">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-muted mr-1">Horario:</span>
-          <button type="button" data-sf="all" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-bold">Todos</button>
-          <button type="button" data-sf="early" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">12:00 PM</button>
-          <button type="button" data-sf="late" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">3:05 / 3:25 PM</button>
-          <button type="button" data-sf="snf" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">7:20 PM SNF</button>
-          <button type="button" data-sf="rlm" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">RLM / Clima</button>
-        </div>
-        <div class="flex items-center gap-1.5 flex-wrap" id="market-filters">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-muted mr-1">Mercado:</span>
-          <button type="button" data-mf="all" class="mf-btn px-2.5 py-1.5 rounded-xl text-xs font-bold">Todos</button>
-          <button type="button" data-mf="ML / Hándicap" class="mf-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold">ML / Hándicap</button>
-          <button type="button" data-mf="Total / Línea" class="mf-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold">Total / Línea</button>
-          <button type="button" data-mf="Prop de Línea" class="mf-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold">Prop de Línea</button>
-          <button type="button" data-mf="Prop de TD" class="mf-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold">Prop de TD</button>
-        </div>
+      <div class="glass-card p-3.5 flex flex-col gap-3">
+        <div class="flex items-center gap-1.5 flex-wrap" id="slate-filters"></div>
+        <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-base" id="market-filters"></div>
       </div>
 
       <div id="slate-groups" class="space-y-5"></div>
@@ -223,7 +218,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Radar Cuantitativo · Comité de 4 Roles</h1>
-          <p class="text-xs text-muted mt-0.5">Cuantitativo &rarr; Mercado/RLM &rarr; Proceso/Clima &rarr; Abogado del Diablo + Simulador Monte Carlo 10K.</p>
+          <p id="radar-subtitle" class="text-xs text-muted mt-0.5">Cuantitativo &rarr; Mercado/CLV &rarr; Proceso &rarr; Abogado del Diablo + Simulador Monte Carlo 10K.</p>
         </div>
         <div class="flex items-center gap-1.5" id="radar-filters">
           <button type="button" data-rf="all" id="rf-all" class="rf-btn px-3 py-1.5 rounded-xl text-xs font-bold">Todos</button>
@@ -248,8 +243,8 @@
     <section id="view-bankroll" class="hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Bitácora de Banca, Kelly &amp; CLV</h1>
-          <p class="text-xs text-muted mt-0.5">Guardada en tu dispositivo; actualizar <code>partidos.json</code> nunca borra tu historial.</p>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">Bitácora de Banca, Kelly &amp; CLV (NFL + FUT)</h1>
+          <p class="text-xs text-muted mt-0.5">Guardada en tu dispositivo; actualizar <code>partidos.json</code> o <code>fut_partidos.json</code> nunca borra tu historial.</p>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" id="bk-export" class="btn-glass">Exportar JSON</button>
@@ -286,22 +281,17 @@
 
           <form id="bet-form" class="glass-card p-5 space-y-3">
             <h2 class="text-sm font-bold">Nueva Apuesta Manual</h2>
-            <div><label class="block text-[11px] font-medium text-muted mb-1">Pick / Mercado</label><input id="f-pick" type="text" required placeholder="Ej. Drake London O59.5 Rec Yds" class="input-pro" /></div>
+            <div><label class="block text-[11px] font-medium text-muted mb-1">Pick / Mercado</label><input id="f-pick" type="text" required placeholder="Ej. Over 3.5 Córners 1T / Drake London O59.5" class="input-pro" /></div>
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-[11px] font-medium text-muted mb-1">Tipo</label>
-                <select id="f-type" class="input-pro">
-                  <option value="Prop de Línea">Prop de Línea</option>
-                  <option value="Prop de TD">Prop de TD</option>
-                  <option value="ML / Hándicap">ML / Hándicap</option>
-                  <option value="Total / Línea">Total / Línea</option>
-                </select>
+                <select id="f-type" class="input-pro"></select>
               </div>
               <div><label class="block text-[11px] font-medium text-muted mb-1">Stake (MXN)</label><input id="f-stake" type="number" step="50" required value="500" class="input-pro mono" /></div>
             </div>
             <div class="grid grid-cols-2 gap-3">
-              <div><label class="block text-[11px] font-medium text-muted mb-1">Momio Tomado</label><input id="f-odds" type="number" required value="107" class="input-pro mono" /></div>
-              <div><label class="block text-[11px] font-medium text-muted mb-1">Cierre (Opcional)</label><input id="f-close" type="number" placeholder="-115" class="input-pro mono" /></div>
+              <div><label class="block text-[11px] font-medium text-muted mb-1">Momio Tomado</label><input id="f-odds" type="number" required value="-115" class="input-pro mono" /></div>
+              <div><label class="block text-[11px] font-medium text-muted mb-1">Cierre (Opcional)</label><input id="f-close" type="number" placeholder="-130" class="input-pro mono" /></div>
             </div>
             <button type="submit" class="btn-emerald w-full">Guardar Apuesta</button>
           </form>
@@ -332,17 +322,84 @@
     let PICKS = [];
     let GAMES = [];
 
-    const SLOT_META = {
-      early: { title: 'Bloque Temprano · 12:00 PM MTY', accent: 'var(--accent-bright)' },
-      late: { title: 'Bloque Tarde · 3:05 / 3:25 PM MTY', accent: 'var(--cyan)' },
-      snf: { title: 'Prime Time · 7:20 PM MTY', accent: 'var(--violet)' }
+    const SPORT_CONFIG = {
+      nfl: {
+        file: './partidos.json',
+        fileName: 'partidos.json',
+        pageTitle: 'ProBot Engine · NFL Live',
+        brandPrefix: 'PROBOT',
+        brandSuffix: 'ENGINE',
+        badge: 'NFL LIVE',
+        alertsLabel: 'con RLM/Clima',
+        slateSubtitle: 'Filtra por horario MTY o por tipo de mercado (ML/Hándicap, Total, Prop de Línea, Prop de TD).',
+        radarSubtitle: 'Cuantitativo → Mercado/RLM → Proceso/Clima → Abogado del Diablo + Simulador Monte Carlo 10K.',
+        slotsOrder: ['early', 'late', 'snf'],
+        slotMeta: {
+          early: { title: 'Bloque Temprano · 12:00 PM MTY', accent: 'var(--accent-bright)' },
+          late: { title: 'Bloque Tarde · 3:05 / 3:25 PM MTY', accent: 'var(--cyan)' },
+          snf: { title: 'Prime Time · 7:20 PM MTY', accent: 'var(--violet)' }
+        },
+        slateFilters: [
+          { id: 'all', label: 'Todos' },
+          { id: 'early', label: '12:00 PM' },
+          { id: 'late', label: '3:05 / 3:25 PM' },
+          { id: 'snf', label: '7:20 PM SNF' },
+          { id: 'rlm', label: 'RLM / Clima' }
+        ],
+        marketFilters: [
+          { id: 'all', label: 'Todos' },
+          { id: 'ML / Hándicap', label: 'ML / Hándicap' },
+          { id: 'Total / Línea', label: 'Total / Línea' },
+          { id: 'Prop de Línea', label: 'Prop de Línea' },
+          { id: 'Prop de TD', label: 'Prop de TD' }
+        ]
+      },
+      fut: {
+        file: './fut_partidos.json',
+        fileName: 'fut_partidos.json',
+        pageTitle: 'Fairside Profit Engine · FUT v4.0',
+        brandPrefix: 'FAIRSIDE',
+        brandSuffix: 'PROFIT',
+        badge: 'FUT v4.0',
+        alertsLabel: 'con Alerta/Trampa',
+        slateSubtitle: 'Filtra por horario MTY o por mercado (1X2/AH, Goles 1T/2T, BTTS, Córners, Props TAP, Plan En Vivo -200+).',
+        radarSubtitle: 'Poisson/Dixon-Coles 1T/2T + Motor Geométrico Córners → Playdoit CLV → Arquetipo/Fatiga/XI → Abogado del Diablo + Sim 10K.',
+        slotsOrder: ['morning', 'midday', 'evening'],
+        slotMeta: {
+          morning: { title: 'Bloque Mañana · Europa Temprano (MTY)', accent: 'var(--accent-bright)' },
+          midday: { title: 'Bloque Mediodía · Europa Estelar (MTY)', accent: 'var(--cyan)' },
+          evening: { title: 'Bloque Tarde / Noche · Liga MX & América (MTY)', accent: 'var(--violet)' }
+        },
+        slateFilters: [
+          { id: 'all', label: 'Todos' },
+          { id: 'morning', label: 'Mañana' },
+          { id: 'midday', label: 'Mediodía' },
+          { id: 'evening', label: 'Tarde / Noche' },
+          { id: 'rlm', label: 'Alerta / Trampa' }
+        ],
+        marketFilters: [
+          { id: 'all', label: 'Todos' },
+          { id: '1X2 / Hándicap AH', label: '1X2 / AH' },
+          { id: 'Goles O/U & 1T/2T', label: 'Goles 1T/2T' },
+          { id: 'Ambos Anotan (BTTS)', label: 'BTTS' },
+          { id: 'Córners (1T / Race / FT)', label: 'Córners' },
+          { id: 'Props / Tiros a Puerta', label: 'Props / TAP' },
+          { id: 'Plan En Vivo (-200+)', label: 'En Vivo (-200+)' }
+        ]
+      }
     };
 
     const CAT_STYLE = {
       'ML / Hándicap': { bg: 'var(--cyan-soft)', color: 'var(--cyan)', border: 'rgba(56,189,248,0.32)' },
       'Total / Línea': { bg: 'var(--warn-soft)', color: 'var(--warn)', border: 'rgba(251,191,36,0.32)' },
       'Prop de Línea': { bg: 'var(--accent-soft)', color: 'var(--accent-bright)', border: 'rgba(52,211,153,0.32)' },
-      'Prop de TD': { bg: 'var(--violet-soft)', color: 'var(--violet)', border: 'rgba(167,139,250,0.35)' }
+      'Prop de TD': { bg: 'var(--violet-soft)', color: 'var(--violet)', border: 'rgba(167,139,250,0.35)' },
+      '1X2 / Hándicap AH': { bg: 'var(--cyan-soft)', color: 'var(--cyan)', border: 'rgba(56,189,248,0.32)' },
+      'Goles O/U & 1T/2T': { bg: 'var(--accent-soft)', color: 'var(--accent-bright)', border: 'rgba(52,211,153,0.32)' },
+      'Ambos Anotan (BTTS)': { bg: 'var(--violet-soft)', color: 'var(--violet)', border: 'rgba(167,139,250,0.35)' },
+      'Córners (1T / Race / FT)': { bg: 'var(--warn-soft)', color: 'var(--warn)', border: 'rgba(251,191,36,0.35)' },
+      'Props / Tiros a Puerta': { bg: 'rgba(236,72,153,0.14)', color: '#F472B6', border: 'rgba(244,114,182,0.35)' },
+      'Plan En Vivo (-200+)': { bg: 'rgba(56,189,248,0.18)', color: '#7DD3FC', border: 'rgba(125,211,252,0.4)' }
     };
 
     const STATUS_BADGE = {
@@ -353,6 +410,7 @@
     };
 
     const state = {
+      sport: 'nfl',
       view: 'slate',
       radarFilter: 'all',
       selectedPickId: null,
@@ -374,16 +432,22 @@
       if (saved) {
         const p = JSON.parse(saved);
         if (typeof p.light === 'boolean') state.light = p.light;
+        if (p.sport === 'nfl' || p.sport === 'fut') state.sport = p.sport;
         if (typeof p.bankrollInitial === 'number') state.bankrollInitial = p.bankrollInitial;
         if (typeof p.kellyFraction === 'number') state.kellyFraction = p.kellyFraction;
         if (Array.isArray(p.bets)) state.bets = p.bets;
       }
+      const params = new URLSearchParams(window.location.search);
+      const qSport = (params.get('sport') || window.location.hash.replace('#', '')).toLowerCase();
+      if (qSport === 'nfl' || qSport === 'fut') state.sport = qSport;
     } catch (e) {}
+
+    function cfg() { return SPORT_CONFIG[state.sport] || SPORT_CONFIG.nfl; }
 
     function persist() {
       try {
         localStorage.setItem('probot_v51_state', JSON.stringify({
-          light: state.light, bankrollInitial: state.bankrollInitial, kellyFraction: state.kellyFraction, bets: state.bets
+          light: state.light, sport: state.sport, bankrollInitial: state.bankrollInitial, kellyFraction: state.kellyFraction, bets: state.bets
         }));
       } catch (e) {}
     }
@@ -434,9 +498,43 @@
       setTimeout(() => t.classList.add('opacity-0'), 1800);
     }
 
-    async function loadPartidosJson(notify = false) {
+    function syncSportUI() {
+      const c = cfg();
+      document.title = c.pageTitle;
+      document.getElementById('brand-prefix').textContent = c.brandPrefix;
+      document.getElementById('brand-suffix').textContent = c.brandSuffix;
+      document.getElementById('brand-badge').textContent = c.badge;
+      document.getElementById('hdr-json-file').textContent = c.fileName;
+      document.getElementById('load-error-file').textContent = c.fileName;
+      document.getElementById('slate-subtitle').textContent = c.slateSubtitle;
+      document.getElementById('radar-subtitle').textContent = c.radarSubtitle;
+
+      document.querySelectorAll('.sport-btn').forEach(btn => {
+        const on = btn.dataset.sport === state.sport;
+        btn.style.background = on ? 'linear-gradient(135deg, #10B981, #059669)' : 'transparent';
+        btn.style.color = on ? '#03150F' : 'var(--text-muted)';
+      });
+
+      document.getElementById('slate-filters').innerHTML =
+        `<span class="text-[10px] font-bold uppercase tracking-wider text-muted mr-1">Horario:</span>` +
+        c.slateFilters.map(f => `<button type="button" data-sf="${f.id}" class="sf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">${f.label}</button>`).join('');
+
+      document.getElementById('market-filters').innerHTML =
+        `<span class="text-[10px] font-bold uppercase tracking-wider text-muted mr-1">Mercado:</span>` +
+        c.marketFilters.map(f => `<button type="button" data-mf="${f.id}" class="mf-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold">${f.label}</button>`).join('');
+
+      const fType = document.getElementById('f-type');
+      fType.innerHTML = c.marketFilters.filter(m => m.id !== 'all').map(m => `<option value="${m.id}">${m.id}</option>`).join('');
+
+      updateFilterPills('.sf-btn', 'sf', state.slateFilter);
+      updateFilterPills('.mf-btn', 'mf', state.marketFilter);
+    }
+
+    async function loadSportJson(notify = false) {
+      const c = cfg();
+      syncSportUI();
       try {
-        const res = await fetch('./partidos.json?t=' + Date.now(), { cache: 'no-store' });
+        const res = await fetch(c.file + '?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         PICKS = Array.isArray(data.picks) ? data.picks : [];
@@ -444,35 +542,43 @@
 
         const appCount = PICKS.filter(p => p.status === 'approved').length;
         const vetCount = PICKS.filter(p => p.status === 'vetoed').length;
-        const alertCount = GAMES.filter(g => g.rlmOrWeather).length;
+        const alertCount = GAMES.filter(g => g.rlmOrWeather || g.rlmOrAlert).length;
 
         document.getElementById('load-error').classList.add('hidden');
-        document.getElementById('hdr-slate').textContent = data.slateTitle || 'NFL Jornada';
+        document.getElementById('hdr-slate').textContent = data.slateTitle || (state.sport === 'fut' ? 'Fairside FUT' : 'NFL Jornada');
         document.getElementById('hdr-updated').textContent = data.updatedAt || 'Ahora';
         document.getElementById('nav-slate-label').textContent = `Partidos y Mercados (${GAMES.length})`;
 
         document.getElementById('kpi-approved').textContent = String(appCount);
         document.getElementById('kpi-vetoed').textContent = String(vetCount);
         document.getElementById('kpi-games').textContent = String(GAMES.length);
-        document.getElementById('kpi-alerts').textContent = `${alertCount} con RLM/Clima`;
+        document.getElementById('kpi-alerts').textContent = `${alertCount} ${c.alertsLabel}`;
 
         document.getElementById('rf-all').textContent = `Todos (${PICKS.length})`;
         document.getElementById('rf-app').textContent = `Aprobados (${appCount})`;
         document.getElementById('rf-vet').textContent = `Vetados (${vetCount})`;
 
-        if (!PICKS.some(p => p.id === state.selectedPickId)) state.selectedPickId = PICKS[0]?.id || null;
-        if (state.expandedGames.size === 0 && GAMES.length) state.expandedGames.add(GAMES[0].id);
+        state.selectedPickId = PICKS[0]?.id || null;
+        state.expandedGames.clear();
+        if (GAMES.length) state.expandedGames.add(GAMES[0].id);
 
         setView(state.view);
-        if (notify) showToast('Partidos actualizados');
+        if (notify) showToast(`${state.sport.toUpperCase()} actualizado`);
       } catch (err) {
+        PICKS = [];
+        GAMES = [];
         document.getElementById('load-error').classList.remove('hidden');
+        renderSlate();
       }
     }
 
     function renderSlate() {
+      const c = cfg();
+      const isFut = state.sport === 'fut';
+
       const filteredGames = GAMES.filter(g => {
-        if (state.slateFilter === 'rlm' && !g.rlmOrWeather) return false;
+        const hasAlert = Boolean(g.rlmOrWeather || g.rlmOrAlert);
+        if (state.slateFilter === 'rlm' && !hasAlert) return false;
         if (state.slateFilter !== 'all' && state.slateFilter !== 'rlm' && g.slot !== state.slateFilter) return false;
         if (state.marketFilter !== 'all') {
           const mkts = Array.isArray(g.markets) ? g.markets : [];
@@ -487,11 +593,13 @@
         return;
       }
 
-      const slotsOrder = ['early', 'late', 'snf'];
+      const slotsPresent = [...new Set(filteredGames.map(g => g.slot))];
+      const slotsOrder = [...c.slotsOrder, ...slotsPresent.filter(s => !c.slotsOrder.includes(s))];
+
       const html = slotsOrder.map(slotKey => {
         const slotGames = filteredGames.filter(g => g.slot === slotKey);
         if (!slotGames.length) return '';
-        const meta = SLOT_META[slotKey] || { title: slotKey, accent: 'var(--cyan)' };
+        const meta = c.slotMeta[slotKey] || { title: slotKey, accent: 'var(--cyan)' };
 
         return `
           <div class="space-y-3">
@@ -508,7 +616,8 @@
                 const isOpen = state.allExpanded || state.expandedGames.has(g.id) || state.marketFilter !== 'all';
                 const allMkts = Array.isArray(g.markets) ? g.markets : [];
                 const visibleMkts = state.marketFilter === 'all' ? allMkts : allMkts.filter(m => m.category === state.marketFilter);
-                const alertStyle = g.rlmOrWeather
+                const hasAlert = Boolean(g.rlmOrWeather || g.rlmOrAlert);
+                const alertStyle = hasAlert
                   ? 'background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(251,191,36,0.35);'
                   : 'background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(56,189,248,0.3);';
 
@@ -517,20 +626,52 @@
                   return `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold" style="background:${cs.bg}; color:${cs.color};">${cat}</span>`;
                 }).join('');
 
+                const headerMetaRight = isFut
+                  ? `<span class="font-bold" style="color: var(--cyan);">${g.projectedScore || 'FT —'}</span>
+                     <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold" style="${alertStyle}">${g.tag || 'Fairside'}</span>`
+                  : `<span class="font-bold" style="color: var(--cyan);">${g.spread || ''}</span>
+                     <span class="text-muted">O/U ${g.total || ''}</span>
+                     <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold" style="${alertStyle}">${g.tag || ''}</span>`;
+
+                const sideCardHtml = isFut
+                  ? `<div>
+                       <div class="text-[10px] uppercase tracking-wider font-bold text-muted">Arquetipo &amp; Modelo Fairside</div>
+                       <div class="font-extrabold mt-0.5" style="color: var(--accent-bright);">${g.archetype || '—'}</div>
+                       <div class="font-bold mono mt-0.5" style="color: var(--cyan);">${g.projectedScore || '—'}</div>
+                       <div class="text-muted mono mt-0.5 text-[11px]">${g.lambdas || ''}</div>
+                     </div>
+                     <div class="pt-2 border-t border-base">
+                       <div class="text-[10px] uppercase tracking-wider font-bold text-muted">Bajas / Fatiga / XI</div>
+                       <div class="text-muted mt-0.5 leading-relaxed">${g.injuries || 'Sin bajas críticas reportadas.'}</div>
+                     </div>`
+                  : `<div>
+                       <div class="text-[10px] uppercase tracking-wider font-bold text-muted">Clima &amp; Líneas</div>
+                       <div class="font-bold mono mt-0.5">${g.spread || ''} &middot; O/U ${g.total || ''}</div>
+                       <div class="text-muted mt-0.5">${g.weather || ''}</div>
+                     </div>
+                     <div class="pt-2 border-t border-base">
+                       <div class="text-[10px] uppercase tracking-wider font-bold text-muted">Lesiones Clave</div>
+                       <div class="text-muted mt-0.5 leading-relaxed">${g.injuries || ''}</div>
+                     </div>`;
+
                 return `
                   <article class="glass-card overflow-hidden">
                     <button type="button" data-toggle-game="${g.id}" class="w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-left transition-colors" style="${isOpen ? 'background: var(--surface-subtle); border-bottom: 1px solid var(--border);' : ''}">
                       <div class="flex items-center gap-3 min-w-0">
-                        <span class="text-xs text-muted mono font-bold w-16 shrink-0">${g.time}</span>
+                        <span class="text-xs text-muted mono font-bold w-16 shrink-0">${g.time || '—'}</span>
                         <div class="min-w-0">
-                          <div class="text-sm sm:text-base font-extrabold truncate">${g.matchup}</div>
-                          <div class="flex items-center gap-1.5 flex-wrap mt-1">${catPills}</div>
+                          <div class="flex items-center gap-2 flex-wrap">
+                            ${isFut && g.league ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded uppercase" style="background: var(--violet-soft); color: var(--violet);">${g.league}</span>` : ''}
+                            <span class="text-sm sm:text-base font-extrabold truncate">${g.matchup}</span>
+                          </div>
+                          <div class="flex items-center gap-1.5 flex-wrap mt-1">
+                            ${isFut && g.archetype ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold" style="background: var(--surface-subtle); color: var(--text); border: 1px solid var(--border);">${g.archetype}</span>` : ''}
+                            ${catPills}
+                          </div>
                         </div>
                       </div>
                       <div class="flex items-center gap-2.5 sm:gap-3 shrink-0 text-xs mono">
-                        <span class="font-bold" style="color: var(--cyan);">${g.spread}</span>
-                        <span class="text-muted">O/U ${g.total}</span>
-                        <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold" style="${alertStyle}">${g.tag}</span>
+                        ${headerMetaRight}
                         <span class="text-muted font-bold text-sm w-4 text-center">${isOpen ? '−' : '+'}</span>
                       </div>
                     </button>
@@ -538,20 +679,20 @@
                     ${isOpen ? `
                       <div class="p-4 sm:p-5 space-y-4">
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs">
-                          <div class="sub-card p-3.5 lg:col-span-2">
-                            <div class="text-[10px] uppercase tracking-wider font-extrabold mb-1" style="color: var(--accent-bright);">Análisis del Partido</div>
-                            <p class="text-xs leading-relaxed" style="color: var(--text);">${g.analysis || g.angle || ''}</p>
+                          <div class="lg:col-span-2 space-y-3">
+                            <div class="sub-card p-3.5">
+                              <div class="text-[10px] uppercase tracking-wider font-extrabold mb-1" style="color: var(--accent-bright);">Análisis del Partido</div>
+                              <p class="text-xs leading-relaxed" style="color: var(--text);">${g.analysis || g.angle || ''}</p>
+                            </div>
+                            ${isFut && g.liveTrigger ? `
+                              <div class="sub-card p-3.5" style="background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.3);">
+                                <div class="text-[10px] uppercase tracking-wider font-extrabold mb-1" style="color: var(--cyan);">⚡ Ventana En Vivo (-200 / 1.50+)</div>
+                                <p class="text-xs leading-relaxed" style="color: var(--text);">${g.liveTrigger}</p>
+                              </div>
+                            ` : ''}
                           </div>
                           <div class="sub-card p-3.5 space-y-2">
-                            <div>
-                              <div class="text-[10px] uppercase tracking-wider font-bold text-muted">Clima &amp; Líneas</div>
-                              <div class="font-bold mono mt-0.5">${g.spread} &middot; O/U ${g.total}</div>
-                              <div class="text-muted mt-0.5">${g.weather}</div>
-                            </div>
-                            <div class="pt-2 border-t border-base">
-                              <div class="text-[10px] uppercase tracking-wider font-bold text-muted">Lesiones Clave</div>
-                              <div class="text-muted mt-0.5 leading-relaxed">${g.injuries}</div>
-                            </div>
+                            ${sideCardHtml}
                           </div>
                         </div>
 
@@ -573,7 +714,7 @@
                                       <div class="text-sm font-extrabold">${m.pick}</div>
                                       <span class="text-xs font-black mono shrink-0" style="color: ${m.status === 'vetoed' ? 'var(--danger)' : 'var(--cyan)'};">${fmtOdds(m.odds)}</span>
                                     </div>
-                                    <p class="text-xs text-muted mt-1 leading-relaxed">${m.note}</p>
+                                    <p class="text-xs text-muted mt-1 leading-relaxed">${m.note || ''}</p>
                                   </div>
                                   ${canLog ? `
                                     <div class="pt-2 border-t border-base flex justify-end">
@@ -621,7 +762,7 @@
                 <span class="text-sm font-bold truncate">${p.player}</span>
                 <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded shrink-0" style="background: var(--surface-subtle); color: var(--text-muted);">${p.game}</span>
               </div>
-              <div class="text-xs text-muted mt-1 pl-4 mono">${p.market} &middot; <strong style="color: var(--text);">${p.odds > 0 ? '+' + p.odds : p.odds}</strong></div>
+              <div class="text-xs text-muted mt-1 pl-4 mono">${p.market} &middot; <strong style="color: var(--text);">${fmtOdds(p.odds)}</strong></div>
             </div>
             <div class="text-right shrink-0 mono">
               <div class="text-xs font-bold" style="color: ${ok ? 'var(--accent-bright)' : 'var(--danger)'};">${p.edge >= 0 ? '+' : ''}${p.edge.toFixed(1)}%</div>
@@ -670,7 +811,7 @@
 
       let labels = [], counts = [], colors = [];
       if (pick.sim.dist === 'poisson') {
-        const maxK = Math.min(12, Math.max(6, Math.ceil(p98) + 1));
+        const maxK = Math.min(14, Math.max(6, Math.ceil(p98) + 1));
         counts = new Array(maxK + 1).fill(0);
         draws.forEach(v => counts[Math.min(maxK, Math.round(v))]++);
         labels = counts.map((_, k) => k === maxK ? `${k}+` : String(k));
@@ -716,7 +857,7 @@
                 <span class="text-xs font-semibold text-muted">${p.game} &middot; ${p.type}</span>
               </div>
               <h2 class="text-2xl font-black tracking-tight">${p.player}</h2>
-              <div class="text-sm text-muted mt-0.5 mono">${p.market} &middot; <strong style="color: var(--cyan);">${p.odds > 0 ? '+' + p.odds : p.odds}</strong></div>
+              <div class="text-sm text-muted mt-0.5 mono">${p.market} &middot; <strong style="color: var(--cyan);">${fmtOdds(p.odds)}</strong></div>
             </div>
             ${ok ? `<button type="button" id="ins-log-btn" class="btn-emerald">+ Registrar ($${kAmt} MXN)</button>` : ''}
           </div>
@@ -729,7 +870,7 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            ${p.roles.map((r, i) => {
+            ${(p.roles || []).map((r, i) => {
               const isDevil = i === 3;
               const styleBox = isDevil
                 ? `background: ${ok ? 'var(--warn-soft)' : 'var(--danger-soft)'}; border-color: ${ok ? 'rgba(251,191,36,0.35)' : 'rgba(251,113,133,0.35)'};`
@@ -754,8 +895,8 @@
               <button type="button" id="ins-rerun-btn" class="btn-glass">↻ Recalcular 10K</button>
             </div>
             <div class="grid grid-cols-3 gap-3 mb-4">
-              <div><label class="block text-[11px] text-muted mb-1">Media Proyectada</label><input id="ins-mean" type="number" step="0.5" value="${p.sim.mean}" class="input-pro mono" /></div>
-              <div><label class="block text-[11px] text-muted mb-1">Volatilidad (StdDev)</label><input id="ins-std" type="number" step="0.5" value="${p.sim.std}" class="input-pro mono" /></div>
+              <div><label class="block text-[11px] text-muted mb-1">Media / Lambda</label><input id="ins-mean" type="number" step="0.1" value="${p.sim.mean}" class="input-pro mono" /></div>
+              <div><label class="block text-[11px] text-muted mb-1">Volatilidad (StdDev)</label><input id="ins-std" type="number" step="0.1" value="${p.sim.std}" class="input-pro mono" /></div>
               <div><label class="block text-[11px] text-muted mb-1">Línea Sportsbook</label><input id="ins-line" type="number" step="0.5" value="${p.sim.line}" class="input-pro mono" /></div>
             </div>
             <div class="relative h-52 w-full"><canvas id="ins-chart"></canvas></div>
@@ -766,7 +907,8 @@
       const logBtn = document.getElementById('ins-log-btn');
       if (logBtn) {
         logBtn.addEventListener('click', () => {
-          state.bets.push({ id: 'b_' + Date.now(), pick: `${p.player} · ${p.market}`, type: p.type, odds: p.odds, closeOdds: null, stake: Math.max(100, kAmt), status: 'pending' });
+          const tag = state.sport.toUpperCase();
+          state.bets.push({ id: 'b_' + Date.now(), pick: `[${tag}] ${p.player} · ${p.market}`, type: p.type, odds: p.odds, closeOdds: null, stake: Math.max(100, kAmt), status: 'pending' });
           persist(); updateTopStats(); showToast(`Registrado ($${Math.max(100, kAmt)} MXN)`);
         });
       }
@@ -861,8 +1003,22 @@
       });
     }
 
+    document.getElementById('sport-switcher').addEventListener('click', e => {
+      const b = e.target.closest('.sport-btn');
+      if (!b || b.dataset.sport === state.sport) return;
+      state.sport = b.dataset.sport;
+      state.slateFilter = 'all';
+      state.marketFilter = 'all';
+      state.radarFilter = 'all';
+      state.allExpanded = false;
+      document.getElementById('toggle-all-games').textContent = 'Expandir todos';
+      persist();
+      updateFilterPills('.rf-btn', 'rf', state.radarFilter);
+      loadSportJson(true);
+    });
+
     document.getElementById('top-nav').addEventListener('click', e => { const b = e.target.closest('.nav-tab'); if (b) setView(b.dataset.view); });
-    document.getElementById('reload-json-btn').addEventListener('click', () => loadPartidosJson(true));
+    document.getElementById('reload-json-btn').addEventListener('click', () => loadSportJson(true));
     document.getElementById('theme-toggle').addEventListener('click', () => { state.light = !state.light; applyTheme(); persist(); setView(state.view); });
     document.getElementById('toggle-all-games').addEventListener('click', e => {
       state.allExpanded = !state.allExpanded;
@@ -890,7 +1046,8 @@
         const m = g?.markets?.[Number(idxStr)];
         if (m) {
           const stake = Math.max(100, Math.round(bkStats().current * 0.025));
-          state.bets.push({ id: 'b_' + Date.now(), pick: `${m.pick} (${g.matchup.split(' @ ')[0]})`, type: m.category, odds: m.odds, closeOdds: null, stake, status: 'pending' });
+          const tag = state.sport.toUpperCase();
+          state.bets.push({ id: 'b_' + Date.now(), pick: `[${tag}] ${m.pick} (${g.matchup})`, type: m.category, odds: m.odds, closeOdds: null, stake, status: 'pending' });
           persist(); updateTopStats(); showToast(`Registrado: ${m.pick} ($${stake})`);
         }
         return;
@@ -916,7 +1073,10 @@
     document.getElementById('bet-form').addEventListener('submit', e => {
       e.preventDefault();
       const cRaw = document.getElementById('f-close').value.trim();
-      state.bets.push({ id: 'b_' + Date.now(), pick: document.getElementById('f-pick').value.trim(), type: document.getElementById('f-type').value, stake: Math.max(10, Number(document.getElementById('f-stake').value) || 100), odds: Number(document.getElementById('f-odds').value) || -110, closeOdds: cRaw === '' ? null : Number(cRaw), status: 'pending' });
+      const tag = state.sport.toUpperCase();
+      const rawPick = document.getElementById('f-pick').value.trim();
+      const pickTxt = rawPick.startsWith('[') ? rawPick : `[${tag}] ${rawPick}`;
+      state.bets.push({ id: 'b_' + Date.now(), pick: pickTxt, type: document.getElementById('f-type').value, stake: Math.max(10, Number(document.getElementById('f-stake').value) || 100), odds: Number(document.getElementById('f-odds').value) || -110, closeOdds: cRaw === '' ? null : Number(cRaw), status: 'pending' });
       persist(); document.getElementById('f-pick').value = ''; document.getElementById('f-close').value = ''; renderBankroll(); updateTopStats(); showToast('Apuesta guardada');
     });
     document.getElementById('bk-table').addEventListener('change', e => {
@@ -936,10 +1096,8 @@
     });
 
     applyTheme();
-    updateFilterPills('.sf-btn', 'sf', state.slateFilter);
-    updateFilterPills('.mf-btn', 'mf', state.marketFilter);
     updateFilterPills('.rf-btn', 'rf', state.radarFilter);
-    loadPartidosJson(false);
+    loadSportJson(false);
   </script>
 </body>
 </html>
