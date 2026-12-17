@@ -729,12 +729,13 @@
       const draws = new Array(sims);
       let hits = 0;
       const isPoisson = pick.sim?.dist === 'poisson';
+      const isUnder = pick.sim?.side === 'under' || /\bunder\b/i.test(pick.market || '');
       const mean = Math.max(0.1, meanVal);
       const std = Math.max(0.1, stdVal);
       for (let i = 0; i < sims; i++) {
         const v = isPoisson ? samplePoisson(mean) : sampleLogNormal(mean, std);
         draws[i] = v;
-        if (v > lineVal) hits++;
+        if (isUnder ? (v < lineVal) : (v > lineVal)) hits++;
       }
       draws.sort((a, b) => a - b);
       const p25 = draws[2500], p50 = draws[5000], p75 = draws[7500];
@@ -750,16 +751,16 @@
         draws.forEach(v => counts[Math.min(maxK, Math.round(v))]++);
         labels = counts.map((_, k) => k === maxK ? `${k}+ TD` : `${k} TD`);
         values = counts.map(c => Number(((c / sims) * 100).toFixed(1)));
-        colors = counts.map((_, k) => k > lineVal ? '#10B981' : '#FB7185');
+        colors = counts.map((_, k) => (isUnder ? k < lineVal : k > lineVal) ? '#10B981' : '#FB7185');
         linePluginVal = null;
       } else {
         const deciles = [0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95];
         labels = deciles.map(d => `P${Math.round(d * 100)}`);
         values = deciles.map(d => Number(draws[Math.min(sims - 1, Math.floor(d * sims))].toFixed(1)));
-        colors = values.map(v => v > lineVal ? '#10B981' : '#FB7185');
+        colors = values.map(v => (isUnder ? v < lineVal : v > lineVal) ? '#10B981' : '#FB7185');
       }
 
-      return { prob, imp, edge, p25, p50, p75, labels, values, colors, linePluginVal, isPercentY };
+      return { prob, imp, edge, p25, p50, p75, labels, values, colors, linePluginVal, isPercentY, isUnder };
     }
 
     function buildPropsCashChart(canvas, simResult, lineVal, existingChart) {
@@ -942,9 +943,10 @@
             elKelly.textContent = p.sim.dist === 'poisson' ? `$${kDyn}` : `${res.p50.toFixed(1)} · $${kDyn}`;
           }
           if (elCap) {
+            const cmpSign = res.isUnder ? '&lt;' : '&gt;';
             elCap.innerHTML = p.sim.dist === 'poisson'
-              ? `Lambda <strong style="color:var(--cyan)">${p.sim.mean}</strong> &middot; Hit &gt; ${lineInput}: <strong style="color:${edgeColor}">${simPct.toFixed(1)}%</strong>`
-              : `P50 <strong style="color:var(--cyan)">${res.p50.toFixed(1)}</strong> (IQR ${res.p25.toFixed(1)}–${res.p75.toFixed(1)}) &middot; Hit &gt; ${lineInput}: <strong style="color:${edgeColor}">${simPct.toFixed(1)}%</strong>`;
+              ? `Lambda <strong style="color:var(--cyan)">${p.sim.mean}</strong> &middot; Hit ${cmpSign} ${lineInput}: <strong style="color:${edgeColor}">${simPct.toFixed(1)}%</strong>`
+              : `P50 <strong style="color:var(--cyan)">${res.p50.toFixed(1)}</strong> (IQR ${res.p25.toFixed(1)}–${res.p75.toFixed(1)}) &middot; Hit ${cmpSign} ${lineInput}: <strong style="color:${edgeColor}">${simPct.toFixed(1)}%</strong>`;
           }
 
           const canvas = document.getElementById(`gp-chart-${gid}`);
