@@ -141,6 +141,48 @@
       border-radius: 50%; background: #FBBF24; border: 2px solid #070B14;
       cursor: pointer; box-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
     }
+    .ou-pill-over {
+      background: rgba(16, 185, 129, 0.16); color: #34D399;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+    }
+    .ou-pill-under {
+      background: rgba(56, 189, 248, 0.16); color: #38BDF8;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+    }
+    .ou-pill-td {
+      background: rgba(167, 139, 250, 0.16); color: #A78BFA;
+      border: 1px solid rgba(167, 139, 250, 0.40);
+    }
+    .ou-switch {
+      display: inline-flex; padding: 2px; border-radius: 10px;
+      background: var(--surface-subtle); border: 1px solid var(--border-strong); gap: 2px;
+    }
+    .ou-switch-btn {
+      padding: 5px 11px; border-radius: 8px; font-size: 11px; font-weight: 800;
+      color: var(--text-muted); transition: all 140ms ease; white-space: nowrap;
+    }
+    .ou-switch-btn.active-over {
+      background: linear-gradient(135deg, #10B981, #059669); color: #03150F;
+      box-shadow: 0 3px 10px -3px rgba(16, 185, 129, 0.6);
+    }
+    .ou-switch-btn.active-under {
+      background: linear-gradient(135deg, #38BDF8, #0284C7); color: #041322;
+      box-shadow: 0 3px 10px -3px rgba(56, 189, 248, 0.6);
+    }
+    .ou-filter-btn {
+      padding: 4px 9px; border-radius: 8px; font-size: 10px; font-weight: 800;
+      border: 1px solid var(--border); color: var(--text-muted);
+      background: var(--surface); transition: all 130ms ease;
+    }
+    .ou-filter-btn.active {
+      border-color: var(--accent-bright); color: var(--text);
+      background: var(--accent-soft);
+    }
+    .ou-split-track {
+      height: 10px; border-radius: 999px; overflow: hidden;
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      display: flex; width: 100%;
+    }
   </style>
 </head>
 <body>
@@ -466,6 +508,8 @@
       expandedGames: new Set(),
       gameTab: {},
       gamePropSelected: {},
+      gamePropFilter: {},
+      gamePropSide: {},
       allExpanded: false,
       light: false,
       bankrollInitial: 10000,
@@ -696,6 +740,8 @@
         state.expandedGames.clear();
         state.gameTab = {};
         state.gamePropSelected = {};
+        state.gamePropFilter = {};
+        state.gamePropSide = {};
         if (GAMES.length) state.expandedGames.add(GAMES[0].id);
 
         setView(state.view);
@@ -724,24 +770,34 @@
       return Math.exp(Math.log(m) - 0.5 * s2 + Math.sqrt(s2) * randn());
     }
 
-    function runPropsCashSim(pick, meanVal, stdVal, lineVal, oddsVal) {
+    function getPickSide(pick) {
+      if (pick?.sim?.side === 'under' || /\bunder\b/i.test(pick?.market || '')) return 'under';
+      return 'over';
+    }
+
+    function runPropsCashSim(pick, meanVal, stdVal, lineVal, oddsVal, sideOverride) {
       const sims = 10000;
       const draws = new Array(sims);
-      let hits = 0;
+      let overHits = 0, underHits = 0;
       const isPoisson = pick.sim?.dist === 'poisson';
-      const isUnder = pick.sim?.side === 'under' || /\bunder\b/i.test(pick.market || '');
+      const activeSide = sideOverride || getPickSide(pick);
+      const isUnder = activeSide === 'under';
       const mean = Math.max(0.1, meanVal);
       const std = Math.max(0.1, stdVal);
       for (let i = 0; i < sims; i++) {
         const v = isPoisson ? samplePoisson(mean) : sampleLogNormal(mean, std);
         draws[i] = v;
-        if (isUnder ? (v < lineVal) : (v > lineVal)) hits++;
+        if (v > lineVal) overHits++;
+        if (v < lineVal) underHits++;
       }
       draws.sort((a, b) => a - b);
       const p25 = draws[2500], p50 = draws[5000], p75 = draws[7500];
-      const prob = hits / sims;
+      const overProb = overHits / sims;
+      const underProb = underHits / sims;
+      const prob = isUnder ? underProb : overProb;
       const imp = impProb(oddsVal);
       const edge = (prob - imp) * 100;
+      const hitColor = isUnder ? '#38BDF8' : '#10B981';
 
       let labels = [], values = [], colors = [], linePluginVal = lineVal, isPercentY = false;
       if (isPoisson) {
@@ -751,16 +807,16 @@
         draws.forEach(v => counts[Math.min(maxK, Math.round(v))]++);
         labels = counts.map((_, k) => k === maxK ? `${k}+ TD` : `${k} TD`);
         values = counts.map(c => Number(((c / sims) * 100).toFixed(1)));
-        colors = counts.map((_, k) => (isUnder ? k < lineVal : k > lineVal) ? '#10B981' : '#FB7185');
+        colors = counts.map((_, k) => (isUnder ? k < lineVal : k > lineVal) ? hitColor : 'rgba(251, 113, 133, 0.72)');
         linePluginVal = null;
       } else {
         const deciles = [0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95];
         labels = deciles.map(d => `P${Math.round(d * 100)}`);
         values = deciles.map(d => Number(draws[Math.min(sims - 1, Math.floor(d * sims))].toFixed(1)));
-        colors = values.map(v => (isUnder ? v < lineVal : v > lineVal) ? '#10B981' : '#FB7185');
+        colors = values.map(v => (isUnder ? v < lineVal : v > lineVal) ? hitColor : 'rgba(251, 113, 133, 0.72)');
       }
 
-      return { prob, imp, edge, p25, p50, p75, labels, values, colors, linePluginVal, isPercentY, isUnder };
+      return { prob, overProb, underProb, imp, edge, p25, p50, p75, labels, values, colors, linePluginVal, isPercentY, isUnder };
     }
 
     function buildPropsCashChart(canvas, simResult, lineVal, existingChart) {
@@ -830,16 +886,24 @@
       const bk = bkStats().current;
       const baseLine = p.sim ? p.sim.line : 0.5;
       const isPoisson = p.sim?.dist === 'poisson';
+      const defaultSide = getPickSide(p);
+      const sideKey = `${gid}::${p.id}`;
+      const activeSide = state.gamePropSide[sideKey] || defaultSide;
+      const isUnder = activeSide === 'under';
       const sliderMin = isPoisson ? 0.5 : Math.max(0.5, Math.floor((baseLine * 0.6) * 2) / 2);
       const sliderMax = isPoisson ? 2.5 : Math.ceil((baseLine * 1.45) * 2) / 2;
       const sliderStep = isPoisson ? 1 : 0.5;
       const kAmt = Math.round(bk * kellyFrac(p.simProb / 100, p.odds));
+      const sidePillCls = isPoisson ? 'ou-pill-td' : (isUnder ? 'ou-pill-under' : 'ou-pill-over');
+      const sidePillLbl = isPoisson ? 'TD SCORER' : (isUnder ? '▼ UNDER' : '▲ OVER');
+      const accentBorder = !ok ? 'rgba(251,113,133,0.34)' : (isUnder ? 'rgba(56,189,248,0.38)' : 'rgba(52,211,153,0.38)');
 
       stageEl.innerHTML = `
-        <div class="sub-card p-4 sm:p-5 space-y-4" style="border-color: ${ok ? 'rgba(52,211,153,0.34)' : 'rgba(251,113,133,0.32)'};">
+        <div class="sub-card p-4 sm:p-5 space-y-4" style="border-color: ${accentBorder};">
           <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-base">
             <div>
-              <div class="flex items-center gap-2 flex-wrap mb-1">
+              <div class="flex items-center gap-2 flex-wrap mb-1.5">
+                <span id="gp-side-badge-${gid}" class="px-2 py-0.5 rounded-md text-[10px] font-black tracking-wider ${sidePillCls}">${sidePillLbl}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider" style="background: ${ok ? 'var(--accent-soft)' : 'var(--danger-soft)'}; color: ${ok ? 'var(--accent-bright)' : 'var(--danger)'}; border: 1px solid ${ok ? 'rgba(52,211,153,0.35)' : 'rgba(251,113,133,0.35)'};">
                   ${ok ? 'APROBADO 4/4' : 'VETADO · TRAMPA'}
                 </span>
@@ -848,13 +912,36 @@
               <h3 class="text-lg sm:text-xl font-black tracking-tight">${p.player}</h3>
               <div class="text-xs text-muted mono mt-0.5">${p.market} &middot; <strong style="color: var(--cyan);">${fmtOdds(p.odds)}</strong></div>
             </div>
-            ${ok ? `<button type="button" data-gp-log="${gid}::${p.id}" class="btn-emerald">+ Registrar ($${kAmt} MXN)</button>` : ''}
+            <div class="flex items-center gap-2 flex-wrap">
+              ${!isPoisson && p.sim ? `
+                <div class="ou-switch" role="group" aria-label="Cambiar Over o Under">
+                  <button type="button" data-gp-side="${gid}::${p.id}::over" class="ou-switch-btn ${!isUnder ? 'active-over' : ''}">▲ OVER</button>
+                  <button type="button" data-gp-side="${gid}::${p.id}::under" class="ou-switch-btn ${isUnder ? 'active-under' : ''}">▼ UNDER</button>
+                </div>
+              ` : ''}
+              ${ok ? `<button type="button" id="gp-log-btn-${gid}" data-gp-log="${gid}::${p.id}" class="btn-emerald">+ Registrar ${isUnder ? 'UNDER' : 'OVER'} ($${kAmt})</button>` : ''}
+            </div>
           </div>
+
+          <!-- OVER vs UNDER PROBABILITY SPLIT GAUGE -->
+          ${p.sim ? `
+            <div class="rounded-xl p-3 border border-base space-y-2" style="background: var(--surface);">
+              <div class="flex items-center justify-between text-[11px] font-extrabold mono">
+                <span style="color: #34D399;" id="gp-ou-over-lbl-${gid}">▲ OVER —%</span>
+                <span class="text-[10px] text-muted uppercase tracking-wider" id="gp-ou-mid-lbl-${gid}">Balance Simulado 10K · Línea ${baseLine}</span>
+                <span style="color: #38BDF8;" id="gp-ou-under-lbl-${gid}">▼ UNDER —%</span>
+              </div>
+              <div class="ou-split-track">
+                <div id="gp-ou-over-bar-${gid}" style="width: 50%; background: linear-gradient(90deg, #059669, #34D399); transition: width 220ms ease;"></div>
+                <div id="gp-ou-under-bar-${gid}" style="width: 50%; background: linear-gradient(90deg, #0284C7, #38BDF8); transition: width 220ms ease;"></div>
+              </div>
+            </div>
+          ` : ''}
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div class="rounded-xl p-2.5 border border-base" style="background: var(--surface);">
-              <div class="text-[10px] font-bold uppercase text-muted">Hit Rate 10K</div>
-              <div id="gp-kpi-prob-${gid}" class="text-base font-black mono mt-0.5" style="color: var(--cyan);">${p.simProb.toFixed(1)}%</div>
+              <div class="text-[10px] font-bold uppercase text-muted" id="gp-kpi-prob-lbl-${gid}">Hit ${isUnder ? 'UNDER' : 'OVER'} 10K</div>
+              <div id="gp-kpi-prob-${gid}" class="text-base font-black mono mt-0.5" style="color: ${isUnder ? 'var(--cyan)' : 'var(--accent-bright)'};">${p.simProb.toFixed(1)}%</div>
             </div>
             <div class="rounded-xl p-2.5 border border-base" style="background: var(--surface);">
               <div class="text-[10px] font-bold uppercase text-muted">Implícita</div>
@@ -874,8 +961,8 @@
             <div class="rounded-xl p-3.5 border border-base space-y-3" style="background: var(--surface);">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div class="text-xs font-extrabold">Distribución Props.Cash · Simulación Monte Carlo 10K</div>
-                  <div id="gp-sim-caption-${gid}" class="text-[11px] text-muted mono mt-0.5">Verde = supera línea · Rojo = debajo de línea</div>
+                  <div class="text-xs font-extrabold">Distribución Props.Cash · ${isUnder ? 'Vista UNDER (Azul = Hit debajo de línea)' : 'Vista OVER (Verde = Hit arriba de línea)'}</div>
+                  <div id="gp-sim-caption-${gid}" class="text-[11px] text-muted mono mt-0.5">Calculando simulación 10K...</div>
                 </div>
                 <button type="button" id="gp-rerun-${gid}" class="btn-glass !py-1 !px-2.5 text-[11px]">↻ 10K</button>
               </div>
@@ -885,7 +972,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-[1fr_110px] gap-3 items-center pt-2 border-t border-base">
                 <div>
                   <div class="flex items-center justify-between text-[11px] mb-1">
-                    <span class="font-semibold text-muted">Alt-Line Interactiva</span>
+                    <span class="font-semibold text-muted">Alt-Line Interactiva (${isUnder ? 'Under' : 'Over'})</span>
                     <span class="mono font-extrabold" style="color: var(--warn);" id="gp-line-val-${gid}">${baseLine}</span>
                   </div>
                   <input id="gp-slider-${gid}" type="range" min="${sliderMin}" max="${sliderMax}" step="${sliderStep}" value="${baseLine}" class="alt-slider" />
@@ -921,12 +1008,25 @@
           const oddsInput = Number(document.getElementById(`gp-odds-${gid}`)?.value ?? p.odds) || p.odds;
           const lbl = document.getElementById(`gp-line-val-${gid}`);
           if (lbl) lbl.textContent = String(lineInput);
-          const res = runPropsCashSim(p, p.sim.mean, p.sim.std, lineInput, oddsInput);
+          const res = runPropsCashSim(p, p.sim.mean, p.sim.std, lineInput, oddsInput, activeSide);
           const simPct = res.prob * 100;
+          const overPct = res.overProb * 100;
+          const underPct = res.underProb * 100;
           const impPct = res.imp * 100;
           const edgeColor = res.edge >= 6 ? 'var(--accent-bright)' : (res.edge >= 0 ? 'var(--warn)' : 'var(--danger)');
           const curBk = bkStats().current;
           const kDyn = res.edge >= 6 && p.status !== 'vetoed' ? Math.round(curBk * kellyFrac(res.prob, oddsInput)) : 0;
+
+          const elOverLbl = document.getElementById(`gp-ou-over-lbl-${gid}`);
+          const elUnderLbl = document.getElementById(`gp-ou-under-lbl-${gid}`);
+          const elMidLbl = document.getElementById(`gp-ou-mid-lbl-${gid}`);
+          const elOverBar = document.getElementById(`gp-ou-over-bar-${gid}`);
+          const elUnderBar = document.getElementById(`gp-ou-under-bar-${gid}`);
+          if (elOverLbl) elOverLbl.textContent = `▲ OVER ${overPct.toFixed(1)}%`;
+          if (elUnderLbl) elUnderLbl.textContent = `▼ UNDER ${underPct.toFixed(1)}%`;
+          if (elMidLbl) elMidLbl.textContent = `Línea ${lineInput} · P50 ${res.p50.toFixed(1)}`;
+          if (elOverBar) elOverBar.style.width = `${Math.max(4, Math.min(96, overPct))}%`;
+          if (elUnderBar) elUnderBar.style.width = `${Math.max(4, Math.min(96, underPct))}%`;
 
           const elProb = document.getElementById(`gp-kpi-prob-${gid}`);
           const elImp = document.getElementById(`gp-kpi-imp-${gid}`);
@@ -1097,42 +1197,73 @@
                 };
 
                 const bkCur = bkStats().current;
-                const selPropId = state.gamePropSelected[g.id] && gamePicks.some(p => p.id === state.gamePropSelected[g.id])
+                const gpFilter = state.gamePropFilter[g.id] || 'all';
+                const overCount = gamePicks.filter(p => p.status === 'approved' && getPickSide(p) === 'over').length;
+                const underCount = gamePicks.filter(p => p.status === 'approved' && getPickSide(p) === 'under').length;
+                const vetoCount = gamePicks.filter(p => p.status === 'vetoed').length;
+                const visibleGamePicks = gamePicks.filter(p => {
+                  if (gpFilter === 'over') return p.status === 'approved' && getPickSide(p) === 'over';
+                  if (gpFilter === 'under') return p.status === 'approved' && getPickSide(p) === 'under';
+                  if (gpFilter === 'vetoed') return p.status === 'vetoed';
+                  return true;
+                });
+                const selPropId = state.gamePropSelected[g.id] && visibleGamePicks.some(p => p.id === state.gamePropSelected[g.id])
                   ? state.gamePropSelected[g.id]
-                  : (gamePicks[0]?.id || null);
+                  : (visibleGamePicks[0]?.id || gamePicks[0]?.id || null);
+                if (selPropId) state.gamePropSelected[g.id] = selPropId;
 
                 const nflPropsTabHtml = !totalPropsCount
                   ? `<div class="sub-card p-6 text-center text-xs text-muted">No hay player props cargadas para este partido.</div>`
                   : `
                     ${gamePicks.length ? `
-                      <div class="grid grid-cols-1 xl:grid-cols-[330px_1fr] gap-4 items-start">
+                      <div class="grid grid-cols-1 xl:grid-cols-[360px_1fr] gap-4 items-start">
                         <div class="sub-card overflow-hidden">
-                          <div class="px-3.5 py-2.5 border-b border-base flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted">
-                            <span>Props del Partido (${gamePicks.length})</span>
-                            <span>Sim · Edge</span>
+                          <div class="px-3.5 py-2.5 border-b border-base space-y-2">
+                            <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-muted">
+                              <span>Props del Partido (${visibleGamePicks.length}/${gamePicks.length})</span>
+                              <span>Sim · Edge</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <button type="button" data-gp-filter="${g.id}::all" class="ou-filter-btn ${gpFilter === 'all' ? 'active' : ''}">Todos (${gamePicks.length})</button>
+                              <button type="button" data-gp-filter="${g.id}::over" class="ou-filter-btn ${gpFilter === 'over' ? 'active' : ''}" style="${gpFilter === 'over' ? 'border-color:#34D399;color:#34D399;' : ''}">▲ Overs (${overCount})</button>
+                              <button type="button" data-gp-filter="${g.id}::under" class="ou-filter-btn ${gpFilter === 'under' ? 'active' : ''}" style="${gpFilter === 'under' ? 'border-color:#38BDF8;color:#38BDF8;background:rgba(56,189,248,0.14);' : ''}">▼ Unders (${underCount})</button>
+                              <button type="button" data-gp-filter="${g.id}::vetoed" class="ou-filter-btn ${gpFilter === 'vetoed' ? 'active' : ''}" style="${gpFilter === 'vetoed' ? 'border-color:#FB7185;color:#FB7185;background:rgba(244,63,94,0.14);' : ''}">Vetos (${vetoCount})</button>
+                            </div>
                           </div>
                           <div>
-                            ${gamePicks.map(p => {
+                            ${visibleGamePicks.length ? visibleGamePicks.map(p => {
                               const ok = p.status === 'approved';
                               const isSel = p.id === selPropId;
+                              const isPois = p.sim?.dist === 'poisson';
+                              const pSide = getPickSide(p);
+                              const isUnd = pSide === 'under';
                               const activeClass = isSel ? (ok ? 'active' : 'active-veto') : '';
                               const kAmt = Math.round(bkCur * kellyFrac(p.simProb / 100, p.odds));
+                              const badgeCls = !ok ? '' : (isPois ? 'ou-pill-td' : (isUnd ? 'ou-pill-under' : 'ou-pill-over'));
+                              const badgeTxt = !ok ? 'VETO' : (isPois ? 'TD' : (isUnd ? '▼ U' : '▲ O'));
+                              const badgeInline = !ok ? 'background:var(--danger-soft);color:var(--danger);border:1px solid rgba(251,113,133,0.35);' : '';
+                              const barColor = !ok ? '#FB7185' : (isUnd ? '#38BDF8' : '#10B981');
                               return `
-                                <button type="button" data-gp-select="${g.id}::${p.id}" class="pick-row w-full text-left px-3.5 py-3 flex items-center justify-between gap-2.5 ${activeClass}">
-                                  <div class="min-w-0">
-                                    <div class="flex items-center gap-2">
-                                      <span class="w-2 h-2 rounded-full shrink-0" style="background: ${ok ? 'var(--accent-bright)' : 'var(--danger)'}; box-shadow: 0 0 8px ${ok ? 'rgba(52,211,153,0.7)' : 'rgba(251,113,133,0.7)'};"></span>
-                                      <span class="text-xs sm:text-sm font-bold truncate">${p.player}</span>
+                                <button type="button" data-gp-select="${g.id}::${p.id}" class="pick-row w-full text-left px-3.5 py-3 flex flex-col gap-1.5 ${activeClass}">
+                                  <div class="flex items-center justify-between gap-2.5 w-full">
+                                    <div class="min-w-0">
+                                      <div class="flex items-center gap-1.5">
+                                        <span class="px-1.5 py-0.5 rounded text-[9px] font-black mono shrink-0 ${badgeCls}" style="${badgeInline}">${badgeTxt}</span>
+                                        <span class="text-xs sm:text-sm font-bold truncate">${p.player}</span>
+                                      </div>
+                                      <div class="text-[11px] text-muted mt-0.5 mono truncate">${p.market} &middot; <strong style="color: var(--text);">${fmtOdds(p.odds)}</strong></div>
                                     </div>
-                                    <div class="text-[11px] text-muted mt-0.5 pl-4 mono truncate">${p.market} &middot; <strong style="color: var(--text);">${fmtOdds(p.odds)}</strong></div>
+                                    <div class="text-right shrink-0 mono">
+                                      <div class="text-xs font-bold" style="color: ${ok ? (isUnd ? 'var(--cyan)' : 'var(--accent-bright)') : 'var(--danger)'};">${p.simProb.toFixed(0)}% (${p.edge >= 0 ? '+' : ''}${p.edge.toFixed(1)}%)</div>
+                                      <div class="text-[10px] text-muted">${ok ? '$' + kAmt : 'VETADO'}</div>
+                                    </div>
                                   </div>
-                                  <div class="text-right shrink-0 mono">
-                                    <div class="text-xs font-bold" style="color: ${ok ? 'var(--accent-bright)' : 'var(--danger)'};">${p.simProb.toFixed(0)}% (${p.edge >= 0 ? '+' : ''}${p.edge.toFixed(1)}%)</div>
-                                    <div class="text-[10px] text-muted">${ok ? '$' + kAmt : 'VETADO'}</div>
+                                  <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: rgba(148,163,184,0.14);">
+                                    <div style="width:${Math.max(6, Math.min(100, p.simProb))}%; height:100%; background:${barColor}; border-radius:999px;"></div>
                                   </div>
                                 </button>
                               `;
-                            }).join('')}
+                            }).join('') : `<div class="p-5 text-center text-xs text-muted">Sin props en este filtro.</div>`}
                           </div>
                         </div>
 
@@ -1495,6 +1626,20 @@
         const [gid, tabName] = tabBtn.dataset.gameTab.split('::');
         state.gameTab[gid] = tabName;
         renderSlate();
+        return;
+      }
+      const gpFilterBtn = e.target.closest('[data-gp-filter]');
+      if (gpFilterBtn) {
+        const [gid, flt] = gpFilterBtn.dataset.gpFilter.split('::');
+        state.gamePropFilter[gid] = flt;
+        renderSlate();
+        return;
+      }
+      const gpSideBtn = e.target.closest('[data-gp-side]');
+      if (gpSideBtn) {
+        const [gid, pid, side] = gpSideBtn.dataset.gpSide.split('::');
+        state.gamePropSide[`${gid}::${pid}`] = side;
+        renderGamePropStage(gid);
         return;
       }
       const selPropBtn = e.target.closest('[data-gp-select]');
