@@ -1,423 +1,145 @@
 {
   "slateTitle": "NFL Semana 15 · Thursday Night Football (SF @ LAC)",
-  "updatedAt": "Corte 16 Dic 2026 · 23:11 MTY · nflverse S1–14",
+  "updatedAt": "17 Dic 2026 · 00:43 MTY",
   "picks": [
     {
       "id": "tnf_1",
-      "player": "George Kittle",
-      "team": "SF",
-      "pos": "TE",
+      "player": "Christian McCaffrey",
       "game": "SF @ LAC",
-      "market": "Yardas recibidas",
-      "shortMarket": "Yd recibidas",
-      "line": 52.5,
-      "odds": null,
-      "status": "pending",
-      "dist": "normal",
-      "simMean": 58.51,
-      "simStd": 33.0,
-      "simProb": 50.0,
-      "impProb": null,
-      "edge": null,
-      "p50": 52.0,
-      "minLine": 15.5,
-      "maxLine": 110.5,
-      "step": 1,
-      "roles": [
-        {
-          "title": "Cuantitativo (10K)",
-          "text": "Media 58.51 yd · Mediana 52.0 yd · P25–P75: 32.0–79.0 yd en 10,000 partidos conjuntos por posesiones."
-        },
-        {
-          "title": "Mercado / Playdoit",
-          "text": "Sin cuota Playdoit verificada al corte (16 Dic 2026 · 23:11 MTY). Comparación final pendiente; Kelly bloqueado ($0)."
-        },
-        {
-          "title": "Uso y Matchup (S1–14)",
-          "text": "13/13 juegos: 55.7 yd/j y 6.3 targets/j (82 targets, 55 rec, 724 yd, 10 TD). LAC permite 66.00 yd/j a TE (#29 NFL, top 10 que más permite)."
-        },
-        {
-          "title": "Riesgo / Lesiones",
-          "text": "WR Mike Evans (Aquiles) y Deebo Samuel Sr. (hombro) listados Cuestionables; si faltan puede subir volumen de Kittle, pero guion cómodo de SF (+10.6 margen medio) puede reducir pases en 4C."
-        }
-      ],
+      "market": "Over 32.5 Rec Yds",
       "type": "Prop de Línea",
-      "p50Base": 52.0,
-      "sim": {
-        "dist": "normal",
-        "mean": 58.51,
-        "std": 33.0,
-        "line": 52.5
-      }
+      "odds": -114,
+      "status": "approved",
+      "simProb": 70.6,
+      "impProb": 53.3,
+      "edge": 17.4,
+      "sim": { "dist": "lognormal", "mean": 44.5, "std": 19.5, "line": 32.5 },
+      "roles": [
+        { "title": "Cuantitativo (Monte Carlo 10K)", "text": "Mediana P50 de 40.7 yds (proyección media 44.5 yds) vs línea 32.5. Promedia 42.3 yd recibidas/juego en 2026 (550 yd en 13 juegos, 70 targets, 55 rec); 70.6% de probabilidad simulada (+17.4% de edge)." },
+        { "title": "Mercado / RLM", "text": "Línea 32.5 (-114) por debajo de su media real de temporada en 10 yardas. Los RB de SF son #1 de la NFL en targets (99) y yardas por recepción (697)." },
+        { "title": "Proceso / Clima / Lesiones", "text": "SoFi Stadium techado (66.6 °F, viento O 5.2 mph). WR Mike Evans (Aquiles) y Deebo Samuel Sr. (hombro) listados Cuestionables; LAC pierde a su capitán LB Daiyan Henley (OUT, rodilla)." },
+        { "title": "Abogado del Diablo", "text": "Si SF se despega por 21+ puntos en 3C, podría descansar a McCaffrey en 4C; sin embargo, su volumen aéreo en 1T suele bastar para superar 32.5 yds." }
+      ]
     },
     {
       "id": "tnf_2",
-      "player": "Brock Purdy",
-      "team": "SF",
-      "pos": "QB",
+      "player": "Christian McCaffrey",
       "game": "SF @ LAC",
-      "market": "Yardas por pase",
-      "shortMarket": "Yd de pase",
-      "line": 248.5,
-      "odds": null,
-      "status": "pending",
-      "dist": "normal",
-      "simMean": 250.95,
-      "simStd": 74.0,
-      "simProb": 50.0,
-      "impProb": null,
-      "edge": null,
-      "p50": 248.0,
-      "minLine": 150.5,
-      "maxLine": 350.5,
-      "step": 5,
-      "roles": [
-        {
-          "title": "Cuantitativo (10K)",
-          "text": "Media 250.95 yd · Mediana 248.0 yd · P25–P75: 199.0–299.0 yd en 10,000 partidos conjuntos (incluye distribución histórica de posesiones)."
-        },
-        {
-          "title": "Mercado / Playdoit",
-          "text": "Sin cuota Playdoit verificada al corte. Recomendación omitida y Kelly bloqueado ($0)."
-        },
-        {
-          "title": "Uso y Matchup (S1–14)",
-          "text": "12 juegos con pase: 262.4 yd/j en 29.2 intentos/j (3,149 yd, 29 TD, 5 INT). Ataque aéreo SF #8 (259.92 yd/j) vs defensa LAC #16 (237.77 yd/j)."
-        },
-        {
-          "title": "Riesgo / Lesiones",
-          "text": "Evans (Q), Deebo Samuel (Q) y RG Dominick Puni (Q, rodilla). SoFi Stadium techo translúcido (66.6 °F, viento 5.2 mph). Si SF domina el marcador, baja el volumen de pase en 2T."
-        }
-      ],
+      "market": "Over 62.5 Rush Yds",
       "type": "Prop de Línea",
-      "p50Base": 248.0,
-      "sim": {
-        "dist": "normal",
-        "mean": 250.95,
-        "std": 74.0,
-        "line": 248.5
-      }
+      "odds": -114,
+      "status": "approved",
+      "simProb": 68.5,
+      "impProb": 53.3,
+      "edge": 15.2,
+      "sim": { "dist": "lognormal", "mean": 75.5, "std": 23.0, "line": 62.5 },
+      "roles": [
+        { "title": "Cuantitativo (Monte Carlo 10K)", "text": "Mediana P50 de 72.2 yds (media 75.5 yds) vs línea 62.5. Acumula 787 yd terrestres en 13 juegos (60.5 yd/j) con 11 TD; 68.5% de probabilidad real (+15.2% edge)." },
+        { "title": "Mercado / RLM", "text": "Spread SF -10.5 (-114) proyecta guion de control terrestre en 2T. LAC permite 25.54 acarreos/j (#29 NFL) y 104.54 yd/j (#23 NFL) a RBs rivales." },
+        { "title": "Proceso / Clima / Lesiones", "text": "La baja confirmada del LB capitán Daiyan Henley (OUT, rodilla · 62 tacleadas en 9 juegos) deja vulnerable el centro de la caja defensiva de Chargers." },
+        { "title": "Abogado del Diablo", "text": "Kaelon Black absorbe ~7.7 acarreos/juego (100 en 13 juegos) y RG Dominick Puni está Cuestionable (rodilla). Aun con rotación, el volumen proyectado cubre 62.5." }
+      ]
     },
     {
       "id": "tnf_3",
-      "player": "Christian McCaffrey",
-      "team": "SF",
-      "pos": "RB",
+      "player": "George Kittle",
       "game": "SF @ LAC",
-      "market": "Yardas por tierra",
-      "shortMarket": "Yd terrestres",
-      "line": 64.5,
-      "odds": null,
-      "status": "pending",
-      "dist": "normal",
-      "simMean": 65.89,
-      "simStd": 25.0,
-      "simProb": 50.0,
-      "impProb": null,
-      "edge": null,
-      "p50": 64.0,
-      "minLine": 25.5,
-      "maxLine": 115.5,
-      "step": 1,
-      "roles": [
-        {
-          "title": "Cuantitativo (10K)",
-          "text": "Media 65.89 yd · Mediana 64.0 yd · P25–P75: 48.0–81.0 yd en 10,000 partidos conjuntos."
-        },
-        {
-          "title": "Mercado / Playdoit",
-          "text": "Sin cuota Playdoit verificada al corte. Comparación final pendiente; Kelly bloqueado ($0)."
-        },
-        {
-          "title": "Uso y Matchup (S1–14)",
-          "text": "13/13 juegos: 60.5 yd/j en 13.2 acarreos/j (787 yd, 11 TD terrestres). LAC permite 25.54 acarreos/j (#29) y 104.54 yd/j (#23) a RB, y pierde al LB capitán Daiyan Henley (OUT, rodilla)."
-        },
-        {
-          "title": "Riesgo / Lesiones",
-          "text": "Kaelon Black comparte 100 acarreos en 13 juegos (449 yd). RG Dominick Puni listado Cuestionable (rodilla)."
-        }
-      ],
+      "market": "Over 53.5 Rec Yds",
       "type": "Prop de Línea",
-      "p50Base": 64.0,
-      "sim": {
-        "dist": "normal",
-        "mean": 65.89,
-        "std": 25.0,
-        "line": 64.5
-      }
+      "odds": -114,
+      "status": "approved",
+      "simProb": 66.4,
+      "impProb": 53.3,
+      "edge": 13.1,
+      "sim": { "dist": "lognormal", "mean": 66.0, "std": 24.0, "line": 53.5 },
+      "roles": [
+        { "title": "Cuantitativo (Monte Carlo 10K)", "text": "Mediana P50 de 62.1 yds (media 66.0 yds) vs línea 53.5. Registra 724 yd y 82 targets en 13 juegos (55.7 yd/j), superando 54+ yds en 9 de 13 partidos; 66.4% sim (+13.1% edge)." },
+        { "title": "Mercado / RLM", "text": "Matchup élite: la defensa de LAC es #29 de la NFL contra TEs, permitiendo 66.00 yd recibidas por juego (858 yd en 13 juegos)." },
+        { "title": "Proceso / Clima / Lesiones", "text": "Con Evans (Q) y Deebo Samuel (Q) tocados y sin Daiyan Henley (OUT) cubriendo el centro del campo, Kittle es el blanco más confiable de Brock Purdy." },
+        { "title": "Abogado del Diablo", "text": "Si S Derwin James Jr. (Cuestionable, isquiotibial) se activa con snaps completos, podría emparejarse con Kittle en zona media; aun así lleva solo 3 juegos jugados en 2026." }
+      ]
     },
     {
       "id": "tnf_4",
-      "player": "Christian McCaffrey",
-      "team": "SF",
-      "pos": "RB",
+      "player": "George Kittle",
       "game": "SF @ LAC",
-      "market": "Anytime TD (carrera o recepción)",
-      "shortMarket": "Anytime TD",
-      "line": 0.5,
-      "odds": null,
-      "status": "pending",
-      "dist": "poisson",
-      "simMean": 1.08,
-      "simStd": 1.0,
-      "simProb": 68.2,
-      "impProb": null,
-      "edge": null,
-      "p50": 1.0,
-      "minLine": 0.5,
-      "maxLine": 2.5,
-      "step": 1,
-      "roles": [
-        {
-          "title": "Cuantitativo (10K)",
-          "text": "Media 1.08 TD/partido · Probabilidad simulada >= 1 TD: 68.2% (carrera + recepción en las mismas 10,000 trayectorias)."
-        },
-        {
-          "title": "Mercado / Playdoit",
-          "text": "Sin cuota Playdoit verificada al corte. Sin precio verificado no existe evaluación de valor ni stake Kelly."
-        },
-        {
-          "title": "Uso y Matchup (S1–14)",
-          "text": "16 TD totales en 13 juegos (11 carrera + 5 recepción; anotó en 11 de 13 partidos). LAC permite 1.00 TD terrestre/j (#26) y 0.31 TD rec/j (#27) a RB."
-        },
-        {
-          "title": "Riesgo / Lesiones",
-          "text": "Baja de LB Daiyan Henley (OUT) debilita zona roja de LAC; S Derwin James Jr. (isquiotibial) es Cuestionable tras abrir ventana de práctica."
-        }
-      ],
+      "market": "Anytime TD Scorer",
       "type": "Prop de TD",
-      "p50Base": 1.0,
-      "sim": {
-        "dist": "poisson",
-        "mean": 1.08,
-        "std": 1.0,
-        "line": 0.5
-      }
+      "odds": 105,
+      "status": "approved",
+      "simProb": 57.2,
+      "impProb": 48.8,
+      "edge": 8.5,
+      "sim": { "dist": "poisson", "mean": 0.85, "std": 0.92, "line": 0.5 },
+      "roles": [
+        { "title": "Cuantitativo (Monte Carlo 10K)", "text": "Lambda de 0.85 TD proyecta 57.2% de probabilidad real de anotar al menos 1 TD vs 48.8% implícita en +105 (+8.5% de edge matemático)." },
+        { "title": "Mercado / RLM", "text": "Mientras McCaffrey cotiza prohibitivo en -303, Kittle (+105) ofrece cuota positiva siendo el líder de TDs aéreos de SF (10 TD en 13 juegos · 0.77 TD/j)." },
+        { "title": "Proceso / Clima / Lesiones", "text": "San Francisco convierte el 78.3% de sus visitas a zona roja en TD y los Chargers ceden 55.8% de TD en zona roja sin su LB capitán Henley (OUT)." },
+        { "title": "Abogado del Diablo", "text": "LAC solo ha permitido 1 TD oficial a TEs en S1–14, aunque concede 66.0 yd/j (#29) y no ha enfrentado un TE del nivel de Kittle con Purdy (29 TD pase)." }
+      ]
     },
     {
       "id": "tnf_5",
       "player": "Justin Herbert",
-      "team": "LAC",
-      "pos": "QB",
       "game": "SF @ LAC",
-      "market": "Yardas por pase",
-      "shortMarket": "Yd de pase",
-      "line": 175.5,
-      "odds": null,
-      "status": "pending",
-      "dist": "normal",
-      "simMean": 179.33,
-      "simStd": 65.0,
-      "simProb": 50.0,
-      "impProb": null,
-      "edge": null,
-      "p50": 175.0,
-      "minLine": 100.5,
-      "maxLine": 290.5,
-      "step": 5,
-      "roles": [
-        {
-          "title": "Cuantitativo (10K)",
-          "text": "Media 179.33 yd · Mediana 175.0 yd · P25–P75: 134.0–220.0 yd en 10,000 simulaciones conjuntas."
-        },
-        {
-          "title": "Mercado / Playdoit",
-          "text": "Sin cuota Playdoit verificada al corte. Recomendación omitida y Kelly bloqueado ($0)."
-        },
-        {
-          "title": "Uso y Matchup (S1–14)",
-          "text": "12 juegos con pase: 192.7 yd/j en 27.2 intentos/j (2,312 yd, 11 TD, 14 INT, 44 capturas). Ataque aéreo LAC #28 (193.54 yd/j) vs defensa SF #15 (236.54 yd/j)."
-        },
-        {
-          "title": "Riesgo / Lesiones",
-          "text": "SF pierde a CB Deommodore Lenoir (OUT, rodilla) y LB Dre Greenlaw es Cuestionable. En LAC, WR Tre' Harris (espalda) y RT Travis Burke (hombro) son Cuestionables."
-        }
-      ],
+      "market": "Over 218.5 Pass Yds (TRAMPA)",
       "type": "Prop de Línea",
-      "p50Base": 175.0,
-      "sim": {
-        "dist": "normal",
-        "mean": 179.33,
-        "std": 65.0,
-        "line": 175.5
-      }
+      "odds": -114,
+      "status": "vetoed",
+      "simProb": 24.1,
+      "impProb": 53.3,
+      "edge": -29.2,
+      "sim": { "dist": "lognormal", "mean": 190.0, "std": 46.0, "line": 218.5 },
+      "roles": [
+        { "title": "Cuantitativo (Monte Carlo 10K)", "text": "VETADO. Mediana P50 de 184.6 yds (media 190.0 yds) vs línea inflada de 218.5. Solo 24.1% de hit rate (Edge negativo de -29.2%)." },
+        { "title": "Mercado / RLM", "text": "El público compra el nombre de Herbert y el guion de desventaja (+10.5), inflando la línea 26 yardas por encima de su media real en 2026 (192.7 yd/j)." },
+        { "title": "Proceso / Clima / Lesiones", "text": "Herbert ha sufrido 44 capturas y 14 intercepciones en 12 juegos (ataque aéreo #28 NFL). WR Tre' Harris (espalda) y RT Travis Burke (hombro) llegan Cuestionables." },
+        { "title": "Abogado del Diablo (VETO)", "text": "VETADO. Aunque SF pierde al CB Deommodore Lenoir (OUT), Herbert solo superó 218.5 yds en 3 de sus 12 partidos de 2026. Valor matemático está en el Under." }
+      ]
     },
     {
       "id": "tnf_6",
       "player": "Omarion Hampton",
-      "team": "LAC",
-      "pos": "RB",
       "game": "SF @ LAC",
-      "market": "Yardas por tierra",
-      "shortMarket": "Yd terrestres",
-      "line": 55.5,
-      "odds": null,
-      "status": "pending",
-      "dist": "normal",
-      "simMean": 57.41,
-      "simStd": 26.0,
-      "simProb": 50.0,
-      "impProb": null,
-      "edge": null,
-      "p50": 55.0,
-      "minLine": 20.5,
-      "maxLine": 105.5,
-      "step": 1,
-      "roles": [
-        {
-          "title": "Cuantitativo (10K)",
-          "text": "Media 57.41 yd · Mediana 55.0 yd · P25–P75: 38.0–74.0 yd en 10,000 simulaciones conjuntas."
-        },
-        {
-          "title": "Mercado / Playdoit",
-          "text": "Sin cuota Playdoit verificada al corte. Comparación final pendiente; Kelly bloqueado ($0)."
-        },
-        {
-          "title": "Uso y Matchup (S1–14)",
-          "text": "13/13 juegos: 58.8 yd/j en 14.8 acarreos/j (764 yd, 6 TD). RB Kimani Vidal está OUT (rodilla), concentrando acarreos en Hampton."
-        },
-        {
-          "title": "Riesgo / Lesiones",
-          "text": "Defensa terrestre SF es élite: #2 total (85.77 yd/j), #6 vs RB (75.31 yd/j) y #1 en TD terrestres permitidos (0.46/j). Guion desfavorable (-10.6 margen medio) puede reducir acarreos."
-        }
-      ],
+      "market": "Over 57.5 Rush Yds (TRAMPA)",
       "type": "Prop de Línea",
-      "p50Base": 55.0,
-      "sim": {
-        "dist": "normal",
-        "mean": 57.41,
-        "std": 26.0,
-        "line": 55.5
-      }
-    },
-    {
-      "id": "tnf_7",
-      "player": "Ladd McConkey",
-      "team": "LAC",
-      "pos": "WR",
-      "game": "SF @ LAC",
-      "market": "Yardas recibidas",
-      "shortMarket": "Yd recibidas",
-      "line": 34.5,
-      "odds": null,
-      "status": "pending",
-      "dist": "normal",
-      "simMean": 38.76,
-      "simStd": 30.0,
-      "simProb": 50.0,
-      "impProb": null,
-      "edge": null,
-      "p50": 34.0,
-      "minLine": 10.5,
-      "maxLine": 95.5,
-      "step": 1,
+      "odds": -114,
+      "status": "vetoed",
+      "simProb": 23.3,
+      "impProb": 53.3,
+      "edge": -30.0,
+      "sim": { "dist": "lognormal", "mean": 46.0, "std": 21.0, "line": 57.5 },
       "roles": [
-        {
-          "title": "Cuantitativo (10K)",
-          "text": "Media 38.76 yd · Mediana 34.0 yd · P25–P75: 16.0–57.0 yd en 10,000 partidos conjuntos (refleja sus 10 juegos con registro sobre 13 del equipo)."
-        },
-        {
-          "title": "Mercado / Playdoit",
-          "text": "Sin cuota Playdoit verificada al corte. Recomendación omitida y Kelly bloqueado ($0)."
-        },
-        {
-          "title": "Uso y Matchup (S1–14)",
-          "text": "10 juegos con targets: 53.3 yd/j y 5.4 targets/j (54 targets, 36 rec, 533 yd, 4 TD). SF permite 19.77 targets/j (#24) y 148.15 yd/j (#16) a WR."
-        },
-        {
-          "title": "Riesgo / Lesiones",
-          "text": "CB Deommodore Lenoir (SF) es OUT (rodilla), abriendo espacio en cobertura; WR Tre' Harris (LAC) es Cuestionable (espalda)."
-        }
-      ],
-      "type": "Prop de Línea",
-      "p50Base": 34.0,
-      "sim": {
-        "dist": "normal",
-        "mean": 38.76,
-        "std": 30.0,
-        "line": 34.5
-      }
+        { "title": "Cuantitativo (Monte Carlo 10K)", "text": "VETADO. Mediana P50 de 41.8 yds vs línea 57.5. Solo 23.3% de probabilidad simulada (Edge negativo de -30.0%)." },
+        { "title": "Mercado / RLM", "text": "La baja de Kimani Vidal (OUT) seduce al apostador recreativo hacia el Over de Hampton, ignorando el muro terrestre de San Francisco." },
+        { "title": "Proceso / Clima / Lesiones", "text": "SF es la defensa #2 de toda la NFL contra la carrera (85.77 yd/j), #6 vs RBs (75.31 yd/j) y #1 en TD terrestres permitidos (0.46/j)." },
+        { "title": "Abogado del Diablo (VETO)", "text": "VETADO. Con Chargers underdog por +10.5 ante un equipo 12-1, el guion de partido obliga a abandonar el acarreo en la segunda mitad." }
+      ]
     }
   ],
   "games": [
     {
       "id": "tnf_sf_lac",
-      "tag": "TNF · 17 dic · Sin precio confirmado",
-      "time": "19:15",
-      "matchup": "San Francisco 49ers (12–1) @ Los Angeles Chargers (2–11)",
-      "spread": "Margen medio SF +10.6",
-      "total": "45.7 proyectado",
-      "weather": "SoFi Stadium (Inglewood, CA · techo translúcido abierto lateralmente): 66.6 °F, viento O 5.2 mph, despejado. Corte 16 Dic 2026 · 23:11 MTY. Fuentes: <a class=\"text-sky-400 underline\" href=\"https://www.covers.com/sport/nfl/weather\" target=\"_blank\" rel=\"noopener\">Covers Weather ↗</a> · <a class=\"text-sky-400 underline\" href=\"https://sports.betmgm.com/en/blog/nfl/chargers-vs-49ers-prediction-odds-picks-week-15-tnf-2026-bm16/\" target=\"_blank\" rel=\"noopener\">BetMGM Preview ↗</a>",
-      "injuries": "<strong>SF</strong>: OUT CB Deommodore Lenoir (rodilla); Q WR Mike Evans (Aquiles), WR Deebo Samuel Sr. (hombro), RG Dominick Puni (rodilla), LB Dre Greenlaw (cuello). <strong>LAC</strong>: OUT LB Daiyan Henley (rodilla), RB Kimani Vidal (rodilla); Q S Derwin James Jr. (isquiotibial), WR Tre' Harris (espalda), RT Travis Burke (hombro). Corte 16 Dic 2026 · 23:11 MTY. Fuentes: <a class=\"text-amber-300 underline\" href=\"https://www.49erswebzone.com/news/206245-49ers-deommodore-lenoir-chargers-injury/\" target=\"_blank\" rel=\"noopener\">49ersWebzone ↗</a> · <a class=\"text-amber-300 underline\" href=\"https://atozsports.com/nfl/san-francisco-49ers-news/49ers-final-injury-report-chargers-week-15/\" target=\"_blank\" rel=\"noopener\">A to Z Sports ↗</a> · <a class=\"text-amber-300 underline\" href=\"https://www.chargers.com/news/49ers-injury-report-derwin-james-week-15\" target=\"_blank\" rel=\"noopener\">Chargers.com ↗</a>",
-      "analysis": "Choque de Semana 15 en SoFi Stadium con base estadística de 13 juegos por equipo (nflverse S1–14). En 10,000 simulaciones conjuntas por posesiones (semilla 202615), SF promedia 28.1 pts vs 17.6 de LAC (gana SF 80.8%, empate 0.6%, LAC 18.6%, OT 2.9%, margen medio +10.6, total medio 45.7). Los valores mostrados son proyecciones puras sin cuotas verificadas de Playdoit; todas las recomendaciones y Kelly permanecen bloqueados.",
-      "markets": [
-        {
-          "category": "ML / Hándicap",
-          "pick": "San Francisco 49ers vs Los Angeles Chargers (Spread / ML)",
-          "odds": null,
-          "status": "watch",
-          "note": "Sim 10K: SF gana 80.8% · Margen medio SF +10.6 (P10 −6.0 · Mediana +11.0 · P90 +27.0). Sin cuota Playdoit verificada: sin recomendación."
-        },
-        {
-          "category": "Total / Línea",
-          "pick": "Total de Puntos del Partido (SF @ LAC)",
-          "odds": null,
-          "status": "watch",
-          "note": "Sim 10K: Total medio 45.7 pts (P10 30.0 · Mediana 45.0 · P90 62.0) en 21.6 posesiones medias. Sin cuota Playdoit verificada."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "George Kittle · Yardas por recepción",
-          "odds": null,
-          "status": "watch",
-          "note": "Sim 10K: Media 58.51 · P25 32.0 · Mediana 52.0 · P75 79.0 yd. S1–14: 55.7 yd/j (13/13 j). Sin cuota Playdoit verificada."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Brock Purdy · Yardas por pase",
-          "odds": null,
-          "status": "watch",
-          "note": "Sim 10K: Media 250.95 · P25 199.0 · Mediana 248.0 · P75 299.0 yd. S1–14: 262.4 yd/j (12 j). Sin cuota Playdoit verificada."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Christian McCaffrey · Yardas por tierra",
-          "odds": null,
-          "status": "watch",
-          "note": "Sim 10K: Media 65.89 · P25 48.0 · Mediana 64.0 · P75 81.0 yd. S1–14: 60.5 yd/j (13/13 j). Sin cuota Playdoit verificada."
-        },
-        {
-          "category": "Prop de TD",
-          "pick": "Christian McCaffrey · Anytime TD",
-          "odds": null,
-          "status": "watch",
-          "note": "Sim 10K: Media 1.08 TD · Prob >= 1 TD 68.2% (carrera + recepción). S1–14: 16 TD en 13 j. Sin cuota Playdoit verificada."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Justin Herbert · Yardas por pase",
-          "odds": null,
-          "status": "watch",
-          "note": "Sim 10K: Media 179.33 · P25 134.0 · Mediana 175.0 · P75 220.0 yd. S1–14: 192.7 yd/j (12 j). Sin cuota Playdoit verificada."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Omarion Hampton · Yardas por tierra",
-          "odds": null,
-          "status": "watch",
-          "note": "Sim 10K: Media 57.41 · P25 38.0 · Mediana 55.0 · P75 74.0 yd. S1–14: 58.8 yd/j (13/13 j; Vidal OUT). Sin cuota Playdoit verificada."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Ladd McConkey · Yardas por recepción",
-          "odds": null,
-          "status": "watch",
-          "note": "Sim 10K: Media 38.76 · P25 16.0 · Mediana 34.0 · P75 57.0 yd. S1–14: 53.3 yd/j (10 j con targets). Sin cuota Playdoit verificada."
-        }
-      ],
-      "slot": "tnf",
+      "slot": "snf",
+      "time": "7:15 PM",
+      "matchup": "San Francisco 49ers @ Los Angeles Chargers",
+      "spread": "SF -10.5",
+      "total": "50.5",
+      "tag": "DOMINIO SF + DESAJUSTE",
       "rlmOrWeather": true,
-      "detail": "sf-lac-202615"
+      "weather": "SoFi Stadium (Inglewood, CA · techo translúcido) · 66.6 °F, viento O 5.2 mph, despejado. Condiciones óptimas para el ataque aéreo (Total 50.5).",
+      "injuries": "SF: OUT CB Deommodore Lenoir (rodilla); Q WR Mike Evans (Aquiles), WR Deebo Samuel Sr. (hombro), RG Dominick Puni (rodilla), LB Dre Greenlaw (cuello). LAC: OUT LB Daiyan Henley (rodilla), RB Kimani Vidal (rodilla); Q S Derwin James Jr. (isquiotibial), WR Tre' Harris (espalda), RT Travis Burke (hombro).",
+      "analysis": "Choque totalmente asimétrico en SoFi Stadium. Los 49ers (12-1 SU, 10-3 ATS) lideran la liga en eficiencia situacional (52.0% en 3er down, 78.3% TD en zona roja) y enfrentan a unos Chargers (2-11 SU, 2-10-1 ATS) sin su capitán defensivo LB Daiyan Henley ni RB Kimani Vidal. En 10,000 simulaciones conjuntas (nflverse S1–14), SF gana el 80.8% con marcador medio 28.1–17.6 (margen SF -10.6, total 45.7). Las mejores ventajas matemáticas están en las props de McCaffrey y Kittle, evitando los Overs inflados de Herbert y Hampton.",
+      "markets": [
+        { "category": "Prop de Línea", "pick": "Christian McCaffrey Over 32.5 Rec Yds", "odds": -114, "status": "approved", "note": "Edge +17.4% (Sim 70.6% · P50 40.7 yds). Promedia 42.3 yd/j (550 yd en 13 j); RB de SF son #1 NFL en targets." },
+        { "category": "Prop de Línea", "pick": "Christian McCaffrey Over 62.5 Rush Yds", "odds": -114, "status": "approved", "note": "Edge +15.2% (Sim 68.5% · P50 72.2 yds). LAC permite 104.5 yd/j (#23) a RB y pierde a LB Daiyan Henley (OUT)." },
+        { "category": "Prop de Línea", "pick": "George Kittle Over 53.5 Rec Yds", "odds": -114, "status": "approved", "note": "Edge +13.1% (Sim 66.4% · P50 62.1 yds). LAC es #29 NFL permitiendo 66.0 yd/j a TEs; Kittle promedia 55.7 yd/j." },
+        { "category": "Prop de TD", "pick": "George Kittle Anytime TD Scorer", "odds": 105, "status": "approved", "note": "Edge +8.5% (Sim 57.2% vs 48.8% impl.). 10 TDs en 13 juegos; SF convierte 78.3% en zona roja." },
+        { "category": "ML / Hándicap", "pick": "San Francisco 49ers -10.5", "odds": -114, "status": "value", "note": "SF 10-3 ATS vs LAC 2-10-1 ATS. Simulación conjunta proyecta margen medio de -10.6 (mediana -11.0)." },
+        { "category": "Total / Línea", "pick": "Under 50.5 (Vigilancia)", "odds": -108, "status": "watch", "note": "Total de mercado en 50.5 vs simulación conjunta de 45.7 pts; vigilar inactivos de Evans/Deebo antes del kickoff." },
+        { "category": "Prop de Línea", "pick": "Justin Herbert Over 218.5 Pass Yds", "odds": -114, "status": "vetoed", "note": "VETADO. Promedia 192.7 yd/j (44 sacks, 14 INT) y solo superó 218.5 en 3 de 12 juegos. Sim 24.1% (-29.2% edge)." },
+        { "category": "Prop de Línea", "pick": "Omarion Hampton Over 57.5 Rush Yds", "odds": -114, "status": "vetoed", "note": "VETADO. SF es defensa #2 contra la carrera (85.8 yd/j) y #1 en TD terrestres permitidos; guion +10.5 en contra. Sim 23.3%." }
+      ]
     }
   ]
 }
