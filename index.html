@@ -112,6 +112,7 @@
     .nav-pill-idle { border: 1px solid transparent; color: var(--text-muted); }
     .nav-pill-idle:hover { color: var(--text); background: var(--surface-subtle); }
   </style>
+  <link rel="stylesheet" href="./nfl/panel.css">
 </head>
 <body>
   <header class="sticky top-0 z-30 border-b border-base" style="background: rgba(7, 11, 20, 0.84); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);" id="top-header">
@@ -138,6 +139,9 @@
       <nav class="flex items-center gap-1.5 order-3 md:order-2 w-full md:w-auto overflow-x-auto pb-0.5 md:pb-0" id="top-nav" aria-label="Secciones">
         <button type="button" data-view="slate" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all" id="nav-slate-label">Partidos y Mercados</button>
         <button type="button" data-view="radar" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all">Radar Comité 4R</button>
+        <button type="button" hidden data-nfl data-view="matchup" class="nav-tab rounded-xl font-semibold whitespace-nowrap">Matchup Radar</button>
+        <button type="button" hidden data-nfl data-view="sims" class="nav-tab rounded-xl font-semibold whitespace-nowrap">Partido 10K</button>
+        <button type="button" hidden data-nfl data-view="tactic" class="nav-tab rounded-xl font-semibold whitespace-nowrap">Asistente táctico</button>
         <button type="button" data-view="bankroll" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all">Banca &amp; CLV</button>
       </nav>
 
@@ -312,12 +316,27 @@
         </div>
       </div>
     </section>
+    <p id="nfl-status" hidden role="status"></p>
+<section class="lab14 hidden" id="view-sims"><h2>Partido completo · 10,000 simulaciones conjuntas</h2><p>SF (12–1) @ LAC (2–11) · TNF Semana 15 · Jueves 17 Dic 2026 · 19:15 MTY · Datos nflverse S1–14 (13 juegos por equipo)</p>
+<button id="new14">Simular otros 10,000</button><button id="reset14">Restaurar semilla</button>
+<section id="results14"></section><section id="margin14"></section><section><h3>Props · derivadas de las mismas 10,000 simulaciones</h3><div id="ranges14"></div></section>
+<section><details><summary>Box score de ambos equipos</summary><div id="box14"></div></details></section>
+<section><details><summary>Explorar las primeras 100 trayectorias</summary>Partido <select id="example14"></select><div id="log14"></div></details></section>
+<section><details><summary>Método y límites · v1</summary><p>En cada posesión se elige con igual probabilidad el resultado de una serie del ataque o de las concedidas por el rival. Se busca una serie del ataque con ese resultado y se conserva su reparto de jugadas. Las series con ventaja o desventaja comparable (corte de 7 puntos) pesan el doble, o cuatro veces en el último cuarto si también ocurrieron en el cuarto final. Se incluyen todos los marcadores.</p>
+<p>Dos mitades de 30 minutos. Duración histórica de posesión con mínimo de 12 segundos. Las series truncadas al expirar el reloj aportan jugadas proporcionales sin puntos. Prórroga aproximada de hasta 10 minutos con un turno por equipo si hay tiempo y luego muerte súbita. No se recrean todas las excepciones de patadas, pérdidas ni conversiones.</p>
+<p>Los QB y demás jugadores conservan su participación histórica por serie. Pueden aparecer varios QB en un partido. Sin ajuste de titulares, lesiones, clima o localía. Sin calibración retrospectiva. El modelo no usa momios ni líneas. P10–P90 describe el tramo central simulado.</p></details></section></section>
+<section class="lab14 hidden" id="view-tactic"><small>JUGADAS OBSERVADAS / S1–14 · 2026 · 13 JUEGOS POR EQUIPO</small><h2>Asistente táctico</h2><p>Consulta local en español por palabras clave. Elige equipo o escríbelo. Revisa los filtros reconocidos. El campo marca el inicio de la jugada, sin seguimiento de rutas.</p>
+<form id="form14" style="display:flex;flex-wrap:wrap"><select aria-label="Equipo por defecto" id="team14"><option>SF</option><option>LAC</option></select><input type="text" id="ask14" aria-label="Pregunta táctica" style="flex:1;min-width:190px" value="Targets de SF en tercera oportunidad"><button>Consultar</button></form>
+<div id="examples14"></div><section aria-live="polite" id="answers14"></section>
+<p>Incluye pase, carrera y capturas. Excluye conversiones de dos puntos. Busca por apellido, posición, down, zona roja o ventaja. Las consultas defensivas agrupan a los rivales.</p></section>
+<section id="view-matchup" class="hidden"><small>SEMANA 15 TNF   /   SF @ LAC   ·   CORTE 16 DIC 2026 · 23:11 MTY   ·   DATOS S1–14</small><h2 style="font-size:26px;font-weight:800">Matchup Radar</h2><div id="rrTabs" style="margin:14px 0"></div><div id="rrGrid"></div><div id="pos14" class="lab14"></div><div id="rrCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:16px 0"></div><a style="color:#65dcff" href="https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz" target="_blank" rel="noopener">nflverse · Descargar jugadas 2026 ↗</a><small>Semanas 1–14 · Temporada regular (13 juegos por equipo, 32 equipos NFL) · Pase y carrera sin conversiones de dos puntos · <a style="color:#65dcff" href="https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv" target="_blank" rel="noopener">Plantillas semanales nflverse ↗</a> · Los totales de equipo son contexto (no defensa específica contra posición). Sin cuota Playdoit verificada.</small></section>
   </main>
 
   <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200" style="background: var(--accent); color: #03150F;">
     Actualizado
   </div>
 
+  <script src="./nfl/panel.js"></script>
   <script>
     let PICKS = [];
     let GAMES = [];
@@ -333,14 +352,16 @@
         alertsLabel: 'con RLM/Clima',
         slateSubtitle: 'Filtra por horario MTY o por tipo de mercado (ML/Hándicap, Total, Prop de Línea, Prop de TD).',
         radarSubtitle: 'Cuantitativo → Mercado/RLM → Proceso/Clima → Abogado del Diablo + Simulador Monte Carlo 10K.',
-        slotsOrder: ['early', 'late', 'snf'],
+        slotsOrder: ['tnf', 'early', 'late', 'snf'],
         slotMeta: {
+          tnf: { title: 'Jueves · 7:15 PM MTY', accent: 'var(--cyan)' },
           early: { title: 'Bloque Temprano · 12:00 PM MTY', accent: 'var(--accent-bright)' },
           late: { title: 'Bloque Tarde · 3:05 / 3:25 PM MTY', accent: 'var(--cyan)' },
           snf: { title: 'Prime Time · 7:20 PM MTY', accent: 'var(--violet)' }
         },
         slateFilters: [
           { id: 'all', label: 'Todos' },
+          { id: 'tnf', label: '7:15 PM TNF' },
           { id: 'early', label: '12:00 PM' },
           { id: 'late', label: '3:05 / 3:25 PM' },
           { id: 'snf', label: '7:20 PM SNF' },
@@ -470,7 +491,7 @@
       if (close === null || close === '' || isNaN(Number(close))) return null;
       return (impProb(Number(close)) - impProb(Number(taken))) * 100;
     }
-    function fmtOdds(o) { return (o === null || o === undefined) ? 'Ver línea' : (o > 0 ? '+' + o : String(o)); }
+    function fmtOdds(o) { return (o === null || o === undefined) ? (state.sport==='nfl'?'Sin cuota':'Ver línea') : (o > 0 ? '+' + o : String(o)); }
 
     function bkStats() {
       let profit = 0, staked = 0;
@@ -530,13 +551,16 @@
       updateFilterPills('.mf-btn', 'mf', state.marketFilter);
     }
 
+    let requestId=0;
     async function loadSportJson(notify = false) {
+      const seq=++requestId;
       const c = cfg();
       syncSportUI();
       try {
         const res = await fetch(c.file + '?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
+        if(seq!==requestId)return;
         PICKS = Array.isArray(data.picks) ? data.picks : [];
         GAMES = Array.isArray(data.games) ? data.games : [];
 
@@ -565,10 +589,11 @@
         setView(state.view);
         if (notify) showToast(`${state.sport.toUpperCase()} actualizado`);
       } catch (err) {
+        if(seq!==requestId)return;
         PICKS = [];
         GAMES = [];
         document.getElementById('load-error').classList.remove('hidden');
-        renderSlate();
+        setView('slate');
       }
     }
 
@@ -751,8 +776,9 @@
 
       document.getElementById('master-list').innerHTML = list.map(p => {
         const isSel = p.id === state.selectedPickId;
+        if(p.status==='pending')return `<button type="button" data-select-pick="${p.id}" class="pick-row w-full text-left px-4 py-3.5 ${isSel?'active':''}"><strong>${p.player}</strong> · ${p.pos}<div class="text-xs text-muted">${p.market} · En seguimiento</div></button>`;
         const ok = p.status === 'approved';
-        const kAmt = Math.round(bk * kellyFrac(p.simProb / 100, p.odds));
+        const kAmt = p.odds ? Math.round(bk * kellyFrac(p.simProb / 100, p.odds)) : 0;
         const activeClass = isSel ? (ok ? 'active' : 'active-veto') : '';
         return `
           <button type="button" data-select-pick="${p.id}" class="pick-row w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 ${activeClass}">
@@ -804,11 +830,12 @@
       }
       draws.sort((a, b) => a - b);
       const p50 = draws[5000], p25 = draws[2500], p75 = draws[7500], p98 = draws[9800];
-      const prob = hits / sims, imp = impProb(pick.odds), edge = (prob - imp) * 100;
+      const prob = hits / sims, imp = pick.odds ? impProb(pick.odds) : null, edge = (prob - imp) * 100;
 
-      document.getElementById('ins-sim-summary').innerHTML =
+      if(pick.status!=='pending')document.getElementById('ins-sim-summary').innerHTML =
         `Mediana P50: <strong style="color:var(--cyan)">${p50.toFixed(1)}</strong> (IQR ${p25.toFixed(1)}–${p75.toFixed(1)}) &middot; Prob. Sim: <strong>${(prob * 100).toFixed(1)}%</strong> &middot; Edge: <strong style="color:${edge >= 6 ? 'var(--accent-bright)' : 'var(--danger)'}">${edge >= 0 ? '+' : ''}${edge.toFixed(1)}%</strong>`;
 
+      if(pick.status==='pending')document.getElementById('ins-sim-summary').textContent='P25 '+p25.toFixed(1)+' · Mediana '+p50.toFixed(1)+' · P75 '+p75.toFixed(1)+' · Supera el umbral de prueba en '+(prob*100).toFixed(1)+'% · Sin línea Playdoit confirmada';
       let labels = [], counts = [], colors = [];
       if (pick.sim.dist === 'poisson') {
         const maxK = Math.min(14, Math.max(6, Math.ceil(p98) + 1));
@@ -826,6 +853,7 @@
 
       const ctx = document.getElementById('ins-chart').getContext('2d');
       if (mcChart) mcChart.destroy();
+      if(!window.Chart)return;
       mcChart = new Chart(ctx, {
         type: 'bar',
         data: { labels, datasets: [{ data: counts.map(c => Number(((c / sims) * 100).toFixed(1))), backgroundColor: colors, borderRadius: 6 }] },
@@ -842,9 +870,10 @@
     function renderInspector() {
       const p = PICKS.find(x => x.id === state.selectedPickId) || PICKS[0];
       if (!p) { document.getElementById('detail-inspector').innerHTML = ''; return; }
+      const pending=p.status==='pending';
       const ok = p.status === 'approved';
       const bk = bkStats().current;
-      const kAmt = Math.round(bk * kellyFrac(p.simProb / 100, p.odds));
+      const kAmt = p.odds ? Math.round(bk * kellyFrac(p.simProb / 100, p.odds)) : 0;
 
       document.getElementById('detail-inspector').innerHTML = `
         <div class="glass-card p-5 sm:p-6">
@@ -852,7 +881,7 @@
             <div>
               <div class="flex items-center gap-2 mb-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider" style="background: ${ok ? 'var(--accent-soft)' : 'var(--danger-soft)'}; color: ${ok ? 'var(--accent-bright)' : 'var(--danger)'}; border: 1px solid ${ok ? 'rgba(52,211,153,0.35)' : 'rgba(251,113,133,0.35)'};">
-                  ${ok ? 'Aprobado · 4/4 Roles' : 'Vetado · Abogado del Diablo'}
+                  ${pending ? 'Seguimiento · Sin precio verificado' : ok ? 'Aprobado · 4/4 Roles' : 'Vetado · Abogado del Diablo'}
                 </span>
                 <span class="text-xs font-semibold text-muted">${p.game} &middot; ${p.type}</span>
               </div>
@@ -862,12 +891,14 @@
             ${ok ? `<button type="button" id="ins-log-btn" class="btn-emerald">+ Registrar ($${kAmt} MXN)</button>` : ''}
           </div>
 
+          ${pending?`<div class="sub-card p-3 my-5 text-sm">Partido 10K · Media ${p.simMean.toFixed(2)} · Mediana ${p.p50.toFixed(1)} · Sin recomendación ni Kelly</div>`:`
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
             <div class="sub-card p-3"><div class="text-[10px] font-bold uppercase text-muted">Prob. Real</div><div class="text-lg font-black mono mt-0.5" style="color: var(--cyan);">${p.simProb.toFixed(1)}%</div></div>
             <div class="sub-card p-3"><div class="text-[10px] font-bold uppercase text-muted">Implícita</div><div class="text-lg font-black mono mt-0.5 text-muted">${p.impProb.toFixed(1)}%</div></div>
             <div class="sub-card p-3"><div class="text-[10px] font-bold uppercase text-muted">Edge</div><div class="text-lg font-black mono mt-0.5" style="color: ${ok ? 'var(--accent-bright)' : 'var(--danger)'};">${p.edge >= 0 ? '+' : ''}${p.edge.toFixed(1)}%</div></div>
             <div class="sub-card p-3"><div class="text-[10px] font-bold uppercase text-muted">Kelly (${state.kellyFraction}x)</div><div class="text-lg font-black mono mt-0.5">${ok ? '$' + kAmt : '$0'}</div></div>
           </div>
+          `}
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             ${(p.roles || []).map((r, i) => {
@@ -889,7 +920,7 @@
           <div class="glass-card p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h3 class="text-sm font-extrabold">Simulador Monte Carlo Integrado (10,000 corridas)</h3>
+                <h3 class="text-sm font-extrabold">Simulador Monte Carlo Integrado (10,000 corridas) ${pending?'· Modelo individual original':''}</h3>
                 <p id="ins-sim-summary" class="text-xs text-muted mt-0.5 mono">Calculando...</p>
               </div>
               <button type="button" id="ins-rerun-btn" class="btn-glass">↻ Recalcular 10K</button>
@@ -897,7 +928,7 @@
             <div class="grid grid-cols-3 gap-3 mb-4">
               <div><label class="block text-[11px] text-muted mb-1">Media / Lambda</label><input id="ins-mean" type="number" step="0.1" value="${p.sim.mean}" class="input-pro mono" /></div>
               <div><label class="block text-[11px] text-muted mb-1">Volatilidad (StdDev)</label><input id="ins-std" type="number" step="0.1" value="${p.sim.std}" class="input-pro mono" /></div>
-              <div><label class="block text-[11px] text-muted mb-1">Línea Sportsbook</label><input id="ins-line" type="number" step="0.5" value="${p.sim.line}" class="input-pro mono" /></div>
+              <div><label class="block text-[11px] text-muted mb-1">${pending ? 'Umbral de prueba' : 'Línea Sportsbook'}</label><input id="ins-line" type="number" step="0.5" value="${p.sim.line}" class="input-pro mono" /></div>
             </div>
             <div class="relative h-52 w-full"><canvas id="ins-chart"></canvas></div>
           </div>
@@ -981,8 +1012,14 @@
     }
 
     function setView(v) {
+      const extra=['matchup','sims','tactic'];
+      const available=state.sport==='nfl' && PICKS.length===7 && PICKS.every((p,i)=>p.id==='tnf_'+(i+1)) && GAMES.some(g=>g.detail==='sf-lac-202615') && Boolean(window.ProBotNFL);
+      document.querySelectorAll('[data-nfl]').forEach(b=>b.hidden=!available);
+      if(!available && extra.includes(v))v='slate';
+      document.getElementById('nfl-status').hidden=true;
       state.view = v;
-      ['slate', 'radar', 'bankroll'].forEach(k => document.getElementById('view-' + k).classList.toggle('hidden', k !== v));
+      ['slate', 'radar', 'bankroll', ...extra].forEach(k => document.getElementById('view-' + k).classList.toggle('hidden', k !== v));
+      if(extra.includes(v))window.ProBotNFL.enter();
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const active = btn.dataset.view === v;
         btn.classList.toggle('nav-pill-active', active);
@@ -1007,6 +1044,7 @@
       const b = e.target.closest('.sport-btn');
       if (!b || b.dataset.sport === state.sport) return;
       state.sport = b.dataset.sport;
+      if(['matchup','sims','tactic'].includes(state.view))state.view='slate';
       state.slateFilter = 'all';
       state.marketFilter = 'all';
       state.radarFilter = 'all';
