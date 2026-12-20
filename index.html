@@ -183,6 +183,140 @@
       background: var(--surface-subtle); border: 1px solid var(--border);
       display: flex; width: 100%;
     }
+
+    /* === ROTOBOT CARDS VIEW (NFL) === */
+    .layout-switch {
+      display: inline-flex; padding: 3px; border-radius: 12px;
+      background: var(--surface-subtle); border: 1px solid var(--border-strong); gap: 3px;
+    }
+    .layout-btn {
+      padding: 6px 12px; border-radius: 9px; font-size: 11px; font-weight: 800;
+      color: var(--text-muted); transition: all 140ms ease; white-space: nowrap;
+    }
+    .layout-btn.active {
+      background: linear-gradient(135deg, #10E89A, #059669); color: #03150F;
+      box-shadow: 0 4px 14px -4px rgba(16, 232, 154, 0.55);
+    }
+    .roto-carousel {
+      display: flex; gap: 14px; overflow-x: auto;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      padding: 4px 2px 16px; scroll-behavior: smooth;
+    }
+    .roto-carousel::-webkit-scrollbar { height: 6px; }
+    .roto-carousel::-webkit-scrollbar-track { background: rgba(148,163,184,0.08); border-radius: 999px; }
+    .roto-carousel::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.28); border-radius: 999px; }
+    .roto-card {
+      flex: 0 0 min(88vw, 336px);
+      scroll-snap-align: start;
+      border-radius: 22px;
+      padding: 14px 14px 12px;
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.8);
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden;
+      background:
+        radial-gradient(210px 160px at 18% 8%, var(--team-a, rgba(16,185,129,0.42)), transparent 74%),
+        radial-gradient(210px 160px at 82% 8%, var(--team-b, rgba(56,189,248,0.42)), transparent 74%),
+        linear-gradient(180deg, #0D1524 0%, #080D17 38%, #070B13 100%);
+    }
+    .roto-num-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      background: #10E89A; color: #04130D;
+      font-size: 11px; font-weight: 900; font-style: italic;
+      transform: skewX(-10deg); letter-spacing: 0.02em;
+    }
+    .roto-time-txt {
+      font-size: 11px; font-weight: 900; font-style: italic; color: #F8FAFC;
+      letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .roto-team-logo {
+      width: 52px; height: 52px; object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.55));
+    }
+    .roto-team-fallback {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 14px; color: #FFFFFF;
+      border: 2px solid rgba(255,255,255,0.28);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+    }
+    .roto-team-name {
+      font-size: 11px; font-weight: 900; font-style: italic;
+      letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px;
+    }
+    .roto-vegas-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px; padding: 4px 10px 4px 4px;
+    }
+    .roto-vegas-badge {
+      background: #F8FAFC; color: #070B13; font-size: 10px; font-weight: 900;
+      font-style: italic; padding: 2px 8px; border-radius: 5px; letter-spacing: 0.04em;
+    }
+    .roto-section-lbl {
+      font-size: 10px; font-weight: 900; font-style: italic; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #10E89A;
+    }
+    .roto-avatar {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 13px; color: #F8FAFC;
+      border: 2px solid rgba(255,255,255,0.22);
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.45);
+    }
+    .roto-avatar-sm {
+      width: 34px; height: 34px; font-size: 11px;
+    }
+    .roto-hero-line {
+      font-size: 25px; font-weight: 900; font-style: italic;
+      line-height: 1.02; letter-spacing: -0.02em; text-transform: uppercase;
+    }
+    .roto-over-txt { color: #10E89A; }
+    .roto-under-txt { color: #F46188; }
+    .roto-kpi-box {
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px; padding: 8px 10px;
+    }
+    .roto-kpi-val {
+      font-size: 22px; font-weight: 900; font-style: italic;
+      line-height: 1.08; color: #FFFFFF; letter-spacing: -0.02em;
+    }
+    .roto-prop-item {
+      width: 100%; text-align: left;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 13px; padding: 9px 10px;
+      transition: border-color 140ms ease, background-color 140ms ease, transform 120ms ease;
+    }
+    .roto-prop-item:hover {
+      border-color: rgba(16, 232, 154, 0.45);
+      background: rgba(20, 31, 52, 0.85);
+    }
+    .roto-bar-track {
+      position: relative; height: 6px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22); overflow: visible;
+    }
+    .roto-bar-fill {
+      height: 100%; border-radius: 999px; transition: width 220ms ease;
+    }
+    .roto-bar-tick {
+      position: absolute; top: -3px; bottom: -3px; width: 2.5px;
+      background: #FFFFFF; border-radius: 2px;
+      box-shadow: 0 0 6px rgba(255,255,255,0.85);
+      transform: translateX(-50%);
+    }
+    .roto-btn-mini {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      color: #F8FAFC; font-size: 10px; font-weight: 800;
+      padding: 5px 9px; border-radius: 8px; transition: all 130ms ease;
+    }
+    .roto-btn-mini:hover { border-color: #10E89A; color: #10E89A; }
+    .roto-btn-log {
+      background: linear-gradient(135deg, #10E89A, #059669); color: #03150F;
+      font-size: 10px; font-weight: 900; padding: 5px 10px; border-radius: 8px;
+    }
   </style>
 </head>
 <body>
@@ -273,7 +407,13 @@
           <h1 id="slate-heading" class="text-lg sm:text-xl font-extrabold tracking-tight">Partidos por Horario · Análisis y Mercados Elegidos</h1>
           <p id="slate-subtitle" class="text-xs text-muted mt-0.5">Filtra por horario o por tipo de mercado.</p>
         </div>
-        <button type="button" id="toggle-all-games" class="btn-glass text-xs">Expandir todos</button>
+        <div class="flex items-center gap-2">
+          <div id="layout-switcher" class="layout-switch" role="tablist" aria-label="Vista de partidos">
+            <button type="button" data-layout="cards" class="layout-btn active">🃏 Tarjetas</button>
+            <button type="button" data-layout="classic" class="layout-btn">📋 Clásico</button>
+          </div>
+          <button type="button" id="toggle-all-games" class="btn-glass text-xs">Expandir todos</button>
+        </div>
       </div>
 
       <!-- HORARIO + MERCADO FILTER BAR -->
@@ -408,6 +548,45 @@
       SEA: ['seattle', 'seahawks'], TB: ['tampa bay', 'buccaneers'], TEN: ['tennessee', 'titans'],
       WAS: ['washington', 'commanders'], WSH: ['washington', 'commanders']
     };
+
+    const NFL_TEAM_STYLE = {
+      ARI: { color: '#97233F', espn: 'ari', short: 'CARDINALS' },
+      ATL: { color: '#A71930', espn: 'atl', short: 'FALCONS' },
+      BAL: { color: '#241773', espn: 'bal', short: 'RAVENS' },
+      BUF: { color: '#00338D', espn: 'buf', short: 'BILLS' },
+      CAR: { color: '#0085CA', espn: 'car', short: 'PANTHERS' },
+      CHI: { color: '#C83803', espn: 'chi', short: 'BEARS' },
+      CIN: { color: '#FB4F14', espn: 'cin', short: 'BENGALS' },
+      CLE: { color: '#FF3C00', espn: 'cle', short: 'BROWNS' },
+      DAL: { color: '#003594', espn: 'dal', short: 'COWBOYS' },
+      DEN: { color: '#FB4F14', espn: 'den', short: 'BRONCOS' },
+      DET: { color: '#0076B6', espn: 'det', short: 'LIONS' },
+      GB:  { color: '#203731', espn: 'gb',  short: 'PACKERS' },
+      HOU: { color: '#A71930', espn: 'hou', short: 'TEXANS' },
+      IND: { color: '#002C5F', espn: 'ind', short: 'COLTS' },
+      JAX: { color: '#006778', espn: 'jax', short: 'JAGUARS' },
+      JAC: { color: '#006778', espn: 'jax', short: 'JAGUARS' },
+      KC:  { color: '#E31837', espn: 'kc',  short: 'CHIEFS' },
+      LV:  { color: '#64748B', espn: 'lv',  short: 'RAIDERS' },
+      LAC: { color: '#0080C6', espn: 'lac', short: 'CHARGERS' },
+      LAR: { color: '#003594', espn: 'lar', short: 'RAMS' },
+      LA:  { color: '#003594', espn: 'lar', short: 'RAMS' },
+      MIA: { color: '#008E97', espn: 'mia', short: 'DOLPHINS' },
+      MIN: { color: '#4F2683', espn: 'min', short: 'VIKINGS' },
+      NE:  { color: '#002244', espn: 'ne',  short: 'PATRIOTS' },
+      NO:  { color: '#D3BC8D', espn: 'no',  short: 'SAINTS' },
+      NYG: { color: '#0B2265', espn: 'nyg', short: 'GIANTS' },
+      NYJ: { color: '#125740', espn: 'nyj', short: 'JETS' },
+      PHI: { color: '#004C54', espn: 'phi', short: 'EAGLES' },
+      PIT: { color: '#FFB612', espn: 'pit', short: 'STEELERS' },
+      SF:  { color: '#AA0000', espn: 'sf',  short: '49ERS' },
+      SEA: { color: '#002244', espn: 'sea', short: 'SEAHAWKS' },
+      TB:  { color: '#D50A0A', espn: 'tb',  short: 'BUCCANEERS' },
+      TEN: { color: '#4B92DB', espn: 'ten', short: 'TITANS' },
+      WAS: { color: '#773141', espn: 'wsh', short: 'COMMANDERS' },
+      WSH: { color: '#773141', espn: 'wsh', short: 'COMMANDERS' }
+    };
+
     const PROP_CATEGORIES = new Set(['Prop de Línea', 'Prop de TD']);
 
     const SPORT_CONFIG = {
@@ -501,6 +680,7 @@
     const state = {
       sport: 'nfl',
       view: 'slate',
+      slateLayout: 'cards',
       radarFilter: 'all',
       selectedPickId: null,
       slateFilter: 'all',
@@ -510,6 +690,7 @@
       gamePropSelected: {},
       gamePropFilter: {},
       gamePropSide: {},
+      rotoHeroPick: {},
       allExpanded: false,
       light: false,
       bankrollInitial: 10000,
@@ -520,6 +701,7 @@
     let mcChart = null;
     let bkChart = null;
     const gamePropCharts = {};
+    const rotoCharts = {};
 
     const propsCashLinePlugin = {
       id: 'propsCashLine',
@@ -553,6 +735,43 @@
       }
     };
     Chart.register(propsCashLinePlugin);
+    const rotoVegasLinePlugin = {
+      id: 'rotoVegasLine',
+      afterDatasetsDraw(chart, _args, opts) {
+        if (!opts || typeof opts.xIndex !== 'number') return;
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.x) return;
+        const xScale = scales.x;
+        const idx = opts.xIndex;
+        const lo = Math.max(0, Math.floor(idx));
+        const hi = Math.min(chart.data.labels.length - 1, Math.ceil(idx));
+        const frac = idx - lo;
+        const pxLo = xScale.getPixelForValue(lo);
+        const pxHi = xScale.getPixelForValue(hi);
+        const x = pxLo + (pxHi - pxLo) * frac;
+        if (isNaN(x)) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.moveTo(x, chartArea.top + 14);
+        ctx.lineTo(x, chartArea.bottom);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const lbl = opts.label || '';
+        if (lbl) {
+          ctx.font = '800 9px "Inter", sans-serif';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          const tw = ctx.measureText(lbl).width;
+          const clampedX = Math.max(chartArea.left + tw / 2 + 2, Math.min(chartArea.right - tw / 2 - 2, x));
+          ctx.fillText(lbl, clampedX, chartArea.top + 9);
+        }
+        ctx.restore();
+      }
+    };
+    Chart.register(rotoVegasLinePlugin);
 
     try {
       const saved = localStorage.getItem('probot_v51_state');
@@ -560,6 +779,7 @@
         const p = JSON.parse(saved);
         if (typeof p.light === 'boolean') state.light = p.light;
         if (p.sport === 'nfl' || p.sport === 'fut') state.sport = p.sport;
+        if (p.slateLayout === 'cards' || p.slateLayout === 'classic') state.slateLayout = p.slateLayout;
         if (typeof p.bankrollInitial === 'number') state.bankrollInitial = p.bankrollInitial;
         if (typeof p.kellyFraction === 'number') state.kellyFraction = p.kellyFraction;
         if (Array.isArray(p.bets)) state.bets = p.bets;
@@ -574,7 +794,7 @@
     function persist() {
       try {
         localStorage.setItem('probot_v51_state', JSON.stringify({
-          light: state.light, sport: state.sport, bankrollInitial: state.bankrollInitial, kellyFraction: state.kellyFraction, bets: state.bets
+          light: state.light, sport: state.sport, slateLayout: state.slateLayout, bankrollInitial: state.bankrollInitial, kellyFraction: state.kellyFraction, bets: state.bets
         }));
       } catch (e) {}
     }
@@ -647,6 +867,12 @@
           delete gamePropCharts[k];
         }
       });
+      Object.keys(rotoCharts).forEach(k => {
+        if (rotoCharts[k]) {
+          try { rotoCharts[k].destroy(); } catch (e) {}
+          delete rotoCharts[k];
+        }
+      });
     }
 
     function bkStats() {
@@ -706,6 +932,18 @@
 
       updateFilterPills('.sf-btn', 'sf', state.slateFilter);
       updateFilterPills('.mf-btn', 'mf', state.marketFilter);
+      syncLayoutSwitcherUI();
+    }
+
+    function syncLayoutSwitcherUI() {
+      const isNfl = state.sport === 'nfl';
+      const sw = document.getElementById('layout-switcher');
+      const tog = document.getElementById('toggle-all-games');
+      if (sw) sw.classList.toggle('hidden', !isNfl);
+      if (tog) tog.classList.toggle('hidden', isNfl && state.slateLayout === 'cards');
+      document.querySelectorAll('.layout-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.layout === state.slateLayout);
+      });
     }
 
     async function loadSportJson(notify = false) {
@@ -742,6 +980,7 @@
         state.gamePropSelected = {};
         state.gamePropFilter = {};
         state.gamePropSide = {};
+        state.rotoHeroPick = {};
         if (GAMES.length) state.expandedGames.add(GAMES[0].id);
 
         setView(state.view);
@@ -1062,6 +1301,421 @@
       }
     }
 
+
+    function hexToRgba(hex, alpha) {
+      const h = (hex || '#10B981').replace('#', '');
+      const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+      const r = parseInt(full.slice(0, 2), 16) || 16;
+      const g = parseInt(full.slice(2, 4), 16) || 185;
+      const b = parseInt(full.slice(4, 6), 16) || 129;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function resolveTeamCode(token) {
+      const raw = (token || '').trim();
+      const up = raw.toUpperCase();
+      if (NFL_TEAM_STYLE[up]) return up;
+      const low = raw.toLowerCase();
+      for (const [code, aliases] of Object.entries(NFL_TEAM_MAP)) {
+        if (aliases.some(a => low.includes(a))) return code;
+      }
+      return up.slice(0, 3) || 'NFL';
+    }
+
+    function parseMatchupTeams(matchup) {
+      const parts = (matchup || '').split(/\s*(?:@|vs\.?|v)\s*/i).filter(Boolean);
+      const awayCode = resolveTeamCode(parts[0] || 'NFL');
+      const homeCode = resolveTeamCode(parts[1] || 'NFL');
+      const awayStyle = NFL_TEAM_STYLE[awayCode] || { color: '#10B981', espn: awayCode.toLowerCase(), short: awayCode };
+      const homeStyle = NFL_TEAM_STYLE[homeCode] || { color: '#38BDF8', espn: homeCode.toLowerCase(), short: homeCode };
+      return {
+        away: { code: awayCode, ...awayStyle },
+        home: { code: homeCode, ...homeStyle }
+      };
+    }
+
+    function playerInitials(name) {
+      const clean = (name || 'PB').replace(/[^A-Za-zÀ-ÿ0-9\s]/g, '').trim();
+      const parts = clean.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      return clean.slice(0, 2).toUpperCase() || 'PB';
+    }
+
+    function parsePickHeadline(pick) {
+      const mkt = (pick.market || '').replace(/\s*\(trampa\)/i, '').trim();
+      const isPoisson = pick.sim?.dist === 'poisson';
+      const side = getPickSide(pick);
+      const line = pick.sim?.line;
+      if (isPoisson) {
+        return {
+          side: 'over',
+          headline: 'ANYTIME TD',
+          statLabel: mkt.toUpperCase(),
+          axisLabel: 'TDS EN CADA SIM'
+        };
+      }
+      const statClean = mkt
+        .replace(/^(?:over|under)\s+[\d.]+\s*/i, '')
+        .replace(/\b(?:o|u)\s*[\d.]+\b/i, '')
+        .trim();
+      const statUp = (statClean || pick.type || 'ESTADÍSTICA').toUpperCase();
+      const headline = typeof line === 'number'
+        ? `${side === 'under' ? 'UNDER' : 'OVER'} ${line}`
+        : mkt.toUpperCase();
+      return {
+        side,
+        headline,
+        statLabel: statUp,
+        axisLabel: `${statUp} EN CADA SIM`
+      };
+    }
+
+    function buildRotoHistogram(canvas, pick) {
+      const gid = canvas.dataset.rotoCanvas;
+      if (rotoCharts[gid]) {
+        try { rotoCharts[gid].destroy(); } catch (e) {}
+        delete rotoCharts[gid];
+      }
+      if (!pick || !pick.sim) return;
+      const sims = 10000;
+      const isPoisson = pick.sim.dist === 'poisson';
+      const side = getPickSide(pick);
+      const isUnder = side === 'under';
+      const lineVal = Number(pick.sim.line ?? 0.5);
+      const mean = Math.max(0.1, Number(pick.sim.mean ?? lineVal));
+      const std = Math.max(0.1, Number(pick.sim.std ?? mean * 0.3));
+      const winColor = isUnder ? '#F46188' : '#10E89A';
+      const missColor = 'rgba(92, 122, 153, 0.42)';
+
+      const draws = new Array(sims);
+      for (let i = 0; i < sims; i++) {
+        draws[i] = isPoisson ? samplePoisson(mean) : sampleLogNormal(mean, std);
+      }
+      draws.sort((a, b) => a - b);
+
+      let labels = [], counts = [], colors = [], vegasIdx = 0;
+      if (isPoisson) {
+        const maxK = Math.min(5, Math.max(3, Math.ceil(draws[9850])));
+        counts = new Array(maxK + 1).fill(0);
+        draws.forEach(v => counts[Math.min(maxK, Math.round(v))]++);
+        labels = counts.map((_, k) => k === maxK ? `${k}+` : String(k));
+        colors = counts.map((_, k) => (isUnder ? k < lineVal : k > lineVal) ? winColor : missColor);
+        vegasIdx = Math.min(maxK, Math.max(0, lineVal));
+      } else {
+        const numBins = 32;
+        const minV = Math.max(0, Math.min(draws[40], lineVal * 0.45));
+        const maxV = Math.max(draws[9940], lineVal * 1.45, minV + 5);
+        const step = (maxV - minV) / numBins;
+        counts = new Array(numBins).fill(0);
+        for (let i = 0; i < sims; i++) {
+          const b = Math.min(numBins - 1, Math.max(0, Math.floor((draws[i] - minV) / step)));
+          counts[b]++;
+        }
+        labels = counts.map((_, i) => (minV + (i + 0.5) * step).toFixed(1));
+        colors = counts.map((_, i) => {
+          const center = minV + (i + 0.5) * step;
+          return (isUnder ? center < lineVal : center > lineVal) ? winColor : missColor;
+        });
+        vegasIdx = Math.max(0, Math.min(numBins - 1, (lineVal - minV) / step - 0.5));
+      }
+
+      const ctx = canvas.getContext('2d');
+      rotoCharts[gid] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            data: counts,
+            backgroundColor: colors,
+            borderRadius: 2,
+            borderSkipped: false,
+            barPercentage: 0.86,
+            categoryPercentage: 0.92
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 220 },
+          layout: { padding: { top: 18, bottom: 2, left: 2, right: 2 } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: items => isPoisson ? `${items[0].label} TD` : `~${items[0].label}`,
+                label: c => `${((c.parsed.y / sims) * 100).toFixed(1)}% de las 10K sims`
+              }
+            },
+            rotoVegasLine: {
+              xIndex: vegasIdx,
+              label: `VEGAS ${lineVal}`
+            }
+          },
+          scales: {
+            x: { display: false },
+            y: { display: false, beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    function renderRotoCards(filteredGames) {
+      const container = document.getElementById('slate-groups');
+      const bkCur = bkStats().current;
+      const cardsToDraw = [];
+
+      const cardsHtml = filteredGames.map((g, idx) => {
+        const teams = parseMatchupTeams(g.matchup);
+        const teamA = hexToRgba(teams.away.color, 0.55);
+        const teamB = hexToRgba(teams.home.color, 0.55);
+        const numLabel = '#' + String(idx + 1).padStart(2, '0');
+        const gamePicks = getPicksForGame(g);
+        const approvedPicks = gamePicks.filter(p => p.status === 'approved').sort((a, b) => b.edge - a.edge);
+        const orderedPicks = [...approvedPicks, ...gamePicks.filter(p => p.status !== 'approved')];
+
+        const chosenHeroId = state.rotoHeroPick[g.id];
+        const heroPick = (chosenHeroId && orderedPicks.find(p => p.id === chosenHeroId)) || orderedPicks[0] || null;
+        const secondaryPicks = heroPick ? orderedPicks.filter(p => p.id !== heroPick.id) : [];
+        const allMkts = Array.isArray(g.markets) ? g.markets : [];
+        const topGameMkt = allMkts.find(m => m.status === 'approved') || allMkts.find(m => m.status === 'value') || allMkts[0] || null;
+
+        let heroBlockHtml = '';
+        let footerLogHtml = '';
+
+        if (heroPick) {
+          cardsToDraw.push({ gid: g.id, pick: heroPick });
+          const info = parsePickHeadline(heroPick);
+          const isUnder = info.side === 'under';
+          const isVeto = heroPick.status === 'vetoed';
+          const hlClass = isUnder ? 'roto-under-txt' : 'roto-over-txt';
+          const kAmt = Math.max(100, Math.round(bkCur * kellyFrac(heroPick.simProb / 100, heroPick.odds)));
+          const avatarBg = `linear-gradient(135deg, ${teams.away.color}, ${teams.home.color})`;
+
+          heroBlockHtml = `
+            <div class="mt-3">
+              <div class="flex items-center justify-between mb-2">
+                <span class="roto-section-lbl">${isVeto ? '⚠️ TRAMPA DETECTADA (VETO)' : 'DONDE VEGAS SE EQUIVOCA'}</span>
+                <span class="text-[10px] font-extrabold mono" style="color: ${isVeto ? '#FB7185' : '#10E89A'};">${heroPick.edge >= 0 ? '+' : ''}${heroPick.edge.toFixed(1)}% EDGE</span>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <div class="roto-avatar" style="background: ${avatarBg};">${playerInitials(heroPick.player)}</div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <span class="text-xs font-extrabold text-white truncate">${heroPick.player}</span>
+                    <span class="text-xs font-black italic mono text-white shrink-0">${fmtOdds(heroPick.odds)}</span>
+                  </div>
+                  <div class="roto-hero-line ${hlClass}">${info.headline}</div>
+                  <div class="text-[10px] font-extrabold italic tracking-wider text-slate-300 uppercase truncate">${info.statLabel}</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 mt-2.5">
+                <div class="roto-kpi-box">
+                  <div class="text-[9px] font-black uppercase tracking-wider ${hlClass}">10,000 SIMS</div>
+                  <div class="roto-kpi-val mt-0.5">${heroPick.simProb.toFixed(1)}%</div>
+                  <div class="text-[9px] text-slate-400 mt-0.5">de sims fueron ${isUnder ? 'under' : 'over'}</div>
+                </div>
+                <div class="roto-kpi-box">
+                  <div class="text-[9px] font-black uppercase tracking-wider ${hlClass}">PROBOT EDGE</div>
+                  <div class="roto-kpi-val mt-0.5">${heroPick.edge >= 0 ? '+' : ''}${heroPick.edge.toFixed(1)}%</div>
+                  <div class="text-[9px] text-slate-400 mt-0.5">el momio pide ${heroPick.impProb.toFixed(1)}%</div>
+                </div>
+              </div>
+
+              <div class="mt-2 rounded-xl px-1.5 pt-1 pb-1.5" style="background: rgba(7, 11, 20, 0.55); border: 1px solid rgba(255,255,255,0.06);">
+                <div class="relative h-32 w-full">
+                  <canvas data-roto-canvas="${g.id}"></canvas>
+                </div>
+                <div class="flex items-center justify-between text-[8px] font-bold uppercase tracking-wider text-slate-400 px-1 mt-0.5 mono">
+                  <span>MENOS</span>
+                  <span class="truncate px-1">${info.axisLabel}</span>
+                  <span>MÁS</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+          if (!isVeto) {
+            footerLogHtml = `<button type="button" data-gp-log="${g.id}::${heroPick.id}" class="roto-btn-log">+ $${kAmt}</button>`;
+          }
+        } else if (topGameMkt) {
+          const isUnder = /\bunder\b/i.test(topGameMkt.pick || '');
+          const hlClass = isUnder ? 'roto-under-txt' : 'roto-over-txt';
+          const origIdx = allMkts.indexOf(topGameMkt);
+          heroBlockHtml = `
+            <div class="mt-3 space-y-2.5">
+              <div class="roto-section-lbl">MERCADO PRINCIPAL DEL JUEGO</div>
+              <div class="roto-kpi-box space-y-1.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${topGameMkt.category}</span>
+                  <span class="text-xs font-black italic mono text-white">${fmtOdds(topGameMkt.odds)}</span>
+                </div>
+                <div class="roto-hero-line ${hlClass}" style="font-size: 21px;">${topGameMkt.pick}</div>
+                <p class="text-[11px] text-slate-300 leading-relaxed pt-1">${topGameMkt.note || g.analysis || ''}</p>
+              </div>
+            </div>
+          `;
+          if (topGameMkt.status !== 'vetoed' && topGameMkt.odds !== null && topGameMkt.odds !== undefined) {
+            footerLogHtml = `<button type="button" data-log-market="${g.id}::${origIdx}" class="roto-btn-log">+ Registrar</button>`;
+          }
+        }
+
+        let secondaryHtml = '';
+        if (secondaryPicks.length) {
+          secondaryHtml = `
+            <div class="mt-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="roto-section-lbl">MÁS PROPS CON VALOR</span>
+                <span class="text-[9px] text-slate-400">Toca para ver histograma</span>
+              </div>
+              ${secondaryPicks.slice(0, 3).map(sp => {
+                const sInfo = parsePickHeadline(sp);
+                const sUnder = sInfo.side === 'under';
+                const sVeto = sp.status === 'vetoed';
+                const barCol = sVeto ? '#FB7185' : (sUnder ? '#F46188' : '#10E89A');
+                const txtCls = sVeto ? 'text-rose-400' : (sUnder ? 'roto-under-txt' : 'roto-over-txt');
+                const fillW = Math.max(6, Math.min(98, sp.simProb));
+                const tickX = Math.max(4, Math.min(96, sp.impProb));
+                return `
+                  <button type="button" data-roto-swap="${g.id}::${sp.id}" class="roto-prop-item">
+                    <div class="flex items-center gap-2.5">
+                      <div class="roto-avatar roto-avatar-sm" style="background: linear-gradient(135deg, ${teams.away.color}, ${teams.home.color});">${playerInitials(sp.player)}</div>
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-baseline justify-between gap-1.5">
+                          <span class="text-[11px] font-bold text-slate-100 truncate">${sp.player}</span>
+                          <span class="text-[11px] font-black italic mono text-white shrink-0">${fmtOdds(sp.odds)}</span>
+                        </div>
+                        <div class="text-sm font-black italic leading-tight ${txtCls}">${sInfo.headline}${sVeto ? ' · VETO' : ''}</div>
+                        <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400 truncate">${sInfo.statLabel}</div>
+                      </div>
+                    </div>
+                    <div class="mt-2">
+                      <div class="roto-bar-track">
+                        <div class="roto-bar-fill" style="width:${fillW}%; background:${barCol};"></div>
+                        <div class="roto-bar-tick" style="left:${tickX}%;"></div>
+                      </div>
+                      <div class="flex items-center justify-between text-[9px] font-extrabold italic mt-1 mono">
+                        <span style="color:${barCol};">PROBOT ${sp.simProb.toFixed(0)}%</span>
+                        <span class="text-slate-400">MOMIO PIDE ${sp.impProb.toFixed(0)}%</span>
+                      </div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else {
+          const otherGameMkts = allMkts.filter(m => !PROP_CATEGORIES.has(m.category) && m !== topGameMkt).slice(0, 2);
+          if (otherGameMkts.length) {
+            secondaryHtml = `
+              <div class="mt-3 space-y-2">
+                <div class="roto-section-lbl">APUESTAS DE JUEGO</div>
+                ${otherGameMkts.map(m => {
+                  const sb = STATUS_BADGE[m.status] || STATUS_BADGE.watch;
+                  return `
+                    <div class="roto-prop-item" style="cursor:default;">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold text-white truncate">${m.pick}</span>
+                        <span class="text-[11px] font-black italic mono text-cyan-300 shrink-0">${fmtOdds(m.odds)}</span>
+                      </div>
+                      <div class="flex items-center justify-between gap-2 mt-1">
+                        <span class="text-[9px] text-slate-400 truncate">${m.category}</span>
+                        <span class="text-[9px] font-extrabold uppercase" style="color:${sb.color};">${sb.label}</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          }
+        }
+
+        const awayLogo = `https://a.espncdn.com/i/teamlogos/nfl/500/${teams.away.espn}.png`;
+        const homeLogo = `https://a.espncdn.com/i/teamlogos/nfl/500/${teams.home.espn}.png`;
+
+        return `
+          <article class="roto-card" style="--team-a: ${teamA}; --team-b: ${teamB};">
+            <div>
+              <!-- TOP HEADER -->
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="roto-num-pill">${numLabel}</span>
+                  <span class="roto-time-txt">DOM ${g.time || ''} MTY</span>
+                </div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">NFL SEM 15</span>
+              </div>
+
+              <!-- TEAM LOGOS MATCHUP -->
+              <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mt-3 mb-2.5 text-center">
+                <div class="flex flex-col items-center">
+                  <img src="${awayLogo}" alt="${teams.away.code}" class="roto-team-logo" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="roto-team-fallback" style="display:none; background:${teams.away.color};">${teams.away.code}</div>
+                  <div class="roto-team-name" style="color: #E2E8F0;">${teams.away.short}</div>
+                </div>
+                <div class="text-xs font-black text-slate-400">@</div>
+                <div class="flex flex-col items-center">
+                  <img src="${homeLogo}" alt="${teams.home.code}" class="roto-team-logo" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <div class="roto-team-fallback" style="display:none; background:${teams.home.color};">${teams.home.code}</div>
+                  <div class="roto-team-name" style="color: #E2E8F0;">${teams.home.short}</div>
+                </div>
+              </div>
+
+              <!-- VEGAS BAR -->
+              <div class="roto-vegas-bar">
+                <span class="roto-vegas-badge">VEGAS</span>
+                <div class="flex items-center gap-3 text-[11px] font-black italic mono text-white">
+                  <span>${g.spread || 'PK'}</span>
+                  <span class="text-slate-300">O/U ${g.total || '—'}</span>
+                </div>
+              </div>
+
+              ${heroBlockHtml}
+              ${secondaryHtml}
+            </div>
+
+            <!-- FOOTER -->
+            <div class="mt-3.5 pt-2.5 border-t flex items-center justify-between gap-2" style="border-color: rgba(255,255,255,0.09);">
+              <div class="min-w-0">
+                <div class="text-[10px] font-black tracking-tight text-white">PROBOT <span style="color:#10E89A;">ENGINE</span></div>
+                <div class="text-[8px] uppercase tracking-wider text-slate-400 mono">10K SIMS · EDGE &ge; +6%</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${footerLogHtml}
+                <button type="button" data-roto-open="${g.id}" class="roto-btn-mini">Detalle 4R &rarr;</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2 px-1">
+            <div class="text-[11px] text-muted">
+              <strong style="color: var(--accent-bright);">${filteredGames.length} tarjetas</strong> · Desliza horizontalmente &middot; Toca cualquier prop para ver su histograma 10K
+            </div>
+            <div class="hidden sm:flex items-center gap-1.5">
+              <button type="button" id="roto-prev" class="btn-glass !py-1 !px-2.5 text-xs" aria-label="Anterior">&lsaquo;</button>
+              <button type="button" id="roto-next" class="btn-glass !py-1 !px-2.5 text-xs" aria-label="Siguiente">&rsaquo;</button>
+            </div>
+          </div>
+          <div id="roto-carousel" class="roto-carousel">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+
+      const scroller = document.getElementById('roto-carousel');
+      document.getElementById('roto-prev')?.addEventListener('click', () => scroller?.scrollBy({ left: -350, behavior: 'smooth' }));
+      document.getElementById('roto-next')?.addEventListener('click', () => scroller?.scrollBy({ left: 350, behavior: 'smooth' }));
+
+      cardsToDraw.forEach(({ gid, pick }) => {
+        const canvas = container.querySelector(`canvas[data-roto-canvas="${gid}"]`);
+        if (canvas) buildRotoHistogram(canvas, pick);
+      });
+    }
+
     function renderSlate() {
       destroyAllGamePropCharts();
       const c = cfg();
@@ -1078,9 +1732,14 @@
         return true;
       });
 
+      syncLayoutSwitcherUI();
       const container = document.getElementById('slate-groups');
       if (!filteredGames.length) {
         container.innerHTML = `<div class="glass-card p-8 text-center text-xs text-muted">No hay partidos con esa combinación de horario y mercado.</div>`;
+        return;
+      }
+      if (!isFut && state.slateLayout === 'cards') {
+        renderRotoCards(filteredGames);
         return;
       }
 
@@ -1595,6 +2254,13 @@
     document.getElementById('top-nav').addEventListener('click', e => { const b = e.target.closest('.nav-tab'); if (b) setView(b.dataset.view); });
     document.getElementById('reload-json-btn').addEventListener('click', () => loadSportJson(true));
     document.getElementById('theme-toggle').addEventListener('click', () => { state.light = !state.light; applyTheme(); persist(); setView(state.view); });
+    document.getElementById('layout-switcher').addEventListener('click', e => {
+      const b = e.target.closest('.layout-btn');
+      if (!b || b.dataset.layout === state.slateLayout) return;
+      state.slateLayout = b.dataset.layout;
+      persist();
+      renderSlate();
+    });
     document.getElementById('toggle-all-games').addEventListener('click', e => {
       state.allExpanded = !state.allExpanded;
       if (!state.allExpanded) state.expandedGames.clear();
@@ -1621,6 +2287,34 @@
       renderSlate();
     });
     document.getElementById('slate-groups').addEventListener('click', e => {
+      const swapBtn = e.target.closest('[data-roto-swap]');
+      if (swapBtn) {
+        const [gid, pid] = swapBtn.dataset.rotoSwap.split('::');
+        state.rotoHeroPick[gid] = pid;
+        const scroller = document.getElementById('roto-carousel');
+        const prevScroll = scroller ? scroller.scrollLeft : 0;
+        renderSlate();
+        const scrollerAfter = document.getElementById('roto-carousel');
+        if (scrollerAfter) scrollerAfter.scrollLeft = prevScroll;
+        return;
+      }
+      const openBtn = e.target.closest('[data-roto-open]');
+      if (openBtn) {
+        const gid = openBtn.dataset.rotoOpen;
+        state.slateLayout = 'classic';
+        state.expandedGames.add(gid);
+        const gObj = GAMES.find(x => x.id === gid);
+        const hasProps = gObj && getPicksForGame(gObj).length > 0;
+        state.gameTab[gid] = hasProps ? 'props' : 'game';
+        if (state.rotoHeroPick[gid]) state.gamePropSelected[gid] = state.rotoHeroPick[gid];
+        persist();
+        renderSlate();
+        setTimeout(() => {
+          const el = document.querySelector(`[data-toggle-game="${gid}"]`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+        return;
+      }
       const tabBtn = e.target.closest('[data-game-tab]');
       if (tabBtn) {
         const [gid, tabName] = tabBtn.dataset.gameTab.split('::');
