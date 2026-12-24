@@ -317,6 +317,24 @@
       background: linear-gradient(135deg, #10E89A, #059669); color: #03150F;
       font-size: 10px; font-weight: 900; padding: 5px 10px; border-radius: 8px;
     }
+    .roto-tier-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 7px; border-radius: 6px;
+      font-size: 9px; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .roto-tier-a { background: rgba(16, 232, 154, 0.16); color: #10E89A; border: 1px solid rgba(16, 232, 154, 0.45); }
+    .roto-tier-b { background: rgba(245, 158, 11, 0.16); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .roto-tier-veto { background: rgba(251, 113, 133, 0.16); color: #FB7185; border: 1px solid rgba(251, 113, 133, 0.45); }
+    .roto-v52-strip {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px;
+    }
+    .roto-v52-pill {
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 9px; padding: 5px 8px;
+      display: flex; flex-direction: column; gap: 1px;
+    }
+    .roto-v52-lbl { font-size: 8px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #94A3B8; }
+    .roto-v52-val { font-size: 11px; font-weight: 900; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   </style>
 </head>
 <body>
@@ -1459,6 +1477,77 @@
       });
     }
 
+    function getPickV52Meta(p) {
+      const isVeto = p.status === 'vetoed' || String(p.tier || '').toUpperCase() === 'VETO';
+      const oddsNum = typeof p.odds === 'number' ? p.odds : null;
+      const highJuice = oddsNum !== null && oddsNum < -135;
+
+      // Tier resolution: explicit p.tier first, else ProBot v5.2 rule (juice cap <= -135 for Tier A)
+      let tier = String(p.tier || '').toUpperCase();
+      if (!['A', 'B', 'VETO'].includes(tier)) {
+        if (isVeto) tier = 'VETO';
+        else if (p.status === 'approved' && !highJuice && (p.edge || 0) >= 5) tier = 'A';
+        else tier = 'B';
+      }
+      const tierRank = tier === 'A' ? 0 : (tier === 'B' ? 1 : 2);
+      const tierClass = tier === 'A' ? 'roto-tier-a' : (tier === 'B' ? 'roto-tier-b' : 'roto-tier-veto');
+      const tierLabel = tier === 'A' ? 'TIER A' : (tier === 'B' ? (highJuice ? 'TIER B · JUGO' : 'TIER B') : 'VETO');
+
+      // Hit Rate real resolution (supports string "10/13 (77%)", object {hits,total,l5}, or numeric pct)
+      let hitText = null;
+      let hitColor = '#CBD5E1';
+      const rawHr = p.hitRate ?? p.hit_rate ?? null;
+      if (rawHr !== null && rawHr !== undefined) {
+        if (typeof rawHr === 'object') {
+          const pct = rawHr.total ? (rawHr.hits / rawHr.total) * 100 : null;
+          hitText = rawHr.total ? `${rawHr.hits}/${rawHr.total} (${pct.toFixed(0)}%)` : (rawHr.label || null);
+          if (pct !== null) {
+            hitColor = pct >= (p.impProb || 52.4) + 4 ? '#10E89A' : (pct < (p.impProb || 52.4) ? '#FB7185' : '#FBBF24');
+          }
+        } else if (typeof rawHr === 'number') {
+          hitText = `${rawHr.toFixed(0)}% real`;
+          hitColor = rawHr >= (p.impProb || 52.4) + 4 ? '#10E89A' : (rawHr < (p.impProb || 52.4) ? '#FB7185' : '#FBBF24');
+        } else {
+          hitText = String(rawHr);
+          const mPct = hitText.match(/(\d+(?:\.\d+)?)%/);
+          if (mPct) {
+            const pct = parseFloat(mPct[1]);
+            hitColor = pct >= (p.impProb || 52.4) + 4 ? '#10E89A' : (pct < (p.impProb || 52.4) ? '#FB7185' : '#FBBF24');
+          }
+        }
+      } else {
+        hitText = highJuice ? `Jugo ${fmtOdds(oddsNum)}` : `Momio ${fmtOdds(oddsNum)}`;
+        hitColor = highJuice ? '#FBBF24' : '#94A3B8';
+      }
+
+      // Median vs Line resolution (explicit p.median, else Log-Normal median from sim.mean/std)
+      const sim = p.sim || {};
+      const lineVal = typeof p.line === 'number' ? p.line : (typeof sim.line === 'number' ? sim.line : null);
+      let medVal = typeof p.median === 'number' ? p.median : (typeof sim.median === 'number' ? sim.median : null);
+      let medIsDerived = false;
+      if (medVal === null && typeof sim.mean === 'number' && sim.mean > 0) {
+        if (sim.dist === 'lognormal' && typeof sim.std === 'number' && sim.std > 0) {
+          medVal = sim.mean / Math.sqrt(1 + Math.pow(sim.std / sim.mean, 2));
+        } else {
+          medVal = sim.mean;
+        }
+        medIsDerived = true;
+      }
+      const side = String(sim.side || (/under/i.test(p.market || '') ? 'under' : 'over')).toLowerCase();
+      let medText = '—';
+      let medColor = '#CBD5E1';
+      let medOk = true;
+      if (medVal !== null && lineVal !== null) {
+        medOk = side === 'under' ? medVal < lineVal : medVal > lineVal;
+        medText = `${medVal.toFixed(1)} vs ${lineVal}`;
+        medColor = medOk ? '#10E89A' : '#FB7185';
+      } else if (medVal !== null) {
+        medText = `${medVal.toFixed(1)}`;
+      }
+
+      return { tier, tierRank, tierClass, tierLabel, hitText, hitColor, hasExplicitHit: rawHr !== null && rawHr !== undefined, medText, medColor, medOk, medIsDerived };
+    }
+
     function renderRotoCards(filteredGames) {
       const container = document.getElementById('slate-groups');
       const bkCur = bkStats().current;
@@ -1470,8 +1559,11 @@
         const teamB = hexToRgba(teams.home.color, 0.55);
         const numLabel = '#' + String(idx + 1).padStart(2, '0');
         const gamePicks = getPicksForGame(g);
-        const approvedPicks = gamePicks.filter(p => p.status === 'approved').sort((a, b) => b.edge - a.edge);
-        const orderedPicks = [...approvedPicks, ...gamePicks.filter(p => p.status !== 'approved')];
+        const orderedPicks = [...gamePicks].sort((a, b) => {
+          const ma = getPickV52Meta(a), mb = getPickV52Meta(b);
+          if (ma.tierRank !== mb.tierRank) return ma.tierRank - mb.tierRank;
+          return (b.edge || 0) - (a.edge || 0);
+        });
 
         const chosenHeroId = state.rotoHeroPick[g.id];
         const heroPick = (chosenHeroId && orderedPicks.find(p => p.id === chosenHeroId)) || orderedPicks[0] || null;
@@ -1490,11 +1582,12 @@
           const hlClass = isUnder ? 'roto-under-txt' : 'roto-over-txt';
           const kAmt = Math.max(100, Math.round(bkCur * kellyFrac(heroPick.simProb / 100, heroPick.odds)));
           const avatarBg = `linear-gradient(135deg, ${teams.away.color}, ${teams.home.color})`;
+          const hMeta = getPickV52Meta(heroPick);
 
           heroBlockHtml = `
             <div class="mt-3">
-              <div class="flex items-center justify-between mb-2">
-                <span class="roto-section-lbl">${isVeto ? '⚠️ TRAMPA DETECTADA (VETO)' : 'DONDE VEGAS SE EQUIVOCA'}</span>
+              <div class="flex items-center justify-between gap-1.5 mb-2">
+                <span class="roto-tier-pill ${hMeta.tierClass}">${hMeta.tierLabel}</span>
                 <span class="text-[10px] font-extrabold mono" style="color: ${isVeto ? '#FB7185' : '#10E89A'};">${heroPick.edge >= 0 ? '+' : ''}${heroPick.edge.toFixed(1)}% EDGE</span>
               </div>
 
@@ -1520,6 +1613,17 @@
                   <div class="text-[9px] font-black uppercase tracking-wider ${hlClass}">PROBOT EDGE</div>
                   <div class="roto-kpi-val mt-0.5">${heroPick.edge >= 0 ? '+' : ''}${heroPick.edge.toFixed(1)}%</div>
                   <div class="text-[9px] text-slate-400 mt-0.5">el momio pide ${heroPick.impProb.toFixed(1)}%</div>
+                </div>
+              </div>
+
+              <div class="roto-v52-strip">
+                <div class="roto-v52-pill">
+                  <span class="roto-v52-lbl">${hMeta.hasExplicitHit ? 'HIT RATE REAL' : 'FILTRO JUGO v5.2'}</span>
+                  <span class="roto-v52-val" style="color:${hMeta.hitColor};">${hMeta.hitText}</span>
+                </div>
+                <div class="roto-v52-pill">
+                  <span class="roto-v52-lbl">${hMeta.medIsDerived ? 'MEDIANA SIM vs LÍNEA' : 'MEDIANA REAL vs LÍNEA'}</span>
+                  <span class="roto-v52-val" style="color:${hMeta.medColor};">${hMeta.medOk ? '✓ ' : '⚠ '}${hMeta.medText}</span>
                 </div>
               </div>
 
@@ -1573,6 +1677,7 @@
                 const sInfo = parsePickHeadline(sp);
                 const sUnder = sInfo.side === 'under';
                 const sVeto = sp.status === 'vetoed';
+                const sMeta = getPickV52Meta(sp);
                 const barCol = sVeto ? '#FB7185' : (sUnder ? '#F46188' : '#10E89A');
                 const txtCls = sVeto ? 'text-rose-400' : (sUnder ? 'roto-under-txt' : 'roto-over-txt');
                 const fillW = Math.max(6, Math.min(98, sp.simProb));
@@ -1582,12 +1687,18 @@
                     <div class="flex items-center gap-2.5">
                       <div class="roto-avatar roto-avatar-sm" style="background: linear-gradient(135deg, ${teams.away.color}, ${teams.home.color});">${playerInitials(sp.player)}</div>
                       <div class="min-w-0 flex-1">
-                        <div class="flex items-baseline justify-between gap-1.5">
+                        <div class="flex items-center justify-between gap-1.5">
                           <span class="text-[11px] font-bold text-slate-100 truncate">${sp.player}</span>
-                          <span class="text-[11px] font-black italic mono text-white shrink-0">${fmtOdds(sp.odds)}</span>
+                          <div class="flex items-center gap-1 shrink-0">
+                            <span class="roto-tier-pill ${sMeta.tierClass}" style="padding:1px 5px; font-size:8px;">${sMeta.tier === 'VETO' ? 'VETO' : 'T' + sMeta.tier}</span>
+                            <span class="text-[11px] font-black italic mono text-white">${fmtOdds(sp.odds)}</span>
+                          </div>
                         </div>
                         <div class="text-sm font-black italic leading-tight ${txtCls}">${sInfo.headline}${sVeto ? ' · VETO' : ''}</div>
-                        <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400 truncate">${sInfo.statLabel}</div>
+                        <div class="flex items-center justify-between gap-1 text-[9px] font-bold text-slate-400 mt-0.5 mono">
+                          <span class="truncate uppercase">${sInfo.statLabel}</span>
+                          <span class="shrink-0" style="color:${sMeta.medColor};">Med ${sMeta.medText}</span>
+                        </div>
                       </div>
                     </div>
                     <div class="mt-2">
@@ -1597,7 +1708,7 @@
                       </div>
                       <div class="flex items-center justify-between text-[9px] font-extrabold italic mt-1 mono">
                         <span style="color:${barCol};">PROBOT ${sp.simProb.toFixed(0)}%</span>
-                        <span class="text-slate-400">MOMIO PIDE ${sp.impProb.toFixed(0)}%</span>
+                        <span style="color:${sMeta.hitColor};">${sMeta.hasExplicitHit ? 'REAL ' + sMeta.hitText : 'MOMIO ' + sp.impProb.toFixed(0) + '%'}</span>
                       </div>
                     </div>
                   </button>
