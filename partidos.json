@@ -1,1080 +1,306 @@
 {
-  "slateTitle": "NFL Semana 15 · Domingo 20 Dic 2026 (12 Juegos · Over/Under Props.Cash)",
-  "updatedAt": "20 Dic 2026 · 11:30 MTY",
+  "slateTitle": "NFL Semana 16 · TNF Nochebuena 24 Dic 2026 (ProBot v5.2)",
+  "updatedAt": "24 Dic 2026 · 01:35 MTY",
   "picks": [
     {
-      "id": "sun_1",
-      "gameId": "sun_det_min",
-      "player": "Jahmyr Gibbs",
-      "game": "DET @ MIN",
-      "market": "Over 24.5 Rec Yds",
+      "id": "tnf16_stroud_pass",
+      "gameId": "tnf_hou_phi",
+      "player": "C.J. Stroud",
+      "game": "HOU @ PHI",
+      "market": "Over 216.5 Pass Yds",
       "type": "Prop de Línea",
-      "odds": -117,
-      "status": "approved",
-      "simProb": 78.2,
-      "impProb": 53.9,
-      "edge": 24.3,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 40.4,
-        "std": 21.0,
-        "line": 24.5,
-        "side": "over"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Proyección FTN de 40.43 yds (+15.93 sobre línea 24.5). Acumula 55 recepciones y 542 yds en 12 juegos (45.2 yd/j), incluyendo 91 yds vs ATL en S13."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "Mayor edge de toda la jornada en FTN (+12.33% directo en -117). El mercado castigó la línea tras perderse S14 por tobillo."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "U.S. Bank Stadium techado (sin clima). Gibbs no trae designación de lesión y vuelve sano; MIN es defensa #1 en puntos (15.5) y #2 en pase (171.5), forzando checkdowns a RBs."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "Si Detroit reparte acarreos con carga moderada en su regreso, podría ver menos snaps; aun así, con 4–5 targets le basta para cruzar 24.5."
-        }
-      ]
-    },
-    {
-      "id": "sun_2",
-      "gameId": "sun_det_min",
-      "player": "Kirk Cousins",
-      "game": "DET @ MIN",
-      "market": "Under 35.5 Pass Att",
-      "type": "Prop de Línea",
-      "odds": -110,
-      "status": "approved",
-      "simProb": 75.6,
-      "impProb": 52.4,
-      "edge": 23.2,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 32.0,
-        "std": 5.5,
-        "line": 35.5,
-        "side": "under"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Proyección FTN de 32.90 intentos de pase vs línea 35.5 (+11.53% edge directo en -110)."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "Vikings es favorito -4.5 en casa con total moderado de 44.5: guion favorable para controlar reloj por tierra en 2T."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Minnesota cuenta con Jordan Mason y Aaron Jones Sr. disponibles en el backfield y T.J. Hockenson llega tras lidiar con pecho/enfermedad."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "Si Detroit toma ventaja temprana en el domo, Cousins tendría que lanzar 38+ veces; el spread -4.5 y la defensa #1 de MIN protegen el Under."
-        }
-      ]
-    },
-    {
-      "id": "sun_3",
-      "gameId": "sun_det_min",
-      "player": "Jared Goff",
-      "game": "DET @ MIN",
-      "market": "Over 234.5 Pass Yds",
-      "type": "Prop de Línea",
-      "odds": -115,
-      "status": "approved",
-      "simProb": 70.9,
-      "impProb": 53.5,
-      "edge": 17.4,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 262.0,
-        "std": 46.0,
-        "line": 234.5,
-        "side": "over"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Suma 3,573 yds en 13 juegos (274.8 yd/j) y viene de 286 yds vs TEN. Línea 40 yds debajo de su media anual."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "Lions es underdog +4.5 en domo; el guion de ir abajo eleva el volumen aéreo de Goff junto al regreso de Gibbs."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "En domo (U.S. Bank Stadium) Goff maximiza precisión; aunque MIN es defensa #2 en pase, el volumen de dropbacks compensa."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "La presión de Brian Flores puede provocar sacks y series cortas; no perseguir por encima de 239.5."
-        }
-      ]
-    },
-    {
-      "id": "sun_4",
-      "gameId": "sun_cin_car",
-      "player": "Bryce Young",
-      "game": "CIN @ CAR",
-      "market": "Over 258.5 Pass Yds",
-      "type": "Prop de Línea",
+      "tier": "A",
+      "hitRate": "10/14 (71%) · L5: 4/5",
+      "median": 257.5,
+      "line": 216.5,
       "odds": -114,
       "status": "approved",
-      "simProb": 69.3,
+      "simProb": 63.3,
       "impProb": 53.3,
-      "edge": 16.0,
+      "edge": 10.0,
       "sim": {
-        "dist": "lognormal",
-        "mean": 284.0,
-        "std": 46.0,
-        "line": 258.5,
+        "dist": "normal",
+        "mean": 244.0,
+        "std": 62.0,
+        "line": 216.5,
         "side": "over"
       },
       "roles": [
         {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Promedia 270.9 yds/j en 2026 y 282.5 yds/j en casa, muy por encima de la línea de 258.5."
+          "title": "Cuantitativo (ProBot v5.2 · Shrinkage 45%)",
+          "text": "Hit Rate real 10/14 (71.4%) en 2026 y 4/5 recientes (4 seguidos con 235+ yds). Mediana real de 257.5 yds (+41.0 sobre línea 216.5). Tras shrinkage 45% hacia Vegas (53.3%), queda 63.3% (+10.0% Edge · 2.0u)."
         },
         {
-          "title": "Mercado / RLM",
-          "text": "El total de CIN @ CAR explotó +5 puntos desde apertura hasta 55.5 (el más alto del domingo) con Panthers +3.5."
+          "title": "Mercado / Jugo",
+          "text": "Cuota limpia -114 (debajo del tope -135 de Tier A). Houston es #7 NFL en yardas aéreas (3,555) y #31 por tierra (1,194): dependen del brazo de Stroud."
         },
         {
           "title": "Proceso / Clima / Lesiones",
-          "text": "Charlotte con clima limpio. Cincinnati concede espacio en rutas cortas e intermedias donde Young ejecuta con rapidez."
+          "text": "Secundaria de Eagles diezmada: CB Tariq Woolen OUT; DT Jalen Carter, CB Jonathan Jones y CB Kelee Ringo cuestionables. Clima previsto 57°F, lluvia ligera y viento 9-11 mph (reconfirmar a las 5:30 PM MTY)."
         },
         {
           "title": "Abogado del Diablo",
-          "text": "OT Ikem Ekwonu y G Damien Lewis aparecieron cuestionables; vigilar protección interior, aunque el ritmo de tiroteo sostiene el volumen."
+          "text": "Si el viento en Filadelfia sube a >= 15 mph antes del kickoff o Houston gana por 14+ temprano y baja el volumen en el 4Q, recortar stake a la mitad."
         }
       ]
     },
     {
-      "id": "sun_5",
-      "gameId": "sun_ind_ten",
-      "player": "Anthony Richardson",
-      "game": "IND @ TEN",
-      "market": "Over 46.5 Rush Yds",
+      "id": "tnf16_nico_rec",
+      "gameId": "tnf_hou_phi",
+      "player": "Nico Collins",
+      "game": "HOU @ PHI",
+      "market": "Over 49.5 Rec Yds",
       "type": "Prop de Línea",
-      "odds": -120,
+      "tier": "A",
+      "hitRate": "9/12 (75%) · L5: 3/5",
+      "median": 66.0,
+      "line": 49.5,
+      "odds": -114,
       "status": "approved",
-      "simProb": 67.5,
-      "impProb": 54.5,
-      "edge": 13.0,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 58.0,
-        "std": 21.0,
-        "line": 46.5,
-        "side": "over"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Top pick de Covers en IND @ TEN; su piso de acarreos diseñados y scrambles en juego cerrado (TEN -1.5, O/U 48.5) proyecta 55+ yds."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "Total alto de 48.5 con línea apretada (-1.5) asegura 4 cuartos competitivos y jugadas diseñadas para el QB."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Tennessee es la defensa #32 total de la NFL (389.5 yd/j), #21 terrestre (121.3 yd/j) y la #1 que más TDs por tierra permite a QBs (7)."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "Riesgo de varianza en acarreos largos o jugadas negativas; aun así, el matchup ante la peor defensa total de la liga respalda el Over."
-        }
-      ]
-    },
-    {
-      "id": "sun_6",
-      "gameId": "sun_ind_ten",
-      "player": "Anthony Richardson",
-      "game": "IND @ TEN",
-      "market": "Anytime TD Scorer",
-      "type": "Prop de TD",
-      "odds": 155,
-      "status": "approved",
-      "simProb": 47.8,
-      "impProb": 39.2,
+      "simProb": 61.9,
+      "impProb": 53.3,
       "edge": 8.6,
       "sim": {
-        "dist": "poisson",
+        "dist": "lognormal",
+        "mean": 63.5,
+        "std": 31.0,
+        "line": 49.5,
+        "side": "over"
+      },
+      "roles": [
+        {
+          "title": "Cuantitativo (ProBot v5.2 · Shrinkage 45%)",
+          "text": "Hit Rate real 9/12 (75.0%) en 2026 con mediana de 66.0 yds (+16.5 sobre línea 49.5; promedio 64.4). Tras shrinkage 45% hacia Vegas, queda 61.9% (+8.6% Edge · 1.5u)."
+        },
+        {
+          "title": "Correlación de Guion",
+          "text": "100% alineado con C.J. Stroud Over 216.5 Pass Yds. Si Tank Dell (cuestionable, abdomen) juega limitado o queda fuera, Nico absorbe aún más volumen."
+        },
+        {
+          "title": "Matchup / Secundaria",
+          "text": "Eagles pierde a su esquinero titular Tariq Woolen (OUT) y tiene cuestionables a Jonathan Jones y Kelee Ringo."
+        },
+        {
+          "title": "Abogado del Diablo",
+          "text": "Viene de 37 yds ante Jacksonville; si el viento empeora sobre 15 mph en Lincoln Financial Field, las rutas intermedias/profundas sufren."
+        }
+      ]
+    },
+    {
+      "id": "tnf16_mhj_rec",
+      "gameId": "tnf_hou_phi",
+      "player": "Marvin Harrison Jr.",
+      "game": "HOU @ PHI",
+      "market": "Over 2.5 Receptions",
+      "type": "Prop de Línea",
+      "tier": "B",
+      "hitRate": "5/7 (71%) HOU · 4/4 L4",
+      "median": 4.0,
+      "line": 2.5,
+      "odds": -114,
+      "status": "approved",
+      "simProb": 60.8,
+      "impProb": 53.3,
+      "edge": 7.5,
+      "sim": {
+        "dist": "normal",
+        "mean": 3.6,
+        "std": 1.6,
+        "line": 2.5,
+        "side": "over"
+      },
+      "roles": [
+        {
+          "title": "Cuantitativo (ProBot v5.2 · Muestra HOU)",
+          "text": "Hit Rate real 5/7 (71.4%) desde que llegó a Houston y 4/4 consecutivos (4, 4, 5, 4 rec) promediando 5.75 targets/j. Mediana de 4.0 vs línea 2.5."
+        },
+        {
+          "title": "Gestión de Exposición (Tier B · 1.0u)",
+          "text": "Se clasifica en Tier B para no sobreconcentrar 3 apuestas grandes en el mismo ataque aéreo bajo lluvia ligera; excelente alternativa si sube el viento por ser rutas cortas."
+        },
+        {
+          "title": "Proceso / Lesiones",
+          "text": "Tank Dell está cuestionable (abdomen) y Philadelphia llega sin CB Tariq Woolen."
+        },
+        {
+          "title": "Abogado del Diablo",
+          "text": "Muestra total con Houston aún corta (7 juegos) y comparte targets con Nico Collins y Xavier Hutchinson."
+        }
+      ]
+    },
+    {
+      "id": "tnf16_mckee_td",
+      "gameId": "tnf_hou_phi",
+      "player": "Tanner McKee",
+      "game": "HOU @ PHI",
+      "market": "Under 0.5 Pass TDs",
+      "type": "Prop de Línea",
+      "tier": "B",
+      "hitRate": "2 TD / 3 INT en 2026",
+      "median": 0.5,
+      "line": 0.5,
+      "odds": 150,
+      "status": "approved",
+      "simProb": 45.0,
+      "impProb": 40.0,
+      "edge": 5.0,
+      "sim": {
+        "dist": "normal",
         "mean": 0.65,
-        "std": 0.81,
+        "std": 0.65,
         "line": 0.5,
-        "side": "over"
+        "side": "under"
       },
       "roles": [
         {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Suma 11 TDs por tierra en solo 17 titularidades en su carrera. Lambda 0.65 arroja ~47.8% vs 39.2% implícita en +155."
+          "title": "Cuantitativo (ProBot v5.2 · Momio Positivo)",
+          "text": "En +150 solo pide 40.0% implícito. McKee acumula más intercepciones (3) que TDs de pase (2) en 2026. Tras shrinkage queda 45.0% (+5.0% Edge · 0.75u)."
         },
         {
-          "title": "Mercado / RLM",
-          "text": "Action Network estima momio real en +140; +155 entrega valor positivo directo en zona roja."
+          "title": "Matchup Defensivo",
+          "text": "La defensa de Houston permite menos de 1 TD por juego a WRs y TEs rivales, con Total de juego bajo (35.5-36.5) y Eagles proyectando ~14 puntos."
         },
         {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Ningún equipo ha permitido más TDs terrestres a QBs en 2026 que Tennessee (7) y Titans permite 22 TDs por tierra en total."
+          "title": "Coherencia de Guion",
+          "text": "Totalmente consistente con el veto a DeVonta Smith Over 54.5 Rec Yds y Eli Stowers Over 1.5 Rec."
         },
         {
           "title": "Abogado del Diablo",
-          "text": "Jonathan Taylor absorbe volumen en la yarda 1–5; depende de llamadas de read-option o QB power en zona roja."
+          "text": "Prop binario de alta varianza: un solo pase pantalla en zona roja o tiempo basura lo liquida. Mantener stake disciplinado en 0.75u."
         }
       ]
     },
     {
-      "id": "sun_7",
-      "gameId": "sun_cle_nyg",
-      "player": "Isaiah Likely",
-      "game": "CLE @ NYG",
-      "market": "Over 4.5 Receptions",
+      "id": "tnf16_bigsby_veto",
+      "gameId": "tnf_hou_phi",
+      "player": "Tank Bigsby",
+      "game": "HOU @ PHI",
+      "market": "Over 54.5 Rush Yds (Trampa)",
       "type": "Prop de Línea",
-      "odds": -102,
-      "status": "approved",
-      "simProb": 73.0,
-      "impProb": 50.5,
-      "edge": 22.5,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 5.9,
-        "std": 2.1,
-        "line": 4.5,
-        "side": "over"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Acumuló 11 y 12 targets en los últimos dos partidos (vs SF y SEA), convirtiéndose en la válvula de escape principal de J.J. McCarthy."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "Cuota casi par (-102, 50.5% implícita) para un TE con doble dígito de targets recientes."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Con Denzel Ward cubriendo a Malik Nabers y el pass rush de Cleveland (Myles Garrett) presionando, los envíos cortos a Likely son obligados."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "Total bajo de 41.5 en MetLife Stadium puede reducir jugadas totales, pero el target share alto protege las 5 recepciones."
-        }
-      ]
-    },
-    {
-      "id": "sun_8",
-      "gameId": "sun_no_tb",
-      "player": "Josh Williams",
-      "game": "NO @ TB",
-      "market": "Over 11.5 Rec Yds",
-      "type": "Prop de Línea",
+      "tier": "VETO",
+      "hitRate": "1/5 (20%) en 2026",
+      "median": 13.0,
+      "line": 54.5,
       "odds": -114,
-      "status": "approved",
-      "simProb": 78.7,
+      "status": "vetoed",
+      "simProb": 39.0,
       "impProb": 53.3,
-      "edge": 25.4,
+      "edge": -14.3,
       "sim": {
         "dist": "lognormal",
-        "mean": 21.5,
-        "std": 13.5,
-        "line": 11.5,
-        "side": "over"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Atrapó sus 3 targets la semana pasada para 47 yardas recibidas; línea de 11.5 se cubre con 1–2 recepciones."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "El mercado concentra el ajuste en Sean Tucker por tierra, dejando subestimado el rol aéreo de Williams."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "RB Bucky Irving (OUT) y Kenneth Gainwell (OUT) dejan a Williams como RB de pase; Saints permite la 6ª mayor cantidad de yardas recibidas a RBs."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "Si Tampa domina fácil (-6.5) podría bajar volumen de pase en 2T, pero su rol en 3er down y screen lo mantiene vivo en 1T."
-        }
-      ]
-    },
-    {
-      "id": "sun_9",
-      "gameId": "sun_bal_pit",
-      "player": "Pat Freiermuth",
-      "game": "BAL @ PIT",
-      "market": "Anytime TD Scorer",
-      "type": "Prop de TD",
-      "odds": 300,
-      "status": "approved",
-      "simProb": 32.3,
-      "impProb": 25.0,
-      "edge": 7.3,
-      "sim": {
-        "dist": "poisson",
-        "mean": 0.39,
-        "std": 0.62,
-        "line": 0.5,
-        "side": "over"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "7 TDs y 12 targets en zona roja en 2026; Mason Rudolph le lanzó 4 de sus 9 pases en zona roja. Lambda 0.39 (~32.3%) vs 25.0% implícita en +300."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "Action Network valora su cuota real cerca de +250; +300 ofrece +7.3% de ventaja en un duelo divisional cerrado (PIT -2.5)."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Baltimore ha permitido 9 TDs a TEs en 2026 y llega sin CB Nate Wiggins ni CB Keyon Martin (conmoción); además Freiermuth ejecuta el tush-push."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "Total bajo de 40.5 en Pittsburgh limita el número de visitas a zona roja; gestionar con fracción Kelly conservadora."
-        }
-      ]
-    },
-    {
-      "id": "sun_10",
-      "gameId": "sun_atl_was",
-      "player": "Jacory Croskey-Merritt",
-      "game": "ATL @ WAS",
-      "market": "Over 60.5 Rush Yds",
-      "type": "Prop de Línea",
-      "odds": -114,
-      "status": "approved",
-      "simProb": 68.6,
-      "impProb": 53.3,
-      "edge": 15.3,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 73.5,
-        "std": 23.0,
-        "line": 60.5,
-        "side": "over"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Consolidado como corredor titular de Washington con volumen alto proyectado vs línea 60.5."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "Commanders es favorito -5.5 en casa con total bajo (41.5), guion ideal para dominar el reloj por tierra."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Atlanta es defensa #26 total (354.6 yd/j) y #20 contra la carrera (120.2 yd/j, 15 TDs terrestres permitidos)."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "Si Falcons (con Andy Dalton) anota temprano y fuerza a WAS a lanzar, podría recortar acarreos en 2T."
-        }
-      ]
-    },
-    {
-      "id": "sun_11",
-      "gameId": "sun_jax_hou",
-      "player": "Nico Collins",
-      "game": "JAX @ HOU",
-      "market": "Over 63.5 Rec Yds",
-      "type": "Prop de Línea",
-      "odds": -115,
-      "status": "approved",
-      "simProb": 67.2,
-      "impProb": 53.5,
-      "edge": 13.7,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 77.5,
+        "mean": 48.0,
         "std": 26.0,
-        "line": 63.5,
+        "line": 54.5,
         "side": "over"
       },
       "roles": [
         {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Receptor #1 indiscutible de C.J. Stroud (3,494 yds, 26 TD, 6 INT, 98.6 rtg). Covers recomienda hasta 65.5 yds."
+          "title": "Doble Candado Fallido (VETO)",
+          "text": "Hit Rate real de apenas 1/5 (20.0%) en 2026 (3, 33, 55, 5, 13 yds) y mediana de 13.0 yds. No se compra narrativa de volumen sin prueba de eficiencia."
         },
         {
-          "title": "Mercado / RLM",
-          "text": "Con Trevor Lawrence OUT (conmoción), Houston pasó a favorito -3.5/-4.5 en casa y controla posesión."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "NRG Stadium techado sin viento. Houston promedia solo 89.6 yd/j por tierra (#28 NFL), obligando a producir vía aérea con Collins."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "Jacksonville es defensa #4 en puntos permitidos (17.8 ppg) y #7 total; el volumen concentrado en Collins es la clave."
+          "title": "Guion de Partido",
+          "text": "Aunque Saquon Barkley está en IR y Will Shipley OUT, Eagles sale como underdog +7/+7.5 con Tanner McKee, lo que amenaza con limitar acarreos en la 2da mitad."
         }
       ]
     },
     {
-      "id": "sun_12",
-      "gameId": "sun_mia_gb",
-      "player": "Josh Jacobs",
-      "game": "MIA @ GB",
-      "market": "Under 66.5 Rush Yds",
+      "id": "tnf16_devonta_veto",
+      "gameId": "tnf_hou_phi",
+      "player": "DeVonta Smith",
+      "game": "HOU @ PHI",
+      "market": "Over 54.5 Rec Yds (Trampa)",
       "type": "Prop de Línea",
-      "odds": -115,
-      "status": "approved",
-      "simProb": 75.8,
-      "impProb": 53.5,
-      "edge": 22.3,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 55.0,
-        "std": 21.0,
-        "line": 66.5,
-        "side": "under"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Green Bay ha batallado para correr consistentemente; proyección media ~55 yds vs línea 66.5 inflada por el spread -13.5."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "El público asume 25 acarreos de Jacobs por el -13.5, pero Packers ha sufrido en 4° cuarto para liquidar rivales."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Miami ocupa el puesto #7 NFL en yardas permitidas por acarreo; G Aaron Banks llegó cuestionable (codo/hombro) en la línea de GB."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "Si GB logra una paliza de 20+ puntos en Lambeau, Jacobs podría acumular acarreos de cierre en 4C."
-        }
-      ]
-    },
-    {
-      "id": "sun_13",
-      "gameId": "sun_dal_lar",
-      "player": "Javonte Williams",
-      "game": "DAL @ LAR",
-      "market": "Under 62.5 Rush Yds",
-      "type": "Prop de Línea",
-      "odds": -115,
-      "status": "approved",
-      "simProb": 76.9,
-      "impProb": 53.5,
-      "edge": 23.4,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 51.0,
-        "std": 19.5,
-        "line": 62.5,
-        "side": "under"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Solo 4 corredores han superado 60 yardas terrestres ante Rams en 13 juegos (y dos fueron Christian McCaffrey)."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "Rams -3.5 en casa con ataque terrestre dominante ante la peor defensa contra la carrera de la NFL (DAL #32, 149.5 yd/j) promete guion de desventaja para Dallas."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Rams es defensa #7 terrestre (96.9 yd/j), #5 en EPA por acarreo y #10 en tasa de éxito defensivo contra la carrera."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "Si Dallas sorprende y toma ventaja en SoFi, Williams (17.8 acarreos/j) tendría margen para acercarse a 63 yds."
-        }
-      ]
-    },
-    {
-      "id": "sun_14",
-      "gameId": "sun_dal_lar",
-      "player": "Dak Prescott",
-      "game": "DAL @ LAR",
-      "market": "Under 262.5 Pass Yds",
-      "type": "Prop de Línea",
-      "odds": -114,
-      "status": "approved",
-      "simProb": 74.8,
-      "impProb": 53.3,
-      "edge": 21.5,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 236.0,
-        "std": 44.0,
-        "line": 262.5,
-        "side": "under"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Top pick de SportsGambler en DAL @ LAR. 4 de 6 juegos de Dallas como visitante quedaron bajo el total de 51.5."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "Línea bajando de 262.5 hacia 259.5 en varios books por dinero hacia el Under."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Rams es defensa #4 total (296.2 yd/j) y #5 contra el pase (199.2 yd/j), jugando split-safety en el 55.7% de dropbacks (#4 NFL), cobertura ante la cual Dak lanzó 8 de sus 9 INTs."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "SoFi Stadium techado y posible guion trailing (+3.5) pueden generar volumen tardío; el techo está contenido por la cobertura de dos safeties profundos."
-        }
-      ]
-    },
-    {
-      "id": "sun_15",
-      "gameId": "sun_dal_lar",
-      "player": "Colby Parkinson",
-      "game": "DAL @ LAR",
-      "market": "Over 25.5 Rec Yds",
-      "type": "Prop de Línea",
-      "odds": -114,
-      "status": "approved",
-      "simProb": 70.8,
-      "impProb": 53.3,
-      "edge": 17.5,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 34.5,
-        "std": 14.5,
-        "line": 25.5,
-        "side": "over"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Destacado tanto por Action Network como por Covers (jugable hasta 27.5 en -111); en 25.5 (-114) ofrece amplio colchón."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "Línea ya moviéndose de 25.5 hacia 27.5 por acción temprana sobre el ataque de Sean McVay."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Dallas es la defensa #31 total de la NFL (383.8 yd/j, 45 TDs permitidos) y #26 contra el pase (234.3 yd/j)."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "Comparte snaps de TE con Tyler Higbee (línea 37.5); la eficiencia en play-action ante la peor defensa terrestre abre el centro del campo."
-        }
-      ]
-    },
-    {
-      "id": "sun_16",
-      "gameId": "sun_den_lv",
-      "player": "Pat Bryant",
-      "game": "DEN @ LV",
-      "market": "Over 42.5 Rec Yds",
-      "type": "Prop de Línea",
-      "odds": -115,
-      "status": "approved",
-      "simProb": 67.6,
-      "impProb": 53.5,
-      "edge": 14.1,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 53.5,
-        "std": 20.0,
-        "line": 42.5,
-        "side": "over"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "Denver anotó 24+ pts en 6 de sus últimos 7 juegos (27.4 ppg) y ya venció 38–24 a Raiders en Semana 11."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "Spread Denver -6.5/-7 en Allegiant Stadium techado con proyección ofensiva sólida de Bo Nix."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Las Vegas es la defensa #30 total de la NFL (376.5 yd/j, 48 TDs permitidos) y #28 contra el pase (235.8 yd/j)."
-        },
-        {
-          "title": "Abogado del Diablo",
-          "text": "Si Denver domina por tierra ante la defensa #31 terrestre de Raiders (140.8 yd/j), podría bajar volumen aéreo en 4C."
-        }
-      ]
-    },
-    {
-      "id": "sun_17",
-      "gameId": "sun_dal_lar",
-      "player": "CeeDee Lamb",
-      "game": "DAL @ LAR",
-      "market": "Over 91.5 Rec Yds (TRAMPA)",
-      "type": "Prop de Línea",
+      "tier": "VETO",
+      "hitRate": "6/9 (67%) · 0 yds vs IND",
+      "median": 65.0,
+      "line": 54.5,
       "odds": -114,
       "status": "vetoed",
-      "simProb": 24.2,
+      "simProb": 47.0,
       "impProb": 53.3,
-      "edge": -29.1,
+      "edge": -6.3,
       "sim": {
         "dist": "lognormal",
-        "mean": 76.0,
-        "std": 28.0,
-        "line": 91.5,
+        "mean": 53.0,
+        "std": 32.0,
+        "line": 54.5,
         "side": "over"
       },
       "roles": [
         {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "VETADO. Línea exigente de 91.5 yardas con mediana por debajo de 75 yds y probabilidad simulada insuficiente."
+          "title": "Candado Anti-Correlación (VETO)",
+          "text": "Contradice directamente nuestra tesis contra Tanner McKee (Under 0.5 Pass TD). Además registró 0 yardas ante Colts en Semana 14."
         },
         {
-          "title": "Mercado / RLM",
-          "text": "Precio inflado por nombre de estrella; requiere explosividad profunda ante una defensa que quita el pase largo."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Rams juega split-safety en el 55.7% de dropbacks (#4 NFL) y es defensa #5 contra el pase (199.2 yd/j)."
-        },
-        {
-          "title": "Abogado del Diablo (VETO)",
-          "text": "VETADO en 91.5. Si buscas acción en este duelo, mejor el Under de Dak Prescott o Javonte Williams."
-        }
-      ]
-    },
-    {
-      "id": "sun_18",
-      "gameId": "sun_det_min",
-      "player": "T.J. Hockenson",
-      "game": "DET @ MIN",
-      "market": "Over 45.5 Rec Yds (TRAMPA)",
-      "type": "Prop de Línea",
-      "odds": -114,
-      "status": "vetoed",
-      "simProb": 24.9,
-      "impProb": 53.3,
-      "edge": -28.4,
-      "sim": {
-        "dist": "lognormal",
-        "mean": 37.0,
-        "std": 18.0,
-        "line": 45.5,
-        "side": "over"
-      },
-      "roles": [
-        {
-          "title": "Cuantitativo (Monte Carlo 10K)",
-          "text": "VETADO. Proyección comprimida ante el plan terrestre proyectado de Minnesota (Cousins Under 35.5 intentos)."
-        },
-        {
-          "title": "Mercado / RLM",
-          "text": "Línea sin ajustar al 100% por su semana limitada de práctica."
-        },
-        {
-          "title": "Proceso / Clima / Lesiones",
-          "text": "Aunque Ian Rapoport reportó que se espera que juegue, arrastró designación cuestionable por pecho/enfermedad toda la semana."
-        },
-        {
-          "title": "Abogado del Diablo (VETO)",
-          "text": "VETADO. Evitar Overs en jugadores saliendo de enfermedad cuando el QB tiene proyección Under de intentos."
+          "title": "Disciplina ProBot v5.2",
+          "text": "Cada partido lleva una sola narrativa coherente: si fadeamos al QB de Philadelphia, bloqueamos los Overs aéreos de sus receptores."
         }
       ]
     }
   ],
   "games": [
     {
-      "id": "sun_det_min",
+      "id": "tnf_hou_phi",
       "slot": "snf",
-      "time": "7:20 PM",
-      "matchup": "Detroit Lions @ Minnesota Vikings",
-      "spread": "MIN -4.5",
-      "total": "44.5",
-      "tag": "SNF · TOP EDGES FTN (+12.3% / +11.5%)",
-      "rlmOrWeather": false,
-      "weather": "U.S. Bank Stadium (Minneapolis · domo techado). Sin impacto climático.",
-      "injuries": "DET: RB Jahmyr Gibbs (tobillo) SIN designación, juega; OUT RB Isiah Pacheco, S Thomas Harper, OT Giovanni Manu. MIN: TE T.J. Hockenson (pecho/enfermedad, Q) esperado para jugar; Aaron Jones Sr. y Jordan Mason disponibles.",
-      "analysis": "Sunday Night Football divisional con dos de los mejores edges cuantitativos del domingo en FTN: Jahmyr Gibbs Over 24.5 Rec Yds (+12.33% edge, proy. 40.43) y Kirk Cousins Under 35.5 Pass Att (+11.53% edge, proy. 32.90). Minnesota presume la defensa #1 en puntos (15.5) y #2 total (279.5 yd/j), pero el regreso sano de Gibbs y el domo abren valor en el ataque aéreo de Detroit.",
+      "time": "7:15 PM",
+      "matchup": "Houston Texans @ Philadelphia Eagles",
+      "spread": "HOU -7.0",
+      "total": "35.5",
+      "tag": "TNF NOCHEBUENA · PROBOT v5.2",
+      "rlmOrWeather": true,
+      "weather": "Lincoln Financial Field (Filadelfia): 57°F, lluvia ligera y viento 9-11 mph (reconfirmar <2h antes del kickoff, a las 5:30 PM MTY).",
+      "injuries": "HOU OUT: TE Marlin Klein, G Ed Ingram, DT Tommy Togiai, LB Henry To'oTo'o; Q: WR Tank Dell (abdomen). PHI: RB Saquon Barkley (IR), QB Tanner McKee titular (Joe Milton lesión fin de temporada); OUT: RB Will Shipley, WR Darius Cooper, CB Tariq Woolen; Q: DT Jalen Carter, CB Jonathan Jones, CB Kelee Ringo.",
+      "analysis": "Thursday Night Football de Nochebuena bajo reglas estrictas ProBot v5.2. En Spread y Total es NO BET (HOU es 4-10 ATS dando -7 de visita y el Total 35.5 ya está en el piso). El valor calibrado está en el ataque aéreo de Houston (Stroud 10/14 con mediana 257.5 yds; Nico Collins 9/12 con mediana 66.0 yds; MHJ 4/4 seguidos con HOU) ante una secundaria de Eagles sin Tariq Woolen, complementado con el tiro táctico Tanner McKee Under 0.5 Pass TDs (+150).",
       "markets": [
         {
           "category": "ML / Hándicap",
-          "pick": "Minnesota Vikings -4.5 (Vigilancia)",
+          "pick": "Texans -7.0 / Eagles +7.0 (NO BET)",
+          "odds": -112,
+          "status": "watch",
+          "note": "Houston es 4-10 ATS en 2026 y suma 3 derrotas seguidas; dar -7 de visitante en lluvia no ofrece margen suficiente."
+        },
+        {
+          "category": "Total de Puntos",
+          "pick": "Over / Under 35.5 (NO BET)",
           "odds": -110,
           "status": "watch",
-          "note": "MIN defensa #1 en puntos (15.5 ppg), pero ML -200/-220 está cara; mejor atacar props con +11% edge."
+          "note": "Total ya exprimido al piso (35.5-36.5); vulnerable a campos cortos por pérdidas de McKee."
         },
         {
           "category": "Prop de Línea",
-          "pick": "Jahmyr Gibbs Over 24.5 Rec Yds",
-          "odds": -117,
+          "pick": "C.J. Stroud Over 216.5 Pass Yds",
+          "odds": -114,
           "status": "approved",
-          "note": "Mejor edge FTN del domingo (+12.33%, proy. 40.43 yds). 55 rec / 542 yds en 12 juegos."
+          "note": "TIER A (2.0u) · 10/14 (71.4%) en 2026, L5 4/5, mediana 257.5 vs 216.5 (+10.0% Edge calibrado)."
         },
         {
           "category": "Prop de Línea",
-          "pick": "Kirk Cousins Under 35.5 Pass Att",
-          "odds": -110,
+          "pick": "Nico Collins Over 49.5 Rec Yds",
+          "odds": -114,
           "status": "approved",
-          "note": "Edge FTN +11.53% (proy. 32.90 att). Mason y Jones Sr. lideran el plan terrestre con MIN -4.5."
+          "note": "TIER A (1.5u) · 9/12 (75.0%) en 2026, mediana 66.0 vs 49.5 (+8.6% Edge calibrado)."
         },
         {
           "category": "Prop de Línea",
-          "pick": "Jared Goff Over 234.5 Pass Yds",
-          "odds": -115,
+          "pick": "Marvin Harrison Jr. Over 2.5 Receptions",
+          "odds": -114,
           "status": "approved",
-          "note": "Promedia 274.8 yd/j en 2026 (286 vs TEN en S14) en condiciones perfectas de domo."
+          "note": "TIER B (1.0u) · 5/7 con HOU y 4/4 seguidos (mediana 4.0 vs 2.5); opción ideal si sube el viento."
         },
         {
           "category": "Prop de Línea",
-          "pick": "T.J. Hockenson Over 45.5 Rec Yds",
+          "pick": "Tanner McKee Under 0.5 Pass TDs",
+          "odds": 150,
+          "status": "approved",
+          "note": "TIER B (0.75u) · Solo 2 TD y 3 INT en 2026; HOU permite <1 TD/j a WRs/TEs (+5.0% Edge en +150)."
+        },
+        {
+          "category": "Prop de Línea",
+          "pick": "Tank Bigsby Over 54.5 Rush Yds",
           "odds": -114,
           "status": "vetoed",
-          "note": "VETADO. Viene de pecho/enfermedad (Q) en un plan de juego con proyección Under de pases."
-        }
-      ]
-    },
-    {
-      "id": "sun_cin_car",
-      "slot": "early",
-      "time": "12:00 PM",
-      "matchup": "Cincinnati Bengals @ Carolina Panthers",
-      "spread": "CIN -3.5",
-      "total": "55.5",
-      "tag": "TIROTEO 55.5 (+5 PTS DESDE APERTURA)",
-      "rlmOrWeather": true,
-      "weather": "Bank of America Stadium (Charlotte, NC) · Parcialmente nublado, viento ligero (~5–6 mph).",
-      "injuries": "CAR: OUT LB Devin Lloyd, OLB Patrick Jones II, TE Feleipe Franks; D TE Darren Waller; Q OT Ikem Ekwonu, G Damien Lewis, CB Jaycee Horn.",
-      "analysis": "El total más alto del domingo (55.5) tras subir +5 puntos desde la apertura. Carolina es defensa #28 total (361.4 yd/j) y #29 contra el pase (236.6 yd/j), mientras Bryce Young promedia 282.5 yds/j en casa. Ideal para el Over aéreo de Young y Bengals -3.5.",
-      "markets": [
-        {
-          "category": "ML / Hándicap",
-          "pick": "Cincinnati Bengals -3.5",
-          "odds": -105,
-          "status": "approved",
-          "note": "CAR pierde a LB Devin Lloyd y tiene a CB Jaycee Horn cuestionable ante la defensa #28 total."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Bryce Young Over 258.5 Pass Yds",
-          "odds": -114,
-          "status": "approved",
-          "note": "Promedia 270.9 yd/j (282.5 en casa) en juego con total 55.5 y guion +3.5."
-        }
-      ]
-    },
-    {
-      "id": "sun_ind_ten",
-      "slot": "early",
-      "time": "12:00 PM",
-      "matchup": "Indianapolis Colts @ Tennessee Titans",
-      "spread": "TEN -1.5",
-      "total": "48.5",
-      "tag": "DEF #32 TEN · RICHARDSON RUSH/TD",
-      "rlmOrWeather": false,
-      "weather": "Nissan Stadium (Nashville, TN) · Condiciones estables, viento bajo.",
-      "injuries": "IND: OUT TE Will Mallory, TE Andrew Ogletree, DE Arden Key. TEN: Q OT JC Latham, G Peter Skoronski, G Jackson Slater.",
-      "analysis": "Juego parejo (TEN -1.5, O/U 48.5) ante la defensa #32 total de la NFL (Tennessee, 389.5 yd/j y 268.2 de pase). Titans lidera la liga en TDs por tierra permitidos a QBs (7), creando el escenario ideal para Anthony Richardson por tierra y Anytime TD.",
-      "markets": [
-        {
-          "category": "Prop de Línea",
-          "pick": "Anthony Richardson Over 46.5 Rush Yds",
-          "odds": -120,
-          "status": "approved",
-          "note": "Top pick de Covers vs defensa #32 total y #21 terrestre de Titans."
-        },
-        {
-          "category": "Prop de TD",
-          "pick": "Anthony Richardson Anytime TD",
-          "odds": 155,
-          "status": "approved",
-          "note": "11 TDs por tierra en 17 inicios; Titans permite 7 TDs terrestres a QBs (#32 NFL)."
-        }
-      ]
-    },
-    {
-      "id": "sun_bal_pit",
-      "slot": "early",
-      "time": "12:00 PM",
-      "matchup": "Baltimore Ravens @ Pittsburgh Steelers",
-      "spread": "PIT -2.5",
-      "total": "40.5",
-      "tag": "AFC NORTE · STEELERS -2.5 Y FREIERMUTH",
-      "rlmOrWeather": false,
-      "weather": "Acrisure Stadium (Pittsburgh, PA) · Frío moderado (~42 °F), viento 9 mph.",
-      "injuries": "BAL: OUT OLB Trey Hendrickson, CB Nate Wiggins (conmoción), CB Keyon Martin (conmoción), WR Devontez Walker; Q K Tyler Loop. PIT: OUT LB Jack Sawyer, CB Sean Murphy-Bunting; Q K Chris Boswell.",
-      "analysis": "Clásico físico de AFC Norte (O/U 40.5). Pittsburgh presume la defensa #1 contra la carrera (80.9 yd/j) y #5 total (302.9 yd/j), mientras Baltimore llega diezmado en secundaria y sin Trey Hendrickson. Valor en Steelers -2.5 y Pat Freiermuth Anytime TD (+300).",
-      "markets": [
-        {
-          "category": "ML / Hándicap",
-          "pick": "Pittsburgh Steelers -2.5",
-          "odds": -118,
-          "status": "approved",
-          "note": "PIT defensa #1 terrestre (80.9 yd/j) y #5 en puntos (18.0) vs BAL sin Hendrickson ni Wiggins."
-        },
-        {
-          "category": "Prop de TD",
-          "pick": "Pat Freiermuth Anytime TD",
-          "odds": 300,
-          "status": "approved",
-          "note": "7 TDs en 2026; Rudolph le lanzó 4 de 9 pases en zona roja vs BAL (9 TDs cedidos a TEs)."
-        }
-      ]
-    },
-    {
-      "id": "sun_cle_nyg",
-      "slot": "early",
-      "time": "12:00 PM",
-      "matchup": "Cleveland Browns @ New York Giants",
-      "spread": "NYG -2.5",
-      "total": "41.5",
-      "tag": "LIKELY VÁLVULA DE ESCAPE (11-12 TGT)",
-      "rlmOrWeather": false,
-      "weather": "MetLife Stadium (East Rutherford, NJ) · Nublado, viento moderado.",
-      "injuries": "CLE: Q OLB Myles Garrett (rodilla), QB Shedeur Sanders titular. NYG: J.J. McCarthy al mando con Malik Nabers e Isaiah Likely.",
-      "analysis": "Duelo de bajo total (41.5) en MetLife. Con Denzel Ward anulando el perímetro sobre Malik Nabers y la presión frontal de Cleveland, Isaiah Likely (11 y 12 targets en los últimos dos juegos) es la lectura más limpia del partido en Over 4.5 recepciones (-102).",
-      "markets": [
-        {
-          "category": "ML / Hándicap",
-          "pick": "New York Giants -2.5",
-          "odds": -110,
-          "status": "watch",
-          "note": "Línea moviéndose entre -2.5 y -3 (+100); esperar confirmación de Myles Garrett (Q)."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Isaiah Likely Over 4.5 Receptions",
-          "odds": -102,
-          "status": "approved",
-          "note": "23 targets combinados en sus últimos 2 juegos; cuota casi par (-102)."
-        }
-      ]
-    },
-    {
-      "id": "sun_no_tb",
-      "slot": "early",
-      "time": "12:00 PM",
-      "matchup": "New Orleans Saints @ Tampa Bay Buccaneers",
-      "spread": "TB -6.5",
-      "total": "42.5",
-      "tag": "IRVING OUT · JOSH WILLIAMS REC",
-      "rlmOrWeather": false,
-      "weather": "Raymond James Stadium (Tampa, FL) · Despejado, condiciones ideales.",
-      "injuries": "NO: OUT QB Tyler Shough (hombro), LB Pete Werner, CB Martin Emerson, WR Barion Brown. TB: OUT RB Bucky Irving (tobillo/personal), S Antoine Winfield Jr., OT Justin Skule.",
-      "analysis": "Saints llega sin su QB Tyler Shough y Tampa pierde a Bucky Irving y Antoine Winfield Jr. Con Irving y Gainwell fuera, Josh Williams (47 yds en 3 rec la semana pasada) queda como receptor de backfield ante una defensa de Saints que permite la 6ª mayor cifra de yardas aéreas a RBs.",
-      "markets": [
-        {
-          "category": "ML / Hándicap",
-          "pick": "New Orleans Saints +6.5 (Vigilancia)",
-          "odds": -108,
-          "status": "watch",
-          "note": "TB pierde a Irving y Winfield Jr.; spread amplio para un total bajo de 42.5."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Josh Williams Over 11.5 Rec Yds",
-          "odds": -114,
-          "status": "approved",
-          "note": "Irving y Gainwell OUT; Saints #27 vs RBs por aire."
-        }
-      ]
-    },
-    {
-      "id": "sun_atl_was",
-      "slot": "early",
-      "time": "12:00 PM",
-      "matchup": "Atlanta Falcons @ Washington Commanders",
-      "spread": "WAS -5.5",
-      "total": "41.5",
-      "tag": "CROSKEY-MERRITT VS DEF #26 ATL",
-      "rlmOrWeather": false,
-      "weather": "Northwest Stadium (Landover, MD) · Parcialmente nublado (~46 °F), viento 5 mph.",
-      "injuries": "ATL: Q RB Brian Robinson (isquiotibial), OUT DB Billy Bowman Jr. WAS: OUT WR Dyami Brown, DE Charles Omenihu; WR Antonio Williams (Q) esperado para jugar.",
-      "analysis": "Washington lidera la NFL en diferencial de robos (+12) y es favorito -5.5 en casa, aunque su línea ofensiva concede alta tasa de capturas (Covers ve valor en Falcons +5.5). La apuesta más limpia es Jacory Croskey-Merritt por tierra ante la defensa #20 terrestre de Atlanta (120.2 yd/j).",
-      "markets": [
-        {
-          "category": "ML / Hándicap",
-          "pick": "Atlanta Falcons +5.5 (Vigilancia)",
-          "odds": -110,
-          "status": "watch",
-          "note": "WAS 2-3 ATS tras victoria y peor tasa de sacks recibidos de la liga."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Jacory Croskey-Merritt Over 60.5 Rush Yds",
-          "odds": -114,
-          "status": "approved",
-          "note": "RB1 de Washington con guion -5.5 ante defensa #20 terrestre de Atlanta."
-        }
-      ]
-    },
-    {
-      "id": "sun_jax_hou",
-      "slot": "early",
-      "time": "12:00 PM",
-      "matchup": "Jacksonville Jaguars @ Houston Texans",
-      "spread": "HOU -3.5",
-      "total": "40.5",
-      "tag": "LAWRENCE OUT · NICO COLLINS",
-      "rlmOrWeather": true,
-      "weather": "NRG Stadium (Houston, TX · techo retráctil). Sin impacto climático.",
-      "injuries": "JAX: OUT QB Trevor Lawrence (conmoción), LB Jalen McLeod (conmoción). HOU: OUT TE Marlin Klein, G Ed Ingram; Q OT Trent Brown, DT Christian Barmore.",
-      "analysis": "La conmoción de Trevor Lawrence movió el spread 5 puntos y desplomó el total 7 puntos hasta 40.5. Houston corre pésimo (#28 NFL, 89.6 yd/j), por lo que C.J. Stroud (3,494 yds, 26 TD) dependerá de Nico Collins para ganar en casa.",
-      "markets": [
-        {
-          "category": "ML / Hándicap",
-          "pick": "Houston Texans ML / -3.5",
-          "odds": -190,
-          "status": "watch",
-          "note": "Covers recomienda Texans ML hasta -200 aprovechando la baja de Trevor Lawrence."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Nico Collins Over 63.5 Rec Yds",
-          "odds": -115,
-          "status": "approved",
-          "note": "Principal arma de Stroud en domo ante la baja eficiencia terrestre de Houston (#28)."
-        }
-      ]
-    },
-    {
-      "id": "sun_mia_gb",
-      "slot": "early",
-      "time": "12:00 PM",
-      "matchup": "Miami Dolphins @ Green Bay Packers",
-      "spread": "GB -13.5",
-      "total": "43.5",
-      "tag": "SPREAD INFLADO -13.5 · JACOBS UNDER",
-      "rlmOrWeather": false,
-      "weather": "Lambeau Field (Green Bay, WI) · Frío invernal, viento ligero.",
-      "injuries": "MIA: QB Malik Willis activado de IR; Q RB Ollie Gordon II. GB: OUT DT Karl Brooks, DT Warren Brinson, CB Brandon Cisse; Q G Aaron Banks, WR Skyy Moore.",
-      "analysis": "El spread más grande del domingo (GB -13.5). Green Bay ha sufrido para cerrar partidos en 4° cuarto y corre con dificultad frente a una defensa de Miami #7 en yardas permitidas por acarreo. Valor contrarian en Dolphins +13.5 y Josh Jacobs Under 66.5 Rush Yds.",
-      "markets": [
-        {
-          "category": "ML / Hándicap",
-          "pick": "Miami Dolphins +13.5",
-          "odds": -108,
-          "status": "approved",
-          "note": "Covers top pick (jugable hasta +10.5); GB sufre en 4C y ambos equipos patean mal."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Josh Jacobs Under 66.5 Rush Yds",
-          "odds": -115,
-          "status": "approved",
-          "note": "Miami #7 en yardas/acarreo permitidas y línea ofensiva de GB con G Aaron Banks cuestionable."
-        }
-      ]
-    },
-    {
-      "id": "sun_dal_lar",
-      "slot": "late",
-      "time": "3:25 PM",
-      "matchup": "Dallas Cowboys @ Los Angeles Rams",
-      "spread": "LAR -3.5",
-      "total": "51.5",
-      "tag": "RAMS -3.5 · UNDERS DE DALLAS",
-      "rlmOrWeather": false,
-      "weather": "SoFi Stadium (Inglewood, CA · techado). Condiciones óptimas.",
-      "injuries": "LAR: OUT LB Omar Speights, CB Josh Wallace; Q OLB Myles Garrett. DAL: Defensa #31 total (383.8 yd/j) y #32 terrestre (149.5 yd/j).",
-      "analysis": "Sean McVay tiene marca de 36-22 SU y 33-21-4 ATS tras una derrota (75% victorias en casa) y enfrenta a la peor defensa contra la carrera de la NFL (Dallas #32, 149.5 yd/j). En el otro lado, Rams (#4 total, #5 pase, 55.7% split-safety) complica tanto a Dak Prescott como a Javonte Williams.",
-      "markets": [
-        {
-          "category": "ML / Hándicap",
-          "pick": "Los Angeles Rams -3.5",
-          "odds": -115,
-          "status": "approved",
-          "note": "McVay 33-21-4 ATS tras derrota; ataque terrestre de LAR (Blake Corum) vs DAL #32 contra carrera."
-        },
-        {
-          "category": "Total / Línea",
-          "pick": "Under 51.5",
-          "odds": -106,
-          "status": "watch",
-          "note": "4 de 6 juegos de Dallas de visita quedaron bajo 51.5; Rams controla el reloj corriendo."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Javonte Williams Under 62.5 Rush Yds",
-          "odds": -115,
-          "status": "approved",
-          "note": "Rams #5 en EPA/acarreo y solo 4 RBs superaron 60 yds en 13 juegos."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Dak Prescott Under 262.5 Pass Yds",
-          "odds": -114,
-          "status": "approved",
-          "note": "Rams #5 defensa aérea (199.2 yd/j) con 55.7% split-safety (8 de 9 INTs de Dak)."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Colby Parkinson Over 25.5 Rec Yds",
-          "odds": -114,
-          "status": "approved",
-          "note": "Dallas defensa #31 total (383.8 yd/j); línea subiendo a 27.5."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "CeeDee Lamb Over 91.5 Rec Yds",
-          "odds": -114,
-          "status": "vetoed",
-          "note": "VETADO. Línea exigente ante cobertura profunda de dos safeties de Rams."
-        }
-      ]
-    },
-    {
-      "id": "sun_den_lv",
-      "slot": "late",
-      "time": "3:25 PM",
-      "matchup": "Denver Broncos @ Las Vegas Raiders",
-      "spread": "DEN -6.5",
-      "total": "45.5",
-      "tag": "BRONCOS -6.5 · MENDOZA VS DEF #9 EPA",
-      "rlmOrWeather": false,
-      "weather": "Allegiant Stadium (Las Vegas, NV · domo techado). Sin impacto climático.",
-      "injuries": "LV: Novato Fernando Mendoza (56.6% cmp, 4 TD en 5 juegos) titular; Q WR Jack Bech, CB Darrell Luter Jr.",
-      "analysis": "Denver ya venció 38-24 a Las Vegas en Semana 11, ha anotado 24+ puntos en 6 de sus últimos 7 juegos (27.4 ppg) y su defensa es #5 en EPA permitido en ese lapso. Raiders (#30 defensa total, 376.5 yd/j) sufre con el novato Fernando Mendoza.",
-      "markets": [
-        {
-          "category": "ML / Hándicap",
-          "pick": "Denver Broncos -6.5",
-          "odds": -115,
-          "status": "approved",
-          "note": "Covers top pick (jugable hasta -8.5); DEN 14-7 ATS últimos 21 y venció 38-24 en S11."
-        },
-        {
-          "category": "Prop de Línea",
-          "pick": "Pat Bryant Over 42.5 Rec Yds",
-          "odds": -115,
-          "status": "approved",
-          "note": "Raiders defensa #30 total (376.5 yd/j) y #28 aérea (235.8 yd/j) en domo."
-        }
-      ]
-    },
-    {
-      "id": "sun_nyj_ari",
-      "slot": "late",
-      "time": "3:05 PM",
-      "matchup": "New York Jets @ Arizona Cardinals",
-      "spread": "NYJ -5.5",
-      "total": "43.5",
-      "tag": "JETS -5.5 VS PEOR DEF PASE EPA",
-      "rlmOrWeather": false,
-      "weather": "State Farm Stadium (Glendale, AZ · domo techado). Sin impacto climático.",
-      "injuries": "NYJ: OUT OL Anez Cooper, Edge Tyler Baron; Q OT Max Mitchell. ARI: Kedon Slovis titular en QB.",
-      "analysis": "Arizona permite 0.22 EPA por jugada de pase (peor de la NFL), 29.8 puntos por partido y marcha 1-4 ATS en sus últimos 5 juegos. Jets (#4 defensa aérea, 196.2 yd/j) tiene ventaja clara en las trincheras frente a Kedon Slovis.",
-      "markets": [
-        {
-          "category": "ML / Hándicap",
-          "pick": "New York Jets -5.5",
-          "odds": -109,
-          "status": "approved",
-          "note": "ARI peor defensa EPA por pase (0.22), permite 29.8 ppg y 1-4 ATS últimos 5."
+          "note": "VETO · Solo 1/5 (20%) en 2026 y mediana de 13.0 yds con Eagles underdog +7."
         }
       ]
     }
