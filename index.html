@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ProBot Engine · NFL Live</title>
+  <title>ProBot Engine · NFL · Previa</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -336,6 +336,73 @@
     .roto-v52-lbl { font-size: 8px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #94A3B8; }
     .roto-v52-val { font-size: 11px; font-weight: 900; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   </style>
+<style>
+.pb {font: 13px/1.55 Inter,system-ui,sans-serif; color:var(--text); min-width:0; font-variant-numeric:tabular-nums}
+.pb *{min-width:0}
+.pb .mx{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pb .cap,.pb th{font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted)}
+.pb .sub,.pb small{color:var(--text-muted);font-size:11px}
+.pb .hot,.pb a,.pb .approved{color:var(--accent-bright)}
+.pb .cold,.pb .watch{color:var(--cyan)}
+.pb .vetoed{color:var(--danger)}
+.pb b{font-weight:800}
+.pb .pane,.pb .mini{background:var(--surface-subtle);border:1px solid var(--border);border-radius:14px;padding:15px;overflow:hidden}
+.pb .mini{padding:10px 12px}
+.pb .tiles,.pb .pair,.pb .third{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pb .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pb .pile>*+*{margin-top:12px}
+.pb .rail{display:flex;gap:7px;overflow:auto;scrollbar-width:thin;padding-bottom:3px}
+.pb .btn,.pb select{border-radius:10px;padding:8px 12px;color:var(--text);background:var(--surface-subtle);border:1px solid var(--border-strong);font-weight:700;font-size:12px;white-space:nowrap;flex-shrink:0}
+.pb select{max-width:100%}
+.pb .btn:hover,.pb .on{background:var(--accent-soft);color:var(--accent-bright);border-color:var(--accent)}
+.pb .hero{padding:17px;background:radial-gradient(ellipse 65% 90% at 3% 0%,color-mix(in srgb,var(--a) 30%,transparent),transparent),radial-gradient(ellipse 65% 90% at 97% 0%,color-mix(in srgb,var(--b) 30%,transparent),transparent),var(--surface);border:1px solid var(--border-strong);border-radius:19px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:130px}
+.pb .hero:hover{border-color:var(--cyan)}
+.pb .team{display:flex;gap:8px;align-items:center;flex:1}
+.pb .team img{width:44px;height:44px;object-fit:contain}
+.pb .digits{font-size:clamp(24px,2.4vw,33px);letter-spacing:-.055em;line-height:1.1;font-weight:900}
+.pb .bar{display:flex;overflow:hidden;border-radius:20px;height:5px;background:var(--border);margin:8px 0}
+.pb .hero .go{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between}
+.pb .num{font-size:20px;line-height:1.4;font-weight:850;letter-spacing:-.025em}
+.pb .scroll{overflow:auto;scrollbar-width:thin}
+.pb table{width:100%;white-space:nowrap;text-align:right;font-size:12px}
+.pb td,.pb th{padding:9px 8px;border-bottom:1px solid var(--border)}
+.pb th:first-child,.pb td:first-child{text-align:left;padding-left:0}
+.pb .stick td:first-child,.pb .stick th:first-child{position:sticky;left:0;background:var(--bg);padding-left:8px}
+.pb .sel{background:var(--accent-soft)}
+.pb summary{font-weight:750;cursor:pointer;padding:6px 0}
+.pb .quote{border-left:3px solid var(--cyan);padding:3px 12px}
+.pb .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:7px}
+.pb a{text-decoration:underline;text-underline-offset:3px}
+.pb .mini[data-inspect]{text-align:left;border-top:2px solid var(--accent);cursor:pointer}
+.pb .axis{display:flex;position:relative;height:100px;align-items:end;gap:2px;margin-top:15px}
+.pb .axis div{flex:1;position:relative;border-radius:3px 3px 0 0}
+.pb .pickline{position:absolute;border-left:1px dashed var(--text);height:100%;pointer-events:none}
+.pb .case{border-left:3px solid var(--accent);padding:5px 9px;background:var(--accent-soft);border-radius:0 9px 9px 0}
+#master-list:has(.pb){max-height:74vh;overflow:auto}
+@media(max-width:1080px){.pb .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){.pb .tiles,.pb .pair,.pb .third{grid-template-columns:1fr}.pb .hero{padding:13px}.pb .pane{padding:12px}.pb .team img{width:34px;height:34px}.pb .hero{scroll-margin-top:185px}#master-list:has(.pb){max-height:270px}#radar-filters{flex-wrap:wrap}.pb .stat{grid-template-columns:repeat(2,minmax(0,1fr))}#top-header>div{gap:6px}#top-header .max-w-\[1320px\]>div:first-child{flex-wrap:wrap}#view-radar>div.grid{grid-template-columns:minmax(0,1fr)}}
+
+.pb.pile>*+*{margin-top:13px}
+.pb .digits{white-space:nowrap;font-size:clamp(22px,2.15vw,29px)}
+.pb .team img{flex:none;width:36px;height:36px}
+.pb .hero .axis{height:45px;gap:2px;margin-top:7px}
+.pb .hero .pane .axis{height:110px}
+#hdr-updated{white-space:normal}
+@media(max-width:740px){
+ #top-header{position:static}
+ #top-header>div>div:first-child{width:100%;justify-content:space-between}
+ #hdr-slate{font-size:10px}
+ #sport-switcher{flex-shrink:0}
+ .pb .team{gap:4px}.pb .team img{width:29px;height:29px}
+ .pb .digits{font-size:clamp(18px,5.7vw,27px)}
+ #slate-filters,#market-filters{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+ #slate-filters>*,#market-filters>*{flex-shrink:0}
+ .pb .scroll .btn{white-space:normal;max-width:176px;text-align:left}
+ .pb .scroll .mx{min-width:100%}
+}
+
+.pb [id^=pick-],#detail-inspector{scroll-margin-top:180px} .pb .scroll{max-width:100%}
+</style>
 </head>
 <body>
   <header class="sticky top-0 z-30 border-b border-base" style="background: rgba(7, 11, 20, 0.84); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);" id="top-header">
@@ -346,7 +413,7 @@
           <div>
             <div class="font-black text-sm tracking-tight leading-none">
               <span id="brand-prefix">PROBOT</span> <span id="brand-suffix" style="color: var(--accent-bright);">ENGINE</span>
-              <span id="brand-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded ml-1" style="background: var(--cyan-soft); color: var(--cyan);">NFL LIVE</span>
+              <span id="brand-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded ml-1" style="background: var(--cyan-soft); color: var(--cyan);">NFL · PREVIA</span>
             </div>
             <div id="hdr-slate" class="text-[11px] text-muted mt-0.5">Cargando jornada...</div>
           </div>
@@ -389,17 +456,17 @@
     <!-- HERO METRIC STRIP -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="glass-card px-4 py-3.5">
-        <div class="text-[10px] font-bold uppercase tracking-wider text-muted">Picks Aprobados (4/4)</div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-muted">Selecciones aprobadas</div>
         <div class="flex items-baseline justify-between mt-1">
           <div id="kpi-approved" class="text-2xl font-black mono" style="color: var(--accent-bright);">—</div>
-          <span class="text-[11px] font-semibold" style="color: var(--accent-bright);">Edge &ge; +6%</span>
+          <span class="text-[11px] font-semibold" style="color: var(--accent-bright);">Comité 4R</span>
         </div>
       </div>
       <div class="glass-card px-4 py-3.5">
-        <div class="text-[10px] font-bold uppercase tracking-wider text-muted">Vetos Abogado del Diablo</div>
+        <div class="text-[10px] font-bold uppercase tracking-wider text-muted">Mercados vetados</div>
         <div class="flex items-baseline justify-between mt-1">
           <div id="kpi-vetoed" class="text-2xl font-black mono" style="color: var(--danger);">—</div>
-          <span class="text-[11px] font-semibold" style="color: var(--danger);">Trampas filtradas</span>
+          <span class="text-[11px] font-semibold" style="color: var(--danger);">Con motivo</span>
         </div>
       </div>
       <div class="glass-card px-4 py-3.5">
@@ -453,6 +520,7 @@
         <div class="flex items-center gap-1.5" id="radar-filters">
           <button type="button" data-rf="all" id="rf-all" class="rf-btn px-3 py-1.5 rounded-xl text-xs font-bold">Todos</button>
           <button type="button" data-rf="approved" id="rf-app" class="rf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Aprobados</button>
+          <button type="button" data-rf="watch" id="rf-watch" class="rf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Revisión</button>
           <button type="button" data-rf="vetoed" id="rf-vet" class="rf-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Vetados</button>
         </div>
       </div>
@@ -461,7 +529,7 @@
         <div class="glass-card overflow-hidden">
           <div class="px-4 py-3 border-b border-base flex items-center justify-between text-[10px] font-bold text-muted uppercase tracking-wider">
             <span>Pick / Mercado</span>
-            <span>Edge &middot; Kelly</span>
+            <span>Estado</span>
           </div>
           <div id="master-list"></div>
         </div>
@@ -611,14 +679,14 @@
       nfl: {
         file: './partidos.json',
         fileName: 'partidos.json',
-        pageTitle: 'ProBot Engine · NFL Live',
+        pageTitle: 'ProBot Engine · NFL · Previa',
         brandPrefix: 'PROBOT',
         brandSuffix: 'ENGINE',
-        badge: 'NFL LIVE',
-        alertsLabel: 'con RLM/Clima',
-        slateHeading: 'Partidos por Horario · Apuesta de Juego & Props.Cash',
-        slateSubtitle: 'Cada partido incluye pestañas internas: Apuesta de Juego (análisis, clima, spread/total) y Props.Cash (simulador 10K + Alt-Line + Comité 4R).',
-        radarSubtitle: 'Cuantitativo → Mercado/RLM → Proceso/Clima → Abogado del Diablo + Simulador Props.Cash 10K.',
+        badge: 'NFL · PREVIA',
+        alertsLabel: 'con alertas',
+        slateHeading: 'Jornada NFL · ProBot 5.2',
+        slateSubtitle: 'Marcador medio y probabilidad de victoria · Entre paréntesis, juegos con el QB previsto · Horario de Monterrey',
+        radarSubtitle: 'Selecciona una ficha para ver historial, cuota de Playdoit, simulaciones y riesgos.',
         slotsOrder: ['early', 'late', 'snf'],
         slotMeta: {
           early: { title: 'Bloque Temprano · 12:00 PM MTY', accent: 'var(--accent-bright)' },
@@ -630,7 +698,7 @@
           { id: 'early', label: '12:00 PM' },
           { id: 'late', label: '3:05 / 3:25 PM' },
           { id: 'snf', label: 'Prime Time' },
-          { id: 'rlm', label: 'RLM / Clima' }
+          { id: 'rlm', label: 'Contexto a revisar' }
         ],
         marketFilters: [
           { id: 'all', label: 'Todos' },
@@ -752,7 +820,7 @@
         ctx.restore();
       }
     };
-    Chart.register(propsCashLinePlugin);
+    window.Chart?.register(propsCashLinePlugin);
     const rotoVegasLinePlugin = {
       id: 'rotoVegasLine',
       afterDatasetsDraw(chart, _args, opts) {
@@ -789,7 +857,7 @@
         ctx.restore();
       }
     };
-    Chart.register(rotoVegasLinePlugin);
+    window.Chart?.register(rotoVegasLinePlugin);
 
     try {
       const saved = localStorage.getItem('probot_v51_state');
@@ -964,13 +1032,37 @@
       });
     }
 
+    let loadVersion=0;
     async function loadSportJson(notify = false) {
+      const version=++loadVersion;
       const c = cfg();
       syncSportUI();
       try {
-        const res = await fetch(c.file + '?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
+        let data;
+        /* DATOS_LOCALES */
+        {
+          const res = await fetch(c.file + '?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          data = await res.json();
+        }
+        if(version!==loadVersion) return;
+        if(state.sport==='nfl'){
+          if(data.schema!=='pronto-nfl-52'||!data.games?.length||!data.picks?.length) throw Error('Falta jornada validada');
+          const map=new Map(data.picks.map(p=>[p.id,p]));
+          const seen=new Set();
+          for(const g of data.games){
+            if(!g.probot||!g.boxScoreP50?.length||!g.markets?.length||!g.committee4R) throw Error('Ficha incompleta');
+            g.markets=g.markets.map(m=>{
+              if(seen.has(m.id)||m.gameId!==g.id||JSON.stringify(map.get(m.id))!==JSON.stringify(m))throw Error('Datos inconsistentes');
+              seen.add(m.id);return map.get(m.id);
+            });
+          }
+          if(seen.size!==data.picks.length) throw Error('Mercados huérfanos');
+        }
+        document.getElementById('rf-watch').hidden=state.sport!=='nfl';
+        document.getElementById('rf-watch').textContent='Revisión ('+data.picks.filter(p=>p.status==='watch').length+')';
+        state.allExpanded=false;
+        document.getElementById('toggle-all-games').textContent='Expandir todos';
         PICKS = Array.isArray(data.picks) ? data.picks : [];
         GAMES = Array.isArray(data.games) ? data.games : [];
 
@@ -1000,10 +1092,15 @@
         state.gamePropSide = {};
         state.rotoHeroPick = {};
         if (GAMES.length) state.expandedGames.add(GAMES[0].id);
+        updateFilterPills('.rf-btn','rf',state.radarFilter);
 
         setView(state.view);
         if (notify) showToast(`${state.sport.toUpperCase()} actualizado`);
       } catch (err) {
+        if(version!==loadVersion) return;
+        for(const id of ['slate-groups','master-list','detail-inspector','hdr-slate','hdr-updated','kpi-approved','kpi-vetoed','kpi-games','kpi-alerts']) document.getElementById(id).replaceChildren();
+        document.getElementById('nav-slate-label').textContent='Partidos y mercados';
+        for(const id of ['rf-all','rf-app','rf-vet','rf-watch'])document.getElementById(id).textContent=document.getElementById(id).textContent.split(' (')[0];
         PICKS = [];
         GAMES = [];
         document.getElementById('load-error').classList.remove('hidden');
@@ -1829,6 +1926,7 @@
 
     function renderSlate() {
       destroyAllGamePropCharts();
+      if (PB.pb()) return PB.slate();
       const c = cfg();
       const isFut = state.sport === 'fut';
 
@@ -2135,6 +2233,7 @@
     }
 
     function renderMasterList() {
+      if (PB.pb()) return PB.master();
       const list = PICKS.filter(p => state.radarFilter === 'all' || p.status === state.radarFilter);
       if (!list.some(p => p.id === state.selectedPickId) && list.length) state.selectedPickId = list[0].id;
       const bk = bkStats().current;
@@ -2185,6 +2284,7 @@
     }
 
     function renderInspector() {
+      if (PB.pb()) return PB.inspector();
       const p = PICKS.find(x => x.id === state.selectedPickId) || PICKS[0];
       if (!p) { document.getElementById('detail-inspector').innerHTML = ''; return; }
       const ok = p.status === 'approved';
@@ -2312,7 +2412,7 @@
 
       const ctx = document.getElementById('bk-chart').getContext('2d');
       if (bkChart) bkChart.destroy();
-      bkChart = new Chart(ctx, {
+      if (!window.Chart) return; bkChart = new Chart(ctx, {
         type: 'line',
         data: { labels: s.equity.map((_, i) => i === 0 ? 'Inicio' : `#${i}`), datasets: [{ data: s.equity, borderColor: '#10B981', backgroundColor: 'rgba(16,185,129,0.14)', fill: true, tension: 0.28, pointRadius: 3.5, pointBackgroundColor: '#34D399' }] },
         options: {
@@ -2389,9 +2489,9 @@
       state.marketFilter = b.dataset.mf;
       if (state.sport === 'nfl') {
         if (PROP_CATEGORIES.has(state.marketFilter)) {
-          GAMES.forEach(g => { state.gameTab[g.id] = 'props'; });
+          GAMES.forEach(g => { state.gameTab[g.id] = state.marketFilter==='Prop de TD'?'td':'props'; });
         } else if (state.marketFilter !== 'all') {
-          GAMES.forEach(g => { state.gameTab[g.id] = 'game'; });
+          GAMES.forEach(g => { state.gameTab[g.id] = state.marketFilter==='ML / Hándicap'?'spread':'game'; });
         }
       }
       updateFilterPills('.mf-btn', 'mf', state.marketFilter);
@@ -2522,6 +2622,194 @@
       r.onload = () => { try { const d = JSON.parse(r.result); if (typeof d.bankrollInitial === 'number') state.bankrollInitial = d.bankrollInitial; if (typeof d.kellyFraction === 'number') state.kellyFraction = d.kellyFraction; if (Array.isArray(d.bets)) state.bets = d.bets; persist(); renderBankroll(); updateTopStats(); showToast('JSON importado'); } catch (err) { showToast('JSON inválido'); } };
       r.readAsText(f);
     });
+
+// El gráfico, el radar y la cartelera comparten las mismas observaciones.
+const PB=(()=>{
+ const el=id=>document.getElementById(id)
+ const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ const n=x=>Number(x).toFixed(1),pc=x=>n(x)+'%',sig=x=>(x>0?'+':'')+n(x)
+ const stat=(label,val)=>`<div class="mini"><div class="cap">${label}</div><div class="num">${val}</div></div>`
+ const link=(s,u)=>/^https:\/\//.test(u)?`<a href="${h(u)}" target="_blank" rel="noopener noreferrer">${h(s)} ↗</a>`:''
+ const summ=v=>`<b>${n(v[0])}</b> <small>· ${n(v[2])} · ${n(v[1])}–${n(v[3])}</small>`
+ const freq=a=>a?.[1]?`${a[0]}/${a[1]}${a[3]?' · '+a[3]+' dev.':''} · P50 ${n(a[2])}`:'Sin muestra'
+ const badge=p=>`<b class="${p.status}">${p.status==='approved'?'Aprobado · '+h(p.tier):p.status==='watch'?'Revisión':'Veto'}</b>`
+ const table=(cols,rows,cl='')=>`<div class="scroll"><table class="${cl}"><thead><tr>${cols.map(a=>'<th>'+a+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
+ const btn=(key,val,label,on=false)=>`<button class="btn ${on?'on':''}" type="button" data-${key}="${h(val)}">${label}</button>`
+ const files=g=>`<div class="mx sub">${Object.entries(g.links).map(([s,u])=>link(s,u)).join(' ')}</div>`
+ const pb=()=>state.sport==='nfl'&&GAMES[0]?.probot
+ const controls=[['game','Resultado y total'],['spread','Spread y precio'],['props','Props'],['td','Anota TD'],['box','Box score'],['tactic','Defensa y guion'],['intel','Fuentes y 4R']]
+ function plot(p,mini=false){
+  const d=p.distribution
+  if(!d?.length)return ''
+  const lo=Math.min(d[0][0],Math.floor(p.cut)),hi=Math.max(d.at(-1)[0],Math.ceil(p.cut)),step=Math.max(1,Math.ceil((hi-lo+1)/45))
+  const bins=Array.from({length:Math.ceil((hi-lo+1)/step)},(_,i)=>[lo+i*step,0,0,0])
+  for(const [x,f] of d){const z=bins[Math.floor((x-lo)/step)];z[x===p.cut?2:((x>p.cut)===(p.side==='Over')?1:3)]+=f}
+  const peak=Math.max(...bins.map(b=>b[1]+b[2]+b[3]))
+  const bars=`  <div class="axis" role="img" aria-label="${pc(p.simProb)} de aciertos y ${pc(p.push)} de devoluciones">${bins.map(([x,w,b,l])=>{
+   const z=w+b+l,k=100*w/(z||1),q=100*(w+b)/(z||1)
+   return `<div title="${x}${step>1?' a '+(x+step-1):''} · ${w} aciertos, ${b} devoluciones, ${l} fallos" style="height:${100*z/peak}%;background:linear-gradient(to top,var(--accent-bright) ${k}%,var(--cyan) ${k}% ${q}%,var(--border-strong) ${q}%)"></div>`
+  }).join('')}<i class="pickline" style="left:${100*(p.cut-lo+.5)/(bins.length*step)}%"></i></div>
+`
+  if(mini)return bars
+  return `<div class="cap">${p.position?'Distribución individual':'Partido'} · 10,000 corridas · ${p.metric==='spread'||p.metric==='ml'?'margen visitante':'línea'} ${p.cut}</div>
+${bars}
+  <div class="mx sub"><span>${lo}</span><span class="hot">Gana ${pc(p.simProb)}</span><span class="cold">Devuelve ${pc(p.push)}</span><span>Pierde ${pc(p.loss)}</span><span>${lo+step*bins.length-1}</span></div>`
+ }
+ function profile(p,g){
+  const a=p.position,tip=g.committee4R
+  return `<div class="pile">
+   <div class="mx"><div class="cap">${h(p.game)} · ${h(a||'partido')} · Playdoit</div>${badge(p)}</div>
+   <div class="num">${h(p.label)} <span class="cold">${fmtOdds(p.odds)}</span></div>
+   <div class="case">${h(p.note)}</div>
+   ${p.verified?`<div class="sub">Segunda revisión en Playdoit · ${h(p.verified)}</div>`:''}
+   <div class="stat">${stat('Equilibrio',pc(p.impProb))}${p.simProb!=null?stat('Sim. sin devol.',pc(p.conditional)):''}${p.shrunkProbPct!=null?stat('Ajustada',pc(p.shrunkProbPct))+stat('Diferencia',sig(p.edgePct)+' pp')+stat('EV ajustado',sig(p.ev)+'%')+stat('Escenario bajo',pc(p.low)):''}</div>
+   ${p.shrunkProbPct!=null?`<div class="sub">Cuota decimal justa ${p.fairDecimal.toFixed(2)} · ${p.minDecimal?'Mínimo para conservar 2.5 pp en el escenario bajo '+p.minDecimal.toFixed(2):'Sin mínimo estimable'} · Playdoit ${decOdds(p.odds).toFixed(3)}. ${p.status==='approved'?'Revalidar precio, rol e inactivos antes del inicio.':''}</div>`:p.simProb!=null?'<p class="sub">Sin consenso comparable. La frecuencia simulada se conserva sin ajuste externo.</p>':''}
+   ${plot(p)}
+   ${p.stats?`<p>Media · P50 · P10–P90 del modelo individual o de partido<br>${summ(p.stats)}</p>`:''}
+   <div class="mini"><b>${a?'Antecedentes individuales':'Antecedentes a esta línea'}</b>
+   ${a?`<p>Temporada · ${freq(p.full)}<br>Con ${h(g.qb[p.team===g.away?0:1])} · ${freq(p.h)}<br>Últimos cinco comparables o disponibles · ${freq(p.l5)}</p>
+    <p class="sub">Últimos ${Math.min(5,p.all.length)} juegos con participación · ${p.volume[0]} intentos de pase · ${p.volume[1]} acarreos · ${p.volume[2]} targets · ${p.volume[3]} recepciones por juego. Oportunidades de carrera o recepción en la yarda 10 o más cerca en temporada · ${p.rz}.</p>
+    <details><summary>Ver resultados y participación</summary>${table(['Semana','Snaps','Oport.','Dato','QB actual'],p.weeks.map((w,i)=>[w,pc(p.snaps[i]),p.metric==='td'?'—':p.usage[i],p.all[i],p.wk.includes(w)?'Sí':'Otro / parcial']))}<small>Oportunidades según métrica · pases, acarreos o targets. QB actual con 50% o más de snaps. Los ceros con participación cuentan.</small></details>`:
+    `<p>${h(p.team||g.away)} · ${freq(p.h)} · Últimos cinco ${freq(p.l5)}</p>${p.other?`<p>${g.home} · ${freq(p.other)}</p><small>Cada equipo frente a sus rivales de temporada. Para el margen se conserva la perspectiva visitante.</small>`:''}`}
+   </div>
+   ${a&&p.simProb!=null?`<div class="quote"><b>Contraste con el partido completo</b><p>${summ(p.joint)} · Acierto ${pc(p.alt[0])} · ${p.metric==='py'?'Variantes de equipo '+p.alt.slice(1).map(pc).join(' / '):'Otra rotación '+pc(p.alt[1])}</p>
+   <p class="sub">Si ${p.team} llega abajo al descanso · ${pc(p.split[0])}. Si empata o gana · ${pc(p.split[1])}. Son escenarios de la simulación conjunta.</p></div>`:''}
+   ${p.ref?`<details><summary>${Object.keys(p.ref.books).length} casas · sin margen ${pc(p.consensus)}</summary>
+    <p class="sub">${link(a?'Gambly':'Oddy',p.ref.url)} · ${h(p.ref.time)}</p>
+    ${table(['Casa',...(['ml','spread'].includes(p.metric)?[g.away,g.home]:['Más','Menos'])],Object.entries(p.ref.books).map(([book,o])=>[h(book),fmtOdds(o[0]),fmtOdds(o[1])]))}</details>`:''}
+   ${p.warnings?.length?`<div class="sub">${h(p.warnings.join(' '))}</div>`:''}
+   <p><b>Riesgo del partido</b> · ${h(tip.abogadoDiablo)}</p><p class="sub">${h(tip.procesoClima)} ${link('Abrir mercado del juego',g.links.Playdoit)}</p>
+  </div>`
+ }
+ const labelTeam=t=>h(NFL_TEAM_STYLE[t]?.short||t)
+ function box(g,filter){
+  let out=''
+  for(const t of [g.away,g.home].filter(t=>filter==='all'||filter===t)){
+   const v=g.report.volume[t],pl=g.boxScoreP50.filter(a=>a.team===t)
+   out+=`<div class="mini"><div class="cap">${t} · ${labelTeam(t)} · media / mediana / P10–P90</div>
+   ${table(['Equipo','Media','P50','P10–90'],[['Jugadas','plays'],['Intentos','att'],['Completos','cmp'],['Yds pase','py'],['TD pase','ptd'],['Intercepciones','int'],['Capturas','sk'],['Acarreos','car'],['Yds tierra','ry'],['TD tierra','rtd'],['Targets','tg']].map(([x,k])=>[x,n(v[k][0]),n(v[k][2]),v[k][1]+'–'+v[k][3]]))}
+   <div class="cap" style="margin:12px 0">Medias por jugador · desplaza para ver todas las métricas</div>
+   ${table(['Jugador','Pos','Car','Yd tierra','Obj','Rec','Yd rec','TD esp.','P(≥1 TD)'],pl.map(a=>[h(a.name),a.pos,...['car','ry','tg','rec','yd','td'].map(k=>n(a.d[k][0])),pc(a.score)]),'stick')}
+   <details><summary>Medianas y rangos individuales</summary>${pl.map(a=>`<details><summary>${h(a.name)} · ${a.n} comparables</summary>${table(['Dato','Media','P50','P10–90'],Object.entries(a.d).map(([k,v])=>[({car:'Acarreos',ry:'Yds tierra',rtd:'TD tierra',tg:'Targets',rec:'Recepciones',yd:'Yds recibidas',rectd:'TD recepción',td:'TD anotado',att:'Pases',cmp:'Completos',py:'Yds pase',ptd:'TD lanzados',int:'Intercepciones',sk:'Capturas'})[k],n(v[0]),n(v[2]),v[1]+'–'+v[3]]))}</details>`).join('')}</details></div>`
+  }
+  return `<p class="sub">El QB representa el volumen de pase del equipo si completa el juego. El reparto incluye otros jugadores. Se cuadraron acarreos, recepciones, yardas y TD en cada corrida. Las medianas no se suman. Con menos de cinco comparables se muestra un escenario de rol, sin aval individual.</p>${out}`
+ }
+ function tactic(g){
+  const teams=[g.away,g.home],metrics=['QB · pase','RB · tierra','RB · recepción','WR · recepción','TE · recepción']
+  return `<div class="cap">Yardas permitidas por partido a cada posición · 14 juegos</div>
+   ${table(['Posición',...teams.map(t=>t+' defiende')],metrics.map((m,i)=>[m,...teams.map(t=>{let [v,r]=g.form[t].position[i];return `${n(v)} <b class="${r<=10?'cold':r>=23?'hot':''}">${r<=10?'■':r>=23?'●':''} #${r}</b>`})]))}
+   <p class="sub"><span class="cold">■ Diez que menos permiten</span> · <span class="hot">● Diez que más permiten</span> · #1 concede menos. Cada fila agrupa toda la posición.</p>
+   <div class="pair">${teams.map(t=>{const f=g.form[t];return `<div class="mini"><b>${t} · Selección de pase</b>${f.script.map(([p,num],i)=>`<div class="mx"><span>${i?'Empatando o arriba':'Abajo'} · ${num} jugadas</span><b>${pc(p)}</b></div><div class="bar"><i style="background:var(--cyan);width:${p}%"></i></div>`).join('')}<p class="sub">Defensa · ${f.depa.toFixed(3)} EPA permitido por jugada · golpe al QB en ${pc(f.hits)} de los retrocesos rivales.</p></div>`}).join('')}</div>
+   ${g.social?'<div class="quote"><b>Lectura de uso · X</b><p>'+h(g.social)+'</p></div>':''}
+   <p class="sub">Retrocesos del QB por jugada ofensiva. Se excluyen rodillas y pases para parar el reloj. Los golpes registrados son un dato distinto de presión o blitz. Inspirado en ${link('RotoBot en X',g.links['RotoBot · X'])}.</p>`
+ }
+
+ function intel(g){
+  const c=g.committee4R
+  return `<div class="pair">${Object.values(c).map((x,i)=>`<div class="mini"><div class="cap">${['Lectura deportiva','Spread o total','Qué confirmar','Qué puede fallar'][i]}</div>${h(x)}</div>`).join('')}</div>
+  <div class="quote"><b>${link(g.tip[0],g.links[g.tip[0]])}</b><p>${h(g.tip[1])}</p></div>
+  ${g.social?'<div class="quote"><b>Segunda opinión en X</b><p>'+h(g.social)+'</p></div>':''}
+  ${[g.away,g.home].map(t=>`<div><b>${t} · Parte de lesiones NFL</b>${Object.entries(g.injuries[t]).map(([k,v])=>`<p class="sub">${({OUT:'Bajas',DOUBTFUL:'Dudosos',QUESTIONABLE:'Cuestionables',IR:'En reserva · movimientos recientes'})[k]} · ${h(v)}</p>`).join('')}</div>`).join('')}
+  <p>${h(g.stadium)} · ${h(g.weather)} · ${h(g.surface)} · descanso ${g.rest[0]} / ${g.rest[1]} días. Pronóstico previo. Revisar clima e inactivos al acercarse el inicio.</p>
+  <p>Primera observación Playdoit · ${h(el('hdr-updated').textContent)}. Sin historial verificable de cambios, cierre, tickets o dinero. No se atribuye movimiento a profesionales.</p>
+  <p>Consenso externo · ${h(g.external.time)} · spread visitante ${fmtOdds(g.external.pairs[1].cut)} · total ${g.external.pairs[2].cut}. Se excluyen líneas diferentes y mercados de intercambio.</p>
+  ${method(g)}${files(g)}`
+ }
+ function method(g){
+  return `<details><summary>Cómo leer el modelo y sus límites</summary><div class="pile sub">
+   <p>ProBot 5.2 · Adaptación para Pronto. Fuentes nflverse, partes de la NFL y reportes de clubes. Temporada regular 2026, semanas 1 a 15, 224 juegos. Fecha de proyección de campo 26 de diciembre a las 23:16 MTY. Semilla ${g.report.seed}. Las líneas de Playdoit se usan solo para comparar precios y aplicar filtros.</p>
+   <p>10,000 partidos. Regresión regularizada de ataque, defensa y localía. Se combinan mitades observadas de distintos partidos, conservando el ritmo de ambos equipos y ponderando el marcador al descanso. Se agrega prórroga empírica al empate. Dos variantes de regularización, 4 y 16 frente a 8. Los puntos reflejan la temporada del equipo, incluidos otros titulares. Los cambios de QB y clima se evalúan aparte, sin inventar descuentos en puntos.</p>
+   <p>Box score conjunto. Reparto de las oportunidades por jugador y tipo de jugada. Doble peso a semanas 12–15 y partidos con el QB previsto, ajuste por posición rival y oportunidades cerca de la zona de anotación. Se excluyen bajas y se supone que Waller no participa. La variante cambia pesos y retira jugadores en duda de la rotación. Los rangos P10–P90 son descriptivos.</p>
+   <p>ProBot individual. Desde cinco juegos con el QB previsto, 10,000 sorteos de yardas con lognormal en positivos y frecuencia observada de ceros y negativos, o Poisson para TD. El TD es por carrera o recepción, sin pases lanzados. Las muestras pequeñas y los cambios de rol pueden inflar porcentajes. El box score sirve como contraste independiente del ajuste de precio.</p>
+   <p>La probabilidad ajustada mezcla 55% del modelo sin devoluciones y 45% del promedio externo. Cada casa se normaliza por separado con ambos lados del mismo corte. El EV descuenta devoluciones. Escenario bajo usa el menor resultado entre modelo y variantes antes del ajuste. El mínimo de precio exige 2.5 puntos porcentuales de margen en esa variante.</p>
+   <p>Los aprobados requieren revisión individual. Nivel A exige al menos 4.5 pp, momio entre −135 y +130, medianas favorables y frecuencia superior al equilibrio en 5 pp tanto en muestra comparable como en los últimos cinco. El nivel B parte de 2.5 pp. Las diferencias brutas mayores de 12 pp requieren revisión adicional. Si falta consenso, la ficha queda sin ajuste. Sin montos automáticos.</p>
+   <p>Supuestos de liquidación · juego completo con prórroga, 1ª mitad sin ella, empate de dos vías o igualdad con la línea devuelve. Props sujetas a participación y reglas de la casa. Confirmar condiciones del mercado. No se evalúa primer TD. La temperatura exterior es orientativa. El clima se revisa por posición y con el techo confirmado, como propone <a href="https://x.com/ScottBarrettDFB/status/2135816459733581934" target="_blank" rel="noopener">Scott Barrett</a>.</p>
+   <p>Prueba histórica del módulo de equipo, semanas 8–15, entrenando con semanas previas. 117 juegos, error absoluto medio de 10.0 puntos de margen y 10.7 en total. Brier de ganador 0.211 en 116 juegos con ganador. No mide rentabilidad, calibración de props ni aciertos de la jornada. Error de muestreo máximo aproximado de 0.5 pp por desviación estándar en 10,000 sorteos. El error de modelo puede ser mucho mayor.</p>
+  </div></details>`
+ }
+ const teamFilter={},chosen={}
+ function renderDetails(g){
+  const t=state.gameTab[g.id]||'game',r=g.report,f=teamFilter[g.id]||'all',c=g.committee4R
+  let head=`<div class="rail">${controls.map(([k,v])=>btn('game-tab',g.id+'::'+k,v,k===t)).join('')}</div>`
+  if(['props','td','box'].includes(t))head+=`<div class="rail">${['all',g.away,g.home].map(k=>btn('pbteam',g.id+'::'+k,k==='all'?'Ambos':k,f===k)).join('')}</div>`
+  let s=''
+  if(t==='game'){
+   s=`<div class="stat">${stat('Total medio',n(r.total[0]))}${stat('Margen '+g.away,sig(r.margin[0]))}${stat('1er cuarto',n(r.q1[0]))}${stat('1ª mitad',n(r.half[0]))}</div>
+   ${table(['Puntos','Media','P50','P10–P90'],[[g.away,r.pts[0]],[g.home,r.pts[1]],['Total',r.total],['Primer cuarto',r.q1],['Primera mitad',r.half]].map(([x,v])=>[x,n(v[0]),n(v[2]),v[1]+' – '+v[3]]))}
+   <p class="sub">Marcadores exactos más frecuentes · ${r.mode.map(([a,b,q])=>a+'–'+b+' ('+pc(q)+')').join(' · ')}. La media conserva decimales.</p>
+   ${table(['Base','PF','PC','EPA/jug','Éxito','Jug.'],[g.away,g.home].flatMap(team=>g.form[team].form.map(([j,a,b,e,x,v])=>[team+' · '+j,n(a),n(b),e.toFixed(3),pc(x),n(v)])))}
+   <p>${h(c.abogadoDiablo)}</p>`
+  }
+  if(t==='spread')s=`<div class="stat">${stat('Margen '+g.away,sig(r.margin[0]))}${stat('P10 – P90',r.margin[1]+' a '+r.margin[3])}${stat('Por 3 puntos',pc(r.key[0]))}${stat('Por 7 puntos',pc(r.key[1]))}</div><p>${h(c.mercadoRLM)}</p><p class="sub">Margen = visitante menos local. El porcentaje por 3 y por 7 incluye triunfos de cualquiera de los dos equipos.</p>`
+  if(t==='intel')s=intel(g)
+  else if(t==='box')s=box(g,f)
+  else if(t==='tactic')s=tactic(g)
+  else{
+   const list=g.markets.filter(p=>t==='game'?['total','tt','half'].includes(p.metric):t==='spread'?['ml','spread'].includes(p.metric):!!p.position&&(t==='td')===(p.metric==='td')&&(f==='all'||p.team===f))
+   const p=list.find(p=>p.id===chosen[g.id])||list.find(p=>p.status==='approved')||list.find(p=>p.status==='watch')||list[0]
+   if(p)s+=`<div class="cap">${t==='td'?'Anota en cualquier momento · solo Sí':'Precios Playdoit · elige una fila para ver el sustento'}</div>
+   <div class="scroll" style="max-height:320px">${table(['Contrato','Momio','Sim.','Ajustada','Estado'],list.map(v=>[btn('pbpick',v.id,h(v.label),v.id===p.id),fmtOdds(v.odds),v.simProb==null?'Sin base':pc(v.simProb),v.shrunkProbPct==null?'—':pc(v.shrunkProbPct),badge(v)]))}</div>
+   <p class="sub">Sim. incluye la posibilidad de devolución. Ajustada se calcula sobre resultados sin devolución. Una raya indica que falta una comparación válida.</p>
+   <div class="pane" id="pick-${g.id}">${profile(p,g)}</div>`
+  }
+  return `<div class="pile">${head}${s}${t==='intel'?'':'<div class="quote"><b>'+link(g.tip[0],g.links[g.tip[0]])+'</b> · '+h(g.tip[1])+'</div>'}</div>`
+ }
+ function hero(g,cards){
+  const r=g.report,q=g.sim,open=!cards&&(state.allExpanded||state.expandedGames.has(g.id)),ok=g.markets.filter(p=>p.status==='approved')
+  const team=(t,i)=>`<div class="team" style="${i?'flex-direction:row-reverse;text-align:right':''}"><img alt="" src="https://a.espncdn.com/i/teamlogos/nfl/500/${NFL_TEAM_STYLE[t].espn}.png" loading="lazy" onerror="this.hidden=true"><div><div class="cap">${labelTeam(t)}</div><div class="digits">${t} ${n(r.pts[i][0])}</div></div></div>`
+  return `<article class="hero" id="p-${g.id}" style="--a:${NFL_TEAM_STYLE[g.away].color};--b:${NFL_TEAM_STYLE[g.home].color}">
+   <div class="mx cap"><span>${g.time} MTY · ${h(g.matchup)}</span><span class="${ok.length?'hot':'cold'}">${ok.length?ok.length+' aprobado':'Sin aprobación'}</span></div>
+   <div class="mx">${team(g.away,0)}${team(g.home,1)}</div>
+   <div><div class="bar"><i style="background:var(--cyan);width:${100*q.away_win_prob}%"></i><i style="margin-left:auto;background:var(--accent-bright);width:${100*q.home_win_prob}%"></i></div>
+   <div class="mx sub"><b class="cold">${g.away} ${pc(100*q.away_win_prob)}</b>Empate ${pc(100*q.tie_prob)}<b class="hot">${g.home} ${pc(100*q.home_win_prob)}</b></div></div>
+   <div class="mx"><span>Total <b>${n(r.total[0])}</b></span><span>Margen ${g.away} <b>${sig(r.margin[0])}</b></span><span class="sub">10,000 juegos</span></div>
+   <div class="sub">${g.qb.map((nm,i)=>h(nm)+' ('+g.qn[i]+')').join(' · ')} <br>${h(g.weather)}${Math.min(...g.qn)<5?'<br><b class="cold">Cautela · menos de cinco juegos con al menos uno de los QB.</b>':''}</div>
+   ${cards?'<div><div class="mx cap"><span>Total simulado</span><span>Playdoit '+g.totalLine+'</span></div>'+plot(g.markets.find(p=>p.metric==='total'),true)+'<div class="mx sub"><span>P10 · '+n(r.total[1])+'</span><span>Mediana · '+n(r.total[2])+'</span><span>P90 · '+n(r.total[3])+'</span></div></div>':''}
+   <p>${h(g.committee4R.cuantitativo)}</p>
+   ${ok.map(p=>`<div class="case"><b>${h(p.label)} ${fmtOdds(p.odds)}</b><br><small>${p.tier} · Escenario bajo ${pc(p.low)} · Equilibrio ${pc(p.impProb)}</small></div>`).join('')}
+   <button class="go btn" data-${cards?'pbopen':'toggle-game'}="${g.id}">${open?'Cerrar detalle':'Ver análisis y mercados'}<span>${open?'−':'↗'}</span></button>
+   ${open?renderDetails(g):''}</article>`
+ }
+ function slate(){
+  syncLayoutSwitcherUI()
+  const s=state.slateFilter,f=state.marketFilter,cards=state.slateLayout==='cards'
+  const games=GAMES.filter(g=>(s==='all'||s===g.slot||s==='rlm'&&g.rlmOrWeather)&&(f==='all'||g.markets.some(p=>p.category===f)))
+  const ok=PICKS.filter(p=>p.status==='approved'&&games.some(g=>g.id===p.gameId)&&(f==='all'||p.category===f))
+  el('slate-groups').innerHTML=`<div class="pb pile">
+   <div class="mx"><b>Aprobados de la jornada · ${ok.length}</b><span class="sub">Análisis previo · Reconfirmar cuotas e inactivos</span></div>
+   ${ok.length?`<div class="third">${ok.map(p=>`<button class="mini" data-inspect="${p.id}"><div class="mx cap"><span>${p.game}</span><span class="hot">${p.tier} ↗</span></div><b>${h(p.label)} · ${fmtOdds(p.odds)}</b><div class="sub">Ajustada ${pc(p.shrunkProbPct)} · Escenario bajo ${pc(p.low)} · Exige ${pc(p.impProb)}</div></button>`).join('')}</div>`:'<p class="sub">Ningún mercado de este filtro supera todos los controles.</p>'}
+   ${ok.length?'<div class="sub">La estimación ajustada usa el precio externo sin margen. El escenario bajo toma la variante menos favorable. Las cifras son estimaciones del modelo.</div>':''}
+   ${!games.length?'<p>Sin juegos con estos filtros.</p>':''}
+   <div class="${cards?'tiles':'pile'}">${games.map(g=>hero(g,cards)).join('')}</div>
+   ${games.length?method(games[0]):''}
+  </div>`
+ }
+ function master(){
+  const list=PICKS.filter(p=>state.radarFilter==='all'||p.status===state.radarFilter)
+  if(!list.some(p=>p.id===state.selectedPickId))state.selectedPickId=list[0]?.id||null
+  el('master-list').innerHTML=`<div class="pb">${list.map(p=>`<button data-select-pick="${p.id}" class="pick-row w-full text-left px-4 py-3 ${state.selectedPickId===p.id?'sel':''}"><div class="mx sub">${p.game} · ${fmtOdds(p.odds)} ${badge(p)}</div><b>${h(p.label)}</b></button>`).join('')||'Sin fichas'}</div>`
+ }
+ function inspector(){
+  const p=PICKS.find(v=>v.id===state.selectedPickId),g=GAMES.find(g=>g.id===p?.gameId)
+  el('detail-inspector').innerHTML=p?`<div class="pb pane pile">${profile(p,g)}${intel(g)}</div>`:''
+ }
+ function scroll(id){requestAnimationFrame(()=>el(id)?.scrollIntoView({block:'start'}))}
+ el('slate-groups').addEventListener('click',e=>{
+  if(!pb())return
+  const b=e.target.closest('button');if(!b)return
+  const d=b.dataset
+  if(d.inspect){state.selectedPickId=d.inspect;state.radarFilter='approved';updateFilterPills('.rf-btn','rf','approved');setView('radar');scroll('detail-inspector')}
+  if(d.pbopen){
+   const id=d.pbopen;state.slateLayout='classic';state.allExpanded=false;state.expandedGames=new Set([id])
+   state.gameTab[id]=({'Prop de Línea':'props','Prop de TD':'td','ML / Hándicap':'spread'})[state.marketFilter]||'game'
+   persist();slate();scroll('p-'+id)
+  }
+  if(d.pbteam){let [id,t]=d.pbteam.split('::');teamFilter[id]=t;slate()}
+  if(d.pbpick){let p=PICKS.find(x=>x.id===d.pbpick);chosen[p.gameId]=p.id;slate();scroll('pick-'+p.gameId)}
+ })
+ return {slate,inspector,master,pb}
+})()
+
 
     applyTheme();
     updateFilterPills('.rf-btn', 'rf', state.radarFilter);
