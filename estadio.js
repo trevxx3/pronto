@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),canvas=$('#stadium'),ctx=canvas.getContext('2d',{alpha:true})
 const names={BUF:'Bills',HOU:'Texans',DEN:'Broncos',WAS:'Commanders',WSH:'Commanders',CHI:'Bears',MIN:'Vikings',CIN:'Bengals',IND:'Colts',PHI:'Eagles',LAR:'Rams',SEA:'Seahawks',GB:'Packers',NYG:'Giants',DET:'Lions',TB:'Buccaneers',ATL:'Falcons',CLE:'Browns',BAL:'Ravens',LAC:'Chargers',MIA:'Dolphins',ARI:'Cardinals',NO:'Saints',NE:'Patriots',NYJ:'Jets',CAR:'Panthers',PIT:'Steelers',TEN:'Titans',LV:'Raiders',SF:'49ers',KC:'Chiefs',JAX:'Jaguars',DAL:'Cowboys'}
 const color=['#62ccff','#ceff50','#ff9166','#b397ff','#708394'],initial=.245
-let ahead=[],db,data,g,scenes=[],idx=0,focus=-1,rotation=initial,tilt=.73,target=.73,width,height,zoom=1,frame=0,t0=0,pointer=null
+let archive=[],ahead=[],db,data,g,scenes=[],idx=0,focus=-1,rotation=initial,tilt=.73,target=.73,width,height,zoom=1,frame=0,t0=0,pointer=null
 let base=[],bySeat=[],colorMap=[],visibleSeats=[]
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const TAU=Math.PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
@@ -149,8 +149,8 @@ function choose(n){
  $('#away').textContent=names[g.away]||g.away;$('#home').textContent=names[g.home]||g.home
  $('h1').classList.toggle('long',Math.max($('#away').textContent.length,$('#home').textContent.length)>6)
  $('#round').textContent='S16 · '+day(g.start);$('#when').textContent=time(g.start)+' MTY'
- $('#score').innerHTML=g.away+' '+g.pts[0].toFixed(1)+' <span>–</span> '+g.pts[1].toFixed(1)+' '+g.home
- $('#venue').textContent='Media simulada · '+g.stadium
+ $('#score').innerHTML=logo(g.away)+g.away+' '+g.pts[0].toFixed(1)+' <span>–</span> '+g.pts[1].toFixed(1)+' '+g.home+logo(g.home)
+ $('#venue').textContent='Marcador proyectado · Media · '+g.stadium
  $('#book').href=ref('combinadas')
  for(let [i,id] of [[1,'props'],[2,'td'],[4,'box']])$('#'+id).href=ref('maestro','&panel='+i)
  $('#cut').textContent='Playdoit · '+g.cut+'. '+(g.historic?'Reconstrucción posterior con datos de prepartido.':'Corte previo. Los cambios de plantel pueden afectar la proyección.')
@@ -193,6 +193,7 @@ $('#aerial').onclick=()=>{target=target===.73?Math.PI/2:.73;rotation=target===.7
 new ResizeObserver(resize).observe(canvas)
 Promise.all(['seguimiento','trayectorias'].map(async f=>{const r=await fetch('./'+f+'.json',{cache:'no-store'});if(!r.ok)throw Error(f);return r.json()})).then(async ([d,z])=>{
  db=d;data=z
+ try{const o=await fetch('./partidos.json',{cache:'no-store'});if(o.ok)archive=(await o.json()).games}catch{}
  try{const r=await fetch('./previas.json',{cache:'no-store'});if(r.ok)ahead=(await r.json()).games}catch{}
 
  $('#game').replaceChildren(...db.games.map((v,i)=>new Option(day(v.start)+' · '+v.away+' @ '+v.home,i)))
@@ -207,16 +208,40 @@ const iso=v=>new Date(v).toLocaleDateString('sv-SE',{timeZone:'America/Monterrey
 const dateOf=v=>v.date||(v.start?iso(v.start):'')
 const msg=d=>d?new Date(d+'T12:00:00Z').toLocaleDateString('es-MX',{day:'numeric',month:'long'}):'Fecha por confirmar'
 const show=v=>v.toFixed(1)
+const logo=team=>`<img loading="eager" alt="" class="crest" width="46" height="46" src="https://a.espncdn.com/i/teamlogos/nfl/500/${team.toLowerCase()}.png" onerror="this.hidden=true">`
+function pricesPanel(f){
+ const wings=[g.away,g.home]
+ const list=g.props||f?.markets.filter(p=>['py','ry','yd'].includes(p.metric)&&p.side==='Over').map(p=>{
+  const other=f.markets.find(q=>q.side==='Under'&&q.player===p.player&&q.metric===p.metric&&q.line===p.line)
+  return {name:p.player,team:p.team,market:({py:'Pase',ry:'Carrera',yd:'Recepción'})[p.metric],line:p.line,odds:[p.odds,other?.odds],logs:p.all||[]}
+ })||[]
+ const early=g.event==='401873155',first=early?[[237,-278],[-110,-110],[-112,-108]]:null
+ const row=(name,start,end)=>`<tr><td>${name}</td>${early?'<td>'+start+'</td>':''}<td>${end}</td></tr>`
+ const fmt=(v,x)=>v+' ('+sig(x)+')'
+ return `<section class="markets"><div><div class="kicker">Líneas de mercado</div><h2>Hándicap, ML y puntos</h2><p><a href="${g.link}">Playdoit ↗</a> · ${g.cut} · Partido completo</p>
+ <table><thead><tr><th>Mercado</th>${early?'<th>~00:30</th>':''}<th>${early?'~23:00':'Corte previo'}</th></tr></thead><tbody>
+ ${wings.map((t,i)=>row(t+' · Hándicap',early?fmt(i?'−6.0':'+6.0',first[1][i]):'',fmt(sig(i?-g.hand:g.hand),g.prices[1][i]))).join('')}
+ ${wings.map((t,i)=>row(t+' · ML',early?sig(first[0][i]):'',sig(g.prices[0][i]))).join('')}
+ ${['Over','Under'].map((s,i)=>row(s+' · Puntos',early?fmt('50.0',first[2][i]):'',fmt(show(g.total),g.prices[2][i]))).join('')}</tbody></table>
+ <p><b>Movimiento de línea</b> · ${g.movement||'Solo se archivó una referencia de estas líneas. No se puede inferir el cambio ni el cierre.'}</p>
+ ${early?'<p>Con NYG +6, perder por seis devolvía la apuesta. A +6.5, ese mismo margen cubre. Con 50 puntos, el Under pasó de devolución a acierto.</p>':''}</div>
+ <div><div class="kicker">Mercado de jugadores</div><h2>Props del partido</h2><p>Yardas · Momios americanos · ${list.length} líneas</p>
+ <div class="scroll-table"><table><thead><tr><th>Jugador</th><th>Línea</th><th>Over</th><th>Under</th></tr></thead><tbody>${list.map(p=>`<tr><td>${p.name}<small>${p.team} · ${p.market}</small></td><td>${p.line}</td><td>${sig(p.odds[0])}</td><td>${p.odds[1]?sig(p.odds[1]):'—'}</td></tr>`).join('')}</tbody></table></div>
+ <p><a href="${ref('maestro','&panel=1')}">Proyección y últimos cinco ↗</a> · <a href="${ref('maestro','&panel=2')}">Touchdowns ↗</a></p>
+ <p><b>Qué cambiaría la lectura</b> · ${f?.committee4R?.abogadoDiablo||'Si faltan St. Brown y Pacheco, el reparto puede cambiar. En la variante sin ambos y con menos peso de los últimos juegos, Jameson Williams pasa de 6.0 a 8.0 pases dirigidos de mediana. Confirma inactivos antes del inicio.'}</p>
+ <p>${f?.markets?.filter(p=>p.status==='approved').map(p=>'Aprobación previa · '+p.label+' ('+sig(p.odds)+')').join(' · ')||'Sin selecciones aprobadas en este corte.'}</p></div></section>`
+}
 function readMatch(){
+ const f=archive.find(v=>v.links?.["ESPN · previa"]?.endsWith("/"+g.event))
  const target=$("#reading"),[a,b]=g.pts;target.hidden=false
  const key=i=>[g.away,g.home][i]
  const averages=(i,part)=>{const list=g.hist[key(i)];return show(list.reduce((s,y)=>s+y[part],0)/list.length)}
- const team=i=>`<article><small>${i?'Local':'Visitante'} / ${names[key(i)]}</small><h3>${key(i)} · ${show(g.pts[i])}</h3><div class="meter"><i style="width:${g.win[i*2]*100}%"></i></div><b>Gana en ${show(100*g.win[i*2])}%</b><p>${averages(i,0)} a favor y ${averages(i,1)} en contra en ${g.hist[key(i)].length} partidos.</p></article>`
+ const team=i=>`<article>${logo(key(i))}<small>${i?'Local':'Visitante'} / ${names[key(i)]}</small><h3>${key(i)} · ${show(g.pts[i])}</h3><div class="meter"><i style="width:${g.win[i*2]*100}%"></i></div><b>Gana en ${show(100*g.win[i*2])}%</b><p>${averages(i,0)} a favor y ${averages(i,1)} en contra en ${g.hist[key(i)].length} partidos.</p></article>`
  const gap=Math.abs(a-b),final=g.start&&Date.parse(g.start)<Date.now()
  target.innerHTML=`${g.preliminary?'<div class="kicker">Preliminar · Semana '+g.week+' / '+msg(g.date)+'</div><h2>'+names[g.away]+' @ '+names[g.home]+'</h2>':''}
  <div class="brief">${team(0)}${team(1)}<article><small>Distribución del marcador</small><h3>${show(a+b)} puntos</h3><b>Total P50 · ${show(g.bands[1])}</b><p>P10–P90 de ${show(g.bands[0])} a ${show(g.bands[2])} · Empate ${(100*g.win[1]).toFixed(2)}%</p></article></div>
- <p><b>${gap<.05?'Margen medio cercano a cero':(a>b?g.away:g.home)+' por '+show(gap)+' puntos de media'}.</b> ${g.preliminary?'Proyección inicial de 10,000 simulaciones. La frecuencia de victoria de '+g.away+' va de '+show(100*g.awayRange[0])+'% a '+show(100*g.awayRange[1])+'% al variar el ajuste. Corte deportivo en la semana 15. Faltan juegos recientes, lesiones y roles de titulares. Sin evaluación de mercados.':g.historic?'Lectura externa archivada antes del partido. '+g.intro:g.intro}</p>
- ${g.preliminary?'<p><a href="https://www.espn.com/nfl/game/_/gameId/'+g.event+'">Calendario ESPN ↗</a> · <a href="https://github.com/nflverse/nflverse-data/releases">Datos nflverse ↗</a> · <a href="./estadio.html">Volver a la semana 16</a></p>':'<p><a href="'+ref('maestro')+'">Análisis completo ↗</a> · <a href="'+ref('tipsters')+'">Ver fuentes y analistas ↗</a> · <a href="'+g.injury+'">Reporte de lesiones ↗</a> · '+(final?'Corte archivado':'Previa')+'</p>'}`
+ <div class="kicker">Análisis de partido</div><p><b>${gap<.05?'Margen medio cercano a cero':(a>b?g.away:g.home)+' por '+show(gap)+' puntos de media'}.</b> ${g.preliminary?'Proyección inicial de 10,000 simulaciones. La frecuencia de victoria de '+g.away+' va de '+show(100*g.awayRange[0])+'% a '+show(100*g.awayRange[1])+'% al variar el ajuste. Corte deportivo en la semana 15. Faltan juegos recientes, lesiones y roles de titulares. Sin evaluación de mercados.':g.historic?(f?.committee4R?.cuantitativo||'Lectura externa archivada antes del partido. '+g.intro):g.intro}</p>
+ ${g.preliminary?'<p><a href="https://www.espn.com/nfl/game/_/gameId/'+g.event+'">Calendario ESPN ↗</a> · <a href="https://github.com/nflverse/nflverse-data/releases">Datos nflverse ↗</a> · <a href="./estadio.html">Volver a la semana 16</a></p>':'<p><a href="'+ref('maestro')+'">Análisis completo ↗</a> · <a href="'+ref('tipsters')+'">Ver fuentes y analistas ↗</a> · <a href="'+g.injury+'">Reporte de lesiones ↗</a> · '+(final?'Corte archivado':'Previa')+'</p>'}${g.preliminary?'<p>Sin precios ni props verificados para esta previa.</p>':pricesPanel(f)}`
 }
 function search(){
  const list=[...db.games,...ahead],query=norm($('#q').value),str=' '+query+' '

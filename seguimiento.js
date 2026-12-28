@@ -92,26 +92,34 @@ async function open(next){
 function groups(){return db.games.filter(g=>(tab===3||!single||g.event===single)&&(!windowId||slot(g)===windowId)&&(!day||date(g.start)===day))}
 function current(){const a=groups();return a.find(g=>g.event===gameId)||a[0]}
 const approved=g=>old(g)?.markets.filter(p=>p.status==='approved')||[]
+const teamLogo=t=>`<img width="44" height="44" alt="" loading="lazy" src="https://a.espncdn.com/i/teamlogos/nfl/500/${NFL_TEAM_STYLE[t]?.espn||t.toLowerCase()}.png" onerror="this.hidden=true">`
+const crestLine=g=>`<div class="sn-sides">${[g.away,g.home].map((t,i)=>`<div>${teamLogo(t)}<strong>${t}</strong><b>${num(g.pts[i])}</b></div>`).join('')}</div>`
 function pane(g){
  const p=approved(g),f=old(g),[a,b]=g.pts
  const team=i=>i?g.home:g.away
  const notes=f?f.committee4R.cuantitativo:g.intro
  const risk=f?f.committee4R.abogadoDiablo:'La cobertura de Giants depende de evitar entregas y proteger a McCarthy. Una ventaja temprana de Detroit cambia el volumen de pase.'
  return `<tr>
- <td><strong>${tag(g)}</strong><small>${date(g.start)} · ${hr(g.start)} MTY<br>${esc(g.stadium)}</small>${link(espn(g),info(g))}</td>
- <td>${[0,1].map(i=>`<b>${team(i)} ${sig(i?-g.hand:g.hand)}</b> (${sig(g.prices[1][i])})`).join('<br>')}<br>Total <b>${num(g.total)}</b> · O ${sig(g.prices[2][0])} / U ${sig(g.prices[2][1])}<small>ML ${g.prices[0].map(sig).join(' / ')}<br>${link(g.link,'Playdoit')} · ${esc(g.cut)}</small>${g.movement?'<details><summary>Movimiento del día</summary><small>'+esc(g.movement)+'</small></details>':''}</td>
+ <td><div>${crestLine(g)}<small>Marcador proyectado</small></div><strong>${tag(g)}</strong><small>${date(g.start)} · ${hr(g.start)} MTY<br>${esc(g.stadium)}</small>${link(espn(g),info(g))}</td>
+ <td><small class="up">Hándicap</small>${[0,1].map(i=>`<b>${team(i)} ${sig(i?-g.hand:g.hand)}</b> (${sig(g.prices[1][i])})`).join('<br>')}<small class="up">Puntos</small><b>${num(g.total)}</b> · O ${sig(g.prices[2][0])} / U ${sig(g.prices[2][1])}<small>ML · ${g.away} ${sig(g.prices[0][0])} / ${g.home} ${sig(g.prices[0][1])}<br>${link(g.link,'Playdoit')} · ${esc(g.cut)}</small>${g.movement?'<details><summary>Movimiento del día</summary><small>'+esc(g.movement)+'</small><small>ML visitante +237 → +265 · ML local −278 → −313. Over −112 → −110 y Under −108 → −110. Hándicap −110 en ambos cortes.</small></details>':'<small>Un solo corte de referencia. Sin movimiento verificable.</small>'}</td>
  <td><b>${esc(g.qb.join(' · '))}</b><small>${esc(g.weather)}</small>${f?[g.away,g.home].map(t=>f.injuries[t]?.OUT?`<small>${t} · ${esc(f.injuries[t].OUT)}</small>`:'').join(''):'<small>NYG sin Adebo, Banks, Mooney ni Runyan. DET sin Harper, Manu ni Miller. St. Brown, cuestionable.</small>'}${link(g.injury,'Parte previo')}</td>
  <td><strong class="blue">Media · ${g.away} ${num(a)} – ${num(b)} ${g.home}</strong><small>Total ${num(a+b)} · Margen ${g.home} ${sig(num(b-a))} · 10,000 simulaciones</small>${esc(notes)}
  <small>${p.map(x=>`<b class="green">${esc(x.label)} (${sig(x.odds)})</b>`).join(' · ')||'Sin selección aprobada.'}</small>
  <details><summary>Riesgo y antecedentes</summary><small>${esc(risk)}</small>${[g.away,g.home].map(t=>{const s=g.hist[t],avg=i=>num(s.reduce((v,x)=>v+x[i],0)/s.length);return `<small>${t} · ${s.length} juegos · Anota ${avg(0)} y recibe ${avg(1)} por partido.</small>`}).join('')}</details></td>
- <td><span class="badge ${p.length?'badge-solido':'badge-agresivo'}">${p.length?esc(p[0].tier):g.historic?'Sin pick':'En revisión'}</span><small>${g.historic?'Archivo del domingo':'Lunes · MNF'}</small>${btn('Spread + Total','combo',g.event)} ${btn('Analistas','analistas',g.event)}</td></tr>`
+ <td><span class="badge ${p.length?'badge-solido':'badge-agresivo'}">${p.length?esc(p[0].tier):g.historic?'Sin pick':'En revisión'}</span><small>${g.historic?'Archivo del domingo':'Lunes · MNF'}</small>${btn('Spread + Total','combo',g.event)} ${btn('Props','go-props',g.event)} ${btn('Analistas','analistas',g.event)} <a href="./estadio.html?partido=${g.event}">Ver partido ↗</a></td></tr>`
+}
+function playersTable(g){
+ const render=(list,title)=>`<details><summary>${title}</summary><div class="wide"><table><tr><th>Jugador</th><th>Pase yd</th><th>Acar.</th><th>Corrida yd</th><th>Targets</th><th>Rec</th><th>Rec yd</th></tr>${list.map(p=>`<tr><td>${p.team} · ${esc(p.name)} ${g.players&&p.n!=null&&p.n<5?'*':''}</td>${['py','car','ry','tg','rec','yd'].map(k=>'<td>'+(p.d[k]?num(p.d[k][2]):'—')+'</td>').join('')}</tr>`).join('')}</table></div></details>`
+ if(old(g))return render(old(g).boxScoreP50,'Jugadores · P50')
+ if(!g.players)return '<small>Reparto individual pendiente de verificación.</small>'
+ return `<div class="flow line"><b>Escenarios por jugador · P50</b><small>En ambos se excluye a Mooney. El primero usa el reparto reciente con St. Brown y Pacheco. El segundo excluye a ambos y reduce el peso de las semanas recientes. Las medias de equipo se mantienen. Son supuestos de rol y no partes de inactivos.</small>${render(g.players,'Con St. Brown y Pacheco')}${render(g.alternatePlayers,'Sin St. Brown ni Pacheco')}<small>* Menos de cinco juegos con participación ofensiva. Pacheco solo tiene uno en la muestra de Detroit. Las carreras de QB se asignan al titular, incluidas las rodillas al suelo. El modelo pondera el uso reciente, la zona roja y el reparto por posición del rival.</small></div>`
 }
 function box(g){
  const names=['Intentos de pase','Pases completos','Yardas de pase','TD de pase','Intercepciones','Capturas recibidas','Acarreos','Yardas de carrera','TD de carrera','Scrambles','Pases dirigidos','Jugadas','Series','Puntos']
  return `<article class="panel flow"><div class="row"><h3>${tag(g)} · ${hr(g.start)} MTY</h3><span class="tag">P50 · ${g.med.map(t=>num(t[13])).join(' – ')}</span></div>
  <small>Media ${g.pts.map(x=>num(x)).join(' – ')} · Total P50 ${num(g.bands[1])} · Rango P10–P90 ${g.bands[0]}–${g.bands[2]}</small>
  <div class="wide"><table><thead><tr><th>Equipo</th><th>${g.away} · P50</th><th>${g.home} · P50</th></tr></thead><tbody>${[13,0,1,2,3,4,5,6,7,8,11].map(i=>`<tr><td>${names[i]}</td>${g.med.map((m,k)=>`<td><b>${num(m[i])}</b><small>${g.box[k][i].slice(1).join('–')}</small></td>`).join('')}</tr>`).join('')}</tbody></table></div>
- ${old(g)?`<details><summary>Jugadores · P50</summary><div class="wide"><table><tr><th>Jugador</th><th>Pase yd</th><th>Corrida yd</th><th>Rec</th><th>Rec yd</th></tr>${old(g).boxScoreP50.map(p=>`<tr><td>${p.team} · ${esc(p.name)}</td>${['py','ry','rec','yd'].map(k=>'<td>'+(p.d[k]?num(p.d[k][2]):'—')+'</td>').join('')}</tr>`).join('')}</table></div></details>`:'<small>La simulación de NYG–DET distribuye volumen por equipo. El reparto individual queda pendiente de validar los roles.</small>'}
+ ${playersTable(g)}
  <small>Debajo de cada mediana se muestran P10 y P90. No se suman medianas individuales para obtener el total.</small></article>`
 }
 function bars(p,over){
@@ -125,10 +133,13 @@ function props(g){
  const over=side==='Over'
  return picked.map(p=>{
   const f=p.source,logs=p.logs,hit=v=>over?v>p.line:v<p.line, last=logs.slice(-5),m=logs.slice().sort((a,b)=>a-b),med=m.length?(m[Math.floor((m.length-1)/2)]+m[Math.floor(m.length/2)])/2:null
+  const metric=({'Recepción':'yd','Pase':'py','Carrera':'ry'})[p.market]
+  const sim=(g.players||old(g)?.boxScoreP50)?.find(t=>t.name===p.name&&t.team===p.team)?.d[metric]
   return `<article class="prop-card"><div><div class="prop-top"><div><span class="win-tag W${slot(g)}">${tag(g)} · ${hr(g.start)}</span><div class="player-name">${esc(p.name)} <span class="blue">${p.team}</span></div></div><span class="badge ${f?.status==='approved'?'badge-solido':'badge-agresivo'}">${f?.status==='approved'?esc(f.tier):f?.status==='vetoed'?'Veto':'En revisión'}</span></div>
   <div class="line-box"><div><div class="line-main">${p.market} · ${side} ${p.line}</div><small>${sig(p.odds[over?0:1])} · Playdoit</small></div><div><div class="line-proj">${med==null?'Sin serie':num(med)+' yd'}</div><small>Mediana histórica</small></div></div>
   ${logs.length?bars(p,over)+`<small>Cumple en ${logs.filter(hit).length}/${logs.length} · Recientes ${last.filter(hit).length}/${last.length}</small>`:'Sin serie verificada.'}
-  <p class="prop-notes">${esc(f?.note||'Historial de juegos con registro, incluidos parciales. Falta validar el rol y contrastar el mismo mercado en otras casas.')}</p></div>
+  ${sim?`<small class="blue">Proyección P50 · ${num(sim[2])} yd · P10–P90 de ${num(sim[1])} a ${num(sim[3])}</small>`:''}
+  <p class="prop-notes">${esc(f?.note||'Reparto preliminar con St. Brown y Pacheco. Falta confirmar inactivos y contrastar el mercado en otras casas.')}</p></div>
   <div class="prop-footer"><span>${esc(g.cut)}</span>${link(g.link,'Línea')}</div></article>`
  }).join('')
 }
@@ -158,7 +169,7 @@ function ticket(g){
  return `<div class="columns">
  <div class="rack"><div class="lead flow">
  <label>Partido · hora de Monterrey<select id="sn-game" style="width:100%">${groups().map(t=>opt(t.event,date(t.start)+' · '+hr(t.start)+' · '+tag(t),g.event)).join('')}</select></label>
- <div class="match"><div><strong class="blue">${g.away}</strong><small>Visitante</small></div><div><div class="score">${num(a)} – ${num(b)}</div><small>Media · 10,000 juegos</small></div><div><strong class="green">${g.home}</strong><small>Local</small></div></div>
+ <div class="match"><div>${teamLogo(g.away)}<strong class="blue">${g.away}</strong><small>Visitante</small></div><div><div class="score">${num(a)} – ${num(b)}</div><small>Media · 10,000 juegos</small></div><div>${teamLogo(g.home)}<strong class="green">${g.home}</strong><small>Local</small></div></div>
  <div class="track"><i style="width:${100*g.win[0]}%"></i><i class="hit" style="margin-left:auto;width:${100*g.win[2]}%"></i></div>
  <div class="row"><strong class="blue">${pct(g.win[0])}</strong><small>Empate ${pct(g.win[1],2)}</small><strong class="green">${pct(g.win[2])}</strong></div>
  <div class="line row"><b>Spread + Total</b>${btn('Restablecer','restore','yes')}</div>
@@ -398,6 +409,7 @@ function action(e){
   if(!eventOf(k.combo)){showToast('Sin simulación conjunta para este juego');return}
   day='';windowId=0;single='';gameId=k.combo;clearPrice();move('combinadas');return
  }
+ if(k.goProps){gameId=single=k.goProps;day='';windowId=0;tab=1;side='Over';clearPrice();move('maestro');return}
  if(k.analistas){filter=k.analistas;track='externos';who=market=status='';move('tipsters');return}
  if(k.tab!=null){
   tab=+k.tab

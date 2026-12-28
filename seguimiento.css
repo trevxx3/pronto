@@ -701,3 +701,9 @@ html:has(#nfl-panel:not(.hidden)) #top-nav [data-view=tipsters]{order:-1}
  .sn .maestro .match-table td:first-child small{margin:0;flex:1}
  .sn .maestro .match-table td:first-child a{font-size:11px}
 }
+.sn .sn-sides{display:flex;gap:8px;align-items:center;justify-content:space-evenly;text-align:center}
+.sn .sn-sides div{display:grid;place-items:center}
+.sn .sn-sides img,.sn .match img{height:42px;width:42px;object-fit:contain;margin:auto}
+.sn .sn-sides b{font-size:18px;color:var(--ice)}
+.sn .sn-sides div:last-child b{color:var(--mint)}
+@media(max-width:820px){.sn .maestro .match-table td:first-child>div{flex-basis:100%;text-align:center}.sn .sn-sides div{display:flex;gap:8px}.sn .sn-sides b{font-size:21px}}

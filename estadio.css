@@ -102,3 +102,18 @@ details p{max-width:800px;margin-top:12px}
 .meter i{height:100%;background:var(--lime);display:block}
 #answers[hidden]+.poster[hidden]+.reading{border-top:none;padding:50px 0;min-height:62vh}
 @media(max-width:760px){#query{padding:5px 5px 5px 11px;gap:7px}#query button{padding:11px;font-size:12px}#query span{display:none}.brief{gap:12px;grid-template-columns:1fr 1fr}.brief article{padding:0 9px}.brief article:last-child{grid-column:1/-1}.reading h3{font-size:21px}.brief p{font-size:12px}}
+.crest{object-fit:contain;display:inline-block;vertical-align:middle;filter:drop-shadow(0 3px 8px #0007)}
+.crest[hidden]{display:none}
+.brief .crest{float:right}
+.score{gap:8px}
+.markets{display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:34px 0 12px;border-top:1px solid var(--rule);padding-top:34px}
+.markets h2{font-size:clamp(21px,2vw,32px)}
+.markets table{width:100%;border-collapse:collapse;margin:13px 0;font-size:14px}
+.markets :is(th,td){text-align:right;padding:9px 4px;border-bottom:1px solid var(--rule)}
+.markets th{color:var(--muted);font-size:11px;letter-spacing:.6px;text-transform:uppercase}
+.markets td:last-child{font-weight:700;color:#daefec}
+.markets :is(th,td):first-child{text-align:left;padding-left:0}
+.scroll-table{overflow:auto;max-height:355px}
+.scroll-table th{position:sticky;top:0;background:#0c141b}
+@media(max-width:1050px){.score .crest{width:32px;height:32px}.score{gap:5px}.markets table{font-size:13px}.brief .crest{width:35px;height:35px}}
+@media(max-width:760px){.markets{grid-template-columns:1fr;gap:30px}.score .crest{width:39px;height:39px}.brief .crest{display:none}.poster[hidden]+.reading .brief .crest{display:block}}
