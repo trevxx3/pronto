@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b0e">
+<title>ProBot — El estadio de las 10,000 simulaciones</title>
+<link rel="preload" href="barlow.ttf" as="font" type="font/ttf" crossorigin>
+<link href="estadio.css" rel="stylesheet">
+<script src="estadio.js" defer></script>
+</head>
+<body>
+<header>
+<a class="logo" href="./?sport=nfl&view=maestro"><svg viewBox="0 0 42 32" width="38" height="30" aria-hidden="true"><path fill="currentColor" d="M9 2h20q13 0 9 11-3 9-15 9h-6l-3 8H4l6-16h15q4 0 4-4H6z"/></svg> PROBOT <span> / NFL</span></a>
+<nav><a href="./?sport=nfl&view=maestro">Cartelera</a><a href="./?sport=nfl&view=tipsters">Tipsters y X</a><a id="book" href="./?sport=nfl&view=combinadas">Analizar líneas ↗</a></nav>
+</header>
+<main>
+<form id="query"><span aria-hidden="true">⌕</span><input type="search" id="q" aria-label="Pide el análisis de un partido" required maxlength="160" placeholder="Analízame Giants vs Lions"><button>Analizar ↗</button></form>
+<section id="answers" aria-live="polite" hidden></section>
+<section class="poster">
+ <div class="copy">
+ <div class="kicker"><i></i><span id="round">SEMANA 16</span><span> / </span><span id="when">MTY</span></div>
+ <h1><span id="away">PRO</span><span id="home">BOT</span></h1>
+ <div class="score" id="score">Cargando simulaciones…</div>
+ <p id="venue"></p>
+ <div class="chooser"><button id="prev" aria-label="Partido anterior">←</button><select id="game" aria-label="Seleccionar partido"></select><button id="next" aria-label="Partido siguiente">→</button></div>
+ </div>
+ <div class="visual">
+  <canvas id="stadium" role="img" aria-label="Estadio interactivo. Cada asiento representa una simulación del marcador."></canvas>
+  <div class="switch"><button id="reset" title="Restablecer vista">⟲ <span>Restablecer</span></button><button id="aerial" aria-pressed="false">Vista aérea</button></div>
+  <div class="caption"><span id="tally">10,000 ASIENTOS</span><span>Toca o gira ↔</span></div>
+ </div>
+</section>
+<section id="reading" class="reading"></section><section class="lab">
+ <div class="summary"><div><div class="kicker">01 / SPREAD + TOTAL</div><h2>Cada asiento es un partido.</h2></div>
+ <p>Elige un cruce para ver cuántas veces se cumplieron las dos condiciones en el mismo juego.</p></div>
+ <div id="scenes"></div>
+ <div id="explanation" aria-live="polite"></div>
+</section>
+<div class="more">
+ <div class="summary"><div><div class="kicker">02 / DE LA GRADA AL CAMPO</div><h2>El partido en detalle.</h2></div><p id="cut"></p></div>
+ <div class="paths"><a id="props">Props.Cash <b>↗</b><small>Jugadores y últimos cinco registros</small></a><a id="td">Radar de TD <b>↗</b><small>Primer touchdown y zona roja</small></a><a id="box">Box score <b>↗</b><small>Medianas y rangos por equipo</small></a></div>
+ <details><summary>Datos, método y límites</summary>
+ <p>Los asientos representan 10,000 marcadores del ajuste central, agrupados por escenario. La cancha es una visualización conceptual, sin relación con el aforo o el mapa de un estadio real. La perspectiva y el giro no alteran las frecuencias.</p>
+ <p>Los datos deportivos de <a href="https://github.com/nflverse/nflverse-data/releases">nflverse</a> cubren 224 juegos de las semanas 1 a 15 de 2026. Se emparejan mitades históricas según los equipos y la diferencia al descanso, con prórroga si hay empate. Las líneas individuales de Playdoit se comparan después. No hay cuota conjunta confirmada ni aprobación. Las combinadas del domingo son reconstrucciones posteriores excluidas del historial.</p></details>
+</div>
+</main>
+<footer><a href="./?sport=nfl&view=maestro">← Volver al Formato Maestro</a><span>PROBOT / SEMANA 16 · 2026</span></footer>
+</body></html>

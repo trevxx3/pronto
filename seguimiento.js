@@ -16,6 +16,9 @@ const tabs=['🏈 1. Líneas & QBs por Horario','📊 2. Props.Cash por Horario'
 const blocks=['Todas las ventanas','🕛 Mediodía · 12:00','🕒 Tarde · 15:05 / 15:25','🌙 Estelar · SNF / MNF']
 const slot=g=>hr(g.start)<'15:00'?1:hr(g.start)<'18:00'?2:3
 let db,results,trials,loading,gen=0,view,tab=0,windowId=0,gameId='',filter='',who='',track='externos',status='',market='',side='Over',prices=[],combo=[],warn='',match='',bound='',total='',day=''
+const initial=new URL(location.href).searchParams
+let single=initial.get('partido')||''
+if(single){gameId=single;filter=single;tab=[1,2,4].includes(+initial.get('panel'))?+initial.get('panel'):0}
 const tkey='pronto.nfl.tips.v1'
 function readLocal(){try{const a=JSON.parse(localStorage.getItem(tkey));return Array.isArray(a)?a:[]}catch{return []}}
 let personal=readLocal()
@@ -69,7 +72,7 @@ async function open(next){
      if(all?.length!==3||all.some(x=>x.some(r=>r.length!==3||r.some(v=>!Number.isInteger(v)||v<0))||x.reduce((s,r)=>s+r[2],0)!==10000))throw Error('muestra')
     }
     db=raw;results=final;trials=sims
-    if(!eventOf(gameId))gameId=db.games[0].event
+    if(!eventOf(gameId)){gameId=db.games[0].event;filter=single=''}
     for(const g of db.games)refresh(g,run)
    }
   }
@@ -86,7 +89,7 @@ async function open(next){
   loading=null
  }
 }
-function groups(){return db.games.filter(g=>(!windowId||slot(g)===windowId)&&(!day||date(g.start)===day))}
+function groups(){return db.games.filter(g=>(tab===3||!single||g.event===single)&&(!windowId||slot(g)===windowId)&&(!day||date(g.start)===day))}
 function current(){const a=groups();return a.find(g=>g.event===gameId)||a[0]}
 const approved=g=>old(g)?.markets.filter(p=>p.status==='approved')||[]
 function pane(g){
@@ -213,8 +216,8 @@ function master(){
  const g=current()
  const head=`<div class="hero-header"><div class="header-top-row"><div class="title-block"><span class="brand-badge">⏱ NFL · Formato Maestro · Semana 16</span>
  <h1>Cartelera NFL por bloques horarios</h1><p>27–28 dic 2026 · Monterrey · ${list.length} ${list.length===1?'partido':'partidos'}</p></div>
- <div class="tools"><span class="engine-pill">ProBot v5.2</span><select aria-label="Fecha" class="mini-ctrl" id="sn-day">${opt('','Ambos días',day)+[...new Set(db.games.map(o=>date(o.start)))].map(v=>opt(v,v,day)).join('')}</select>${btn('Tipsters y X','go','tipsters')}</div></div>
- <div class="window-selector-bar">${blocks.map((b,i)=>`<button class="win-btn ${i===windowId?'active':''}" data-window="${i}" aria-pressed="${i===windowId}">${b}</button>`).join('')}</div>
+ <div class="tools"><a class="engine-pill" style="display:inline-flex;color:var(--mint);text-decoration:none" href="./estadio.html?partido=${g.event}">Estadio ↗</a><select aria-label="Fecha" class="mini-ctrl" id="sn-day">${opt('','Ambos días',day)+[...new Set(db.games.map(o=>date(o.start)))].map(v=>opt(v,v,day)).join('')}</select>${btn('Tipsters y X','go','tipsters')}</div></div>
+ <form id="ask-master" class="tools" style="margin-top:10px"><input style="flex:1;min-width:124px" type="search" name="q" aria-label="Pide un partido" placeholder="Analízame Giants vs Lions" required maxlength="160"><button class="on">Analizar ↗</button></form><div class="window-selector-bar">${blocks.map((b,i)=>`<button class="win-btn ${i===windowId?'active':''}" data-window="${i}" aria-pressed="${i===windowId}">${b}</button>`).join('')}</div>
  <nav class="nav-tabs">${tabs.map((b,i)=>`<button class="tab-btn ${i===tab?'active':''}" data-tab="${i}" aria-pressed="${i===tab}">${b}</button>`).join('')}</nav></div>`
  const tips=tab===1?`<div class="row panel"><div class="tools">${['Over','Under'].map(v=>btn(v,'side',v,v===side)).join('')}</div><p>Registros de 2026 con participación estadística, incluidos partidos parciales. Las barras muestran hasta cinco juegos y el trazo indica la línea. La frecuencia histórica no es la probabilidad proyectada.</p></div>`:tab===2?`<p class="panel">Primer TD cuenta quién anotó el primer touchdown de todo el juego por carrera o recepción. El denominador incluye partidos con registro del jugador. La barra mide acarreos y pases dirigidos dentro de la yarda 20 rival sobre el total de su equipo en esos partidos. Sin cuota de primer TD, el radar es descriptivo.</p>`:''
  return `<div class="maestro">${head}<div class="rack">${tips}${tab===3?ticket(g):[...new Set(list.map(q=>date(q.start)))].map(dt=>[1,2,3].map(i=>{
@@ -367,6 +370,10 @@ function paint(){
  if(!isPanel(view))return
  const nav=document.querySelector('#top-nav'),onBtn=nav.querySelector('[data-view="'+view+'"]')
  if(onBtn&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=onBtn.getBoundingClientRect().left-nav.getBoundingClientRect().left-6
+ const u=new URL(location.href),pick=view==='tipsters'?filter:tab===3?current()?.event:single
+ if(pick)u.searchParams.set('partido',pick);else u.searchParams.delete('partido')
+ if(view==='maestro'&&tab)u.searchParams.set('panel',tab);else u.searchParams.delete('panel')
+ try{history.replaceState(null,'',u)}catch{}
  const x=$('.sn .nav-tabs')?.scrollLeft||0,y=$('.sn .window-selector-bar')?.scrollLeft||0
  el.innerHTML=view==='tipsters'?tracker():master()
  if(view==='tipsters')setupForm()
@@ -385,18 +392,18 @@ function action(e){
  const b=e.target.closest('button')
  if(!b)return
  const k=b.dataset
- if(k.go){move(k.go);return}
+ if(k.go){if(k.go==='maestro'){tab=0;single=''}move(k.go);return}
  if(!db)return
  if(k.combo){
   if(!eventOf(k.combo)){showToast('Sin simulación conjunta para este juego');return}
-  day='';windowId=0;gameId=k.combo;clearPrice();move('combinadas');return
+  day='';windowId=0;single='';gameId=k.combo;clearPrice();move('combinadas');return
  }
  if(k.analistas){filter=k.analistas;track='externos';who=market=status='';move('tipsters');return}
  if(k.tab!=null){
   tab=+k.tab
   if(tab===3&&view!=='combinadas'){setView('combinadas');return}
   if(tab!==3&&view==='combinadas'){setView('maestro');return}
- }else if(k.window!=null){windowId=+k.window;if(!groups().length)day='';clearPrice()}
+ }else if(k.window!=null){single='';windowId=+k.window;if(!groups().length)day='';clearPrice()}
  else if(k.side)side=k.side
  else if(k.track){track=k.track;who=status=market=''}
  else if(k.author)who=who===k.author?'':k.author
@@ -412,9 +419,9 @@ $('#slate-groups').addEventListener('click',e=>{if(e.target.closest('[data-combo
 el.addEventListener('change',e=>{
  const {id,value,name}=e.target
  if(e.target.closest('#sn-form')){if(['kind','event'].includes(name))setupForm();return}
- if(id==='sn-game'){gameId=value;clearPrice()}
+ if(id==='sn-game'){gameId=value;single='';clearPrice()}
  else if(id==='sn-filter')filter=value
- else if(id==='sn-day'){day=value;windowId=0;clearPrice()}
+ else if(id==='sn-day'){day=value;single='';windowId=0;clearPrice()}
  else if(id==='sn-who')who=value
  else if(id==='sn-status')status=value
  else if(id==='sn-market')market=value
@@ -428,7 +435,10 @@ el.addEventListener('input',e=>{
  }else if(dataset.price!=null){prices[dataset.price]=value;price()}
  else if(id==='sn-stake')price()
 })
-el.addEventListener('submit',save)
+el.addEventListener('submit',e=>{
+ if(e.target.id==='ask-master'){e.preventDefault();location.href='./estadio.html?q='+encodeURIComponent(e.target.elements.q.value)}
+ else save(e)
+})
 window.Sniper={open,reset}
 if(state.sport==='nfl'&&GAMES.length)open(state.view)
 })()
