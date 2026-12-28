@@ -403,6 +403,8 @@
 
 .pb [id^=pick-],#detail-inspector{scroll-margin-top:180px} .pb .scroll{max-width:100%}
 </style>
+<link rel="stylesheet" href="./seguimiento.css">
+  <script src="./seguimiento.js" defer></script>
 </head>
 <body>
   <header class="sticky top-0 z-30 border-b border-base" style="background: rgba(7, 11, 20, 0.84); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);" id="top-header">
@@ -428,6 +430,9 @@
 
       <nav class="flex items-center gap-1.5 order-3 md:order-2 w-full md:w-auto overflow-x-auto pb-0.5 md:pb-0" id="top-nav" aria-label="Secciones">
         <button type="button" data-view="slate" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all" id="nav-slate-label">Partidos y Mercados</button>
+        <button type="button" data-view="maestro" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap hidden" data-nfl>Formato Maestro</button>
+        <button type="button" data-view="combinadas" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap hidden" data-nfl>Spread + Total</button>
+        <button type="button" data-view="tipsters" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap hidden" data-nfl>Tipsters y X</button>
         <button type="button" data-view="radar" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all">Radar Comité 4R</button>
         <button type="button" data-view="bankroll" class="nav-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all">Banca &amp; CLV</button>
       </nav>
@@ -454,7 +459,9 @@
     </div>
 
     <!-- HERO METRIC STRIP -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <section id="nfl-panel" class="sn hidden" aria-label="Seguimiento NFL"></section>
+    <section id="nfl-jump" class="sn hidden" aria-label="Accesos NFL"></section>
+    <section id="original-kpi" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="glass-card px-4 py-3.5">
         <div class="text-[10px] font-bold uppercase tracking-wider text-muted">Selecciones aprobadas</div>
         <div class="flex items-baseline justify-between mt-1">
@@ -873,6 +880,7 @@
       const params = new URLSearchParams(window.location.search);
       const qSport = (params.get('sport') || window.location.hash.replace('#', '')).toLowerCase();
       if (qSport === 'nfl' || qSport === 'fut') state.sport = qSport;
+      if(state.sport==='nfl')state.view=isPanel(params.get('view'))?params.get('view'):params.has('view')?'slate':'maestro';
     } catch (e) {}
 
     function cfg() { return SPORT_CONFIG[state.sport] || SPORT_CONFIG.nfl; }
@@ -988,6 +996,13 @@
     }
 
     function syncSportUI() {
+      if(state.sport!=='nfl' && isPanel(state.view))state.view='slate';
+      document.querySelectorAll('[data-nfl]').forEach(el=>el.classList.toggle('hidden',state.sport!=='nfl'));
+      if(state.sport!=='nfl') {
+        document.getElementById('nfl-panel').classList.add('hidden');
+        document.getElementById('nfl-jump').classList.add('hidden');
+        document.getElementById('original-kpi').classList.remove('hidden');
+      }
       const c = cfg();
       document.title = c.pageTitle;
       document.getElementById('brand-prefix').textContent = c.brandPrefix;
@@ -1103,6 +1118,7 @@
         for(const id of ['rf-all','rf-app','rf-vet','rf-watch'])document.getElementById(id).textContent=document.getElementById(id).textContent.split(' (')[0];
         PICKS = [];
         GAMES = [];
+        if (state.sport==='nfl' && isPanel(state.view)) setView(state.view);
         document.getElementById('load-error').classList.remove('hidden');
         renderSlate();
       }
@@ -2425,8 +2441,27 @@
       });
     }
 
+    function isPanel(v){return ['maestro','combinadas','tipsters'].includes(v)}
     function setView(v) {
+      if(isPanel(v)&&state.sport!=='nfl')v='slate'
       state.view = v;
+      const panel=isPanel(v);
+      document.getElementById('original-kpi').classList.toggle('hidden',panel)
+      document.getElementById('nfl-panel').classList.toggle('hidden',!panel)
+      document.getElementById('nfl-jump').classList.toggle('hidden',state.sport!=='nfl'||v!=='slate')
+      document.getElementById('hdr-slate').classList.toggle('hidden',panel)
+      if(state.sport==='nfl' && GAMES.length){
+        document.getElementById('nav-slate-label').textContent=panel?'Partidos y Mercados · Vista anterior':'Partidos y Mercados ('+GAMES.length+')'
+      }
+      if (panel) document.getElementById('nfl-panel').textContent='Cargando seguimiento…';
+      if(window.Sniper)window.Sniper.open(v)
+      try{
+        const url=new URL(location.href)
+        if(panel)url.searchParams.set('view',v)
+        else if (state.sport==='nfl') url.searchParams.set('view','slate'); else url.searchParams.delete('view')
+        url.searchParams.set('sport',state.sport)
+        history.replaceState(null,'',url)
+      }catch{}
       ['slate', 'radar', 'bankroll'].forEach(k => document.getElementById('view-' + k).classList.toggle('hidden', k !== v));
       document.querySelectorAll('.nav-tab').forEach(btn => {
         const active = btn.dataset.view === v;
@@ -2463,7 +2498,7 @@
     });
 
     document.getElementById('top-nav').addEventListener('click', e => { const b = e.target.closest('.nav-tab'); if (b) setView(b.dataset.view); });
-    document.getElementById('reload-json-btn').addEventListener('click', () => loadSportJson(true));
+    document.getElementById('reload-json-btn').addEventListener('click', () => {window.Sniper?.reset();loadSportJson(true)});
     document.getElementById('theme-toggle').addEventListener('click', () => { state.light = !state.light; applyTheme(); persist(); setView(state.view); });
     document.getElementById('layout-switcher').addEventListener('click', e => {
       const b = e.target.closest('.layout-btn');
@@ -2762,6 +2797,7 @@ ${bars}
    <div class="mx">${team(g.away,0)}${team(g.home,1)}</div>
    <div><div class="bar"><i style="background:var(--cyan);width:${100*q.away_win_prob}%"></i><i style="margin-left:auto;background:var(--accent-bright);width:${100*q.home_win_prob}%"></i></div>
    <div class="mx sub"><b class="cold">${g.away} ${pc(100*q.away_win_prob)}</b>Empate ${pc(100*q.tie_prob)}<b class="hot">${g.home} ${pc(100*q.home_win_prob)}</b></div></div>
+   <button class="btn" data-combo="${g.links['ESPN · previa']?.split('/').pop()}" type="button">Spread + Total · 4 cruces ↗</button>
    <div class="mx"><span>Total <b>${n(r.total[0])}</b></span><span>Margen ${g.away} <b>${sig(r.margin[0])}</b></span><span class="sub">10,000 juegos</span></div>
    <div class="sub">${g.qb.map((nm,i)=>h(nm)+' ('+g.qn[i]+')').join(' · ')} <br>${h(g.weather)}${Math.min(...g.qn)<5?'<br><b class="cold">Cautela · menos de cinco juegos con al menos uno de los QB.</b>':''}</div>
    ${cards?'<div><div class="mx cap"><span>Total simulado</span><span>Playdoit '+g.totalLine+'</span></div>'+plot(g.markets.find(p=>p.metric==='total'),true)+'<div class="mx sub"><span>P10 · '+n(r.total[1])+'</span><span>Mediana · '+n(r.total[2])+'</span><span>P90 · '+n(r.total[3])+'</span></div></div>':''}
